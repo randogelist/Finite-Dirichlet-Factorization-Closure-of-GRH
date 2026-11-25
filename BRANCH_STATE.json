@@ -1,24 +1,17 @@
 {
   "schema": "governed-branch-state-v1",
-  "branch": "main",
-  "role": "MAIN",
-  "active_scope": "Initialize Spine_0001 and prepare its canonical endpoint ABI without changing the project goal.",
-  "local_target": "Create the governed architecture, registries, dependency pins, and branch skeleton for Finite Dirichlet Factorization Closure of Published GRH.",
+  "branch": "endpoint_recompiler/EP000002",
+  "role": "ENDPOINT_RECOMPILER",
+  "active_scope": "EP000002 only: canonical compilation and audit of FiniteDirichletFactorizationGRH.",
+  "local_target": "Prepare the packed-character and finite factorization certificate definitions plus the exact endpoint proposition and audit surface. No bridge theorem is in scope.",
   "evidence_status": "B_TIER",
   "obstructions": [
     {
-      "id": "OBS000001",
-      "kind": "DEPENDENCY_ADMISSION",
-      "blocked_edge": "Published endpoint source -> admitted canonical FRONTIER_PUBLISHED endpoint",
-      "cause": "No source-matched Netcup final pass or published composable binary has yet been attached to this repository.",
-      "unresolved_requirement": "Pin the exact published source and dependency environment, then obtain Netcup compilation and theorem-level axiom evidence."
-    },
-    {
       "id": "OBS000002",
       "kind": "SOURCE_ABSENT",
-      "blocked_edge": "FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH",
-      "cause": "The generic certificate and bridge source modules have not yet been written.",
-      "unresolved_requirement": "Prepare canonical endpoint and bridge source on the governed Spine and bridge-assembler branches."
+      "blocked_edge": "Endpoint design -> prepared canonical FiniteDirichletFactorizationGRH source",
+      "cause": "The destination endpoint module has not yet been written.",
+      "unresolved_requirement": "Prepare canonical source against the pinned Lean 4.33.1 environment and route it to Netcup."
     }
   ],
   "provider_pin_file": "WORKFLOW_PROVIDER.json"
