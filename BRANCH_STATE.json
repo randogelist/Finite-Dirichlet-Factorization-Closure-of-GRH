@@ -1,24 +1,17 @@
 {
   "schema": "governed-branch-state-v1",
-  "branch": "main",
-  "role": "MAIN",
-  "active_scope": "Initialize Spine_0001 and prepare its canonical endpoint ABI without changing the project goal.",
-  "local_target": "Create the governed architecture, registries, dependency pins, and branch skeleton for Finite Dirichlet Factorization Closure of Published GRH.",
+  "branch": "endpoint_recompiler/EP000001",
+  "role": "ENDPOINT_RECOMPILER",
+  "active_scope": "EP000001 only: exact import and canonical audit of FRONTIER_PUBLISHED.",
+  "local_target": "Prepare a source-matched endpoint adapter for LFunction_eq_zero_re : DirichletLZerosOnLine in the pinned Lean 4.33.1 / Mathlib environment, with exact type and transitive axiom audit surfaces.",
   "evidence_status": "B_TIER",
   "obstructions": [
     {
       "id": "OBS000001",
       "kind": "DEPENDENCY_ADMISSION",
       "blocked_edge": "Published endpoint source -> admitted canonical FRONTIER_PUBLISHED endpoint",
-      "cause": "No source-matched Netcup final pass or published composable binary has yet been attached to this repository.",
-      "unresolved_requirement": "Pin the exact published source and dependency environment, then obtain Netcup compilation and theorem-level axiom evidence."
-    },
-    {
-      "id": "OBS000002",
-      "kind": "SOURCE_ABSENT",
-      "blocked_edge": "FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH",
-      "cause": "The generic certificate and bridge source modules have not yet been written.",
-      "unresolved_requirement": "Prepare canonical endpoint and bridge source on the governed Spine and bridge-assembler branches."
+      "cause": "No matching Netcup final pass or published composable binary is registered.",
+      "unresolved_requirement": "Prepare exact source and obtain Netcup work/final evidence without local or GitHub Lean compilation."
     }
   ],
   "provider_pin_file": "WORKFLOW_PROVIDER.json"
