@@ -1,24 +1,17 @@
 {
   "schema": "governed-branch-state-v1",
-  "branch": "main",
-  "role": "MAIN",
-  "active_scope": "Initialize Spine_0001 and prepare its canonical endpoint ABI without changing the project goal.",
-  "local_target": "Create the governed architecture, registries, dependency pins, and branch skeleton for Finite Dirichlet Factorization Closure of Published GRH.",
+  "branch": "bridge_assembler/Spine_0001/top/frontier-published-to-finite-factorization",
+  "role": "BRIDGE_ASSEMBLER",
+  "active_scope": "BR000001 only: FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH.",
+  "local_target": "Prepare the exact nontrivial forward theorem using finite-product zero extraction and the certified nonzero correction factor. No reverse theorem, root atlas, or unrelated endpoint work is in scope.",
   "evidence_status": "B_TIER",
   "obstructions": [
     {
-      "id": "OBS000001",
-      "kind": "DEPENDENCY_ADMISSION",
-      "blocked_edge": "Published endpoint source -> admitted canonical FRONTIER_PUBLISHED endpoint",
-      "cause": "No source-matched Netcup final pass or published composable binary has yet been attached to this repository.",
-      "unresolved_requirement": "Pin the exact published source and dependency environment, then obtain Netcup compilation and theorem-level axiom evidence."
-    },
-    {
-      "id": "OBS000002",
-      "kind": "SOURCE_ABSENT",
-      "blocked_edge": "FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH",
-      "cause": "The generic certificate and bridge source modules have not yet been written.",
-      "unresolved_requirement": "Prepare canonical endpoint and bridge source on the governed Spine and bridge-assembler branches."
+      "id": "OBS000003",
+      "kind": "ENDPOINTS_NOT_PREPARED",
+      "blocked_edge": "Canonical endpoint ABI -> BR000001 source",
+      "cause": "EP000001 and EP000002 source modules do not yet exist.",
+      "unresolved_requirement": "Prepare the exact endpoint ABI on the two Spine branches before compiling this bridge."
     }
   ],
   "provider_pin_file": "WORKFLOW_PROVIDER.json"
