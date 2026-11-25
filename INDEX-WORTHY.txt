@@ -1,0 +1,60 @@
+FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
+======================================================
+
+[PROJECT]
+  repository: randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH
+  goal theorem: PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE
+  paper title: Finite Dirichlet Factorization Closure of Published GRH
+  structural phase: SPINE_CONSTRUCTION
+  active Spine: Spine_0001
+  project status: OPEN
+  evidence status: B_TIER
+
+[CANONICAL ENDPOINTS]
+  EP000001: FRONTIER_PUBLISHED := DirichletLZerosOnLine
+  EP000002: FiniteDirichletFactorizationGRH
+
+[CANONICAL BRIDGES]
+  BR000001: FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH
+    role: nontrivial finite-factor closure
+    status: PROPOSED
+
+  BR000002: FiniteDirichletFactorizationGRH -> FRONTIER_PUBLISHED
+    role: trivial singleton identity specialization
+    status: PROPOSED
+
+[PUBLISHED SOURCE CANDIDATE]
+  repository: CocoSgt/riemann-hypothesis-lean
+  commit: 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4
+  theorem: LFunction_eq_zero_re
+  statement: DirichletLZerosOnLine
+  Lean: 4.33.1
+  Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+  admission status: SOURCE_CANDIDATE
+
+[WORKFLOW]
+  provider: randogelist/workflows-paradise
+  exact pin: 911540d4d2909ed1a99291b609a07e242167a61a
+  version: 1.0.0
+  local Lean/Lake: forbidden
+  authorized Lean compiler: Netcup only
+  GitHub Actions Lean compilation: forbidden
+
+[FIRST OBSTRUCTIONS]
+  OBS000001: published endpoint not admitted by matching Netcup final receipt
+  OBS000002: canonical Lean endpoint and bridge modules not yet written
+
+[REQUIRED ROOTS]
+  FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH
+  FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED
+  FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED
+  PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE
+  PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE_ATLAS
+
+[STATUS NON-CLAIMS]
+  no Lean source yet
+  no Netcup work pass
+  no Netcup final pass
+  no CI-published binary
+  no frozen bridge
+  no sealed Spine
