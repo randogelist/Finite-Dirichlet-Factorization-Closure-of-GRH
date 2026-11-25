@@ -1,0 +1,14 @@
+.lake/
+.elan/
+.grh-cache/
+.netcup-work/
+.netcup-final/
+build/
+*.olean
+*.ilean
+*.c
+*.o
+*.so
+*.dll
+*.dylib
+receipt.local.json
