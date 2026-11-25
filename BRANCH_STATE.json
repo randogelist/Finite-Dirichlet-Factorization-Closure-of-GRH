@@ -4,7 +4,7 @@
   "role": "MAIN",
   "active_scope": "Initialize Spine_0001 and prepare its canonical endpoint ABI without changing the project goal.",
   "local_target": "Create the governed architecture, registries, dependency pins, and branch skeleton for Finite Dirichlet Factorization Closure of Published GRH.",
-  "evidence_status": "B_TIER",
+  "evidence_status": "NETCUP_WORK_PASS",
   "obstructions": [
     {
       "id": "OBS000001",
@@ -15,11 +15,34 @@
     },
     {
       "id": "OBS000002",
-      "kind": "SOURCE_ABSENT",
-      "blocked_edge": "FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH",
-      "cause": "The generic certificate and bridge source modules have not yet been written.",
-      "unresolved_requirement": "Prepare canonical endpoint and bridge source on the governed Spine and bridge-assembler branches."
+      "kind": "EXACT_SOURCE_FINALIZATION",
+      "blocked_edge": "NETCUP_WORK_PASS -> NETCUP_FINAL_PASS -> CI_PUBLISHED_BINARY",
+      "cause": "Clean exact source is staged; finalizer, dependency attestation and trusted signer are pending.",
+      "unresolved_requirement": "Authorize and obtain exact-source Netcup final build, audit and authenticated envelope; then explicit CI publication."
     }
   ],
-  "provider_pin_file": "WORKFLOW_PROVIDER.json"
+  "provider_pin_file": "WORKFLOW_PROVIDER.json",
+  "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+  "exact_source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
+  "source_staging_receipt": "evidence/finalization/FINAL-0001/source-staging-evidence.json",
+  "active_spine_reference": {
+    "branch": "spine/Spine_0001/top",
+    "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+    "classification": "EXACT_SOURCE_CANDIDATE_STAGED",
+    "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+    "work_result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+    "source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
+    "staging_receipt": "evidence/finalization/FINAL-0001/source-staging-evidence.json",
+    "staging_run_id": 45542301666,
+    "staging_artifact_id": 14989497781,
+    "finalization_request_id": "FD-FC-PGRH-FINAL-0001",
+    "finalization_authorized": false,
+    "dependency_attestation": "PENDING",
+    "trusted_signer": "PENDING",
+    "final_pass": false,
+    "published": false,
+    "frozen": false,
+    "sealed": false
+  }
 }

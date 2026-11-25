@@ -2,7 +2,7 @@
 
 ## Mathematical state
 
-The finite-factorization implication is B-tier closed:
+The finite-factorization implication has a source-matched Netcup work pass:
 
 ```text
 FRONTIER_PUBLISHED
@@ -13,7 +13,7 @@ by exact finite-product zero extraction and a zero-free correction factor.
 
 The reverse implication is the singleton identity specialization.
 
-No unresolved mathematical conjecture is presently required for the proposed theorem statement.
+The equivalence requires no additional mathematical premise beyond its stated propositions. The unconditional headline still requires admission of the GRH witness `LFunction_eq_zero_re`, which has not been established by this work pass.
 
 ## Evidence frontier
 
@@ -28,18 +28,7 @@ The candidate source is pinned in `DEPENDENCY_PINS.json` but has not yet been im
 
 ## Source frontier
 
-The following source surfaces remain to be prepared on governed branches:
-
-```text
-PublishedFrontier.lean
-FiniteDirichletFactorization.lean
-ForwardClosure.lean
-ReverseSpecialization.lean
-Main.lean
-Audit.lean
-```
-
-These filenames are planning names only until canonical endpoint modules are frozen.
+The three conditional modules reside on `spine/Spine_0001/top` at `33cae6737d1bdb47692d1eeb94bb6cc98701d95b`; the exact clean checkout is staged on Netcup. Main records metadata and evidence. FINAL-0001 remains disabled pending independent finalizer, dependency attestation and trusted signer.
 
 ## Required theorem roots
 

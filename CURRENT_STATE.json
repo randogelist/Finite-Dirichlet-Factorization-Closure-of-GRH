@@ -18,15 +18,38 @@
       "FiniteDirichletFactorizationGRH conditional on FRONTIER_PUBLISHED",
       "reverse singleton specialization"
     ],
-    "externally_verified_in_this_repository": [],
+    "externally_verified_in_this_repository": [
+      "WORK-0002 conditional source overlay: two implications, equivalence, conditionalSpine"
+    ],
     "frozen": [],
-    "sealed": []
+    "sealed": [],
+    "work_pass_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+    "active_spine_reference": {
+      "branch": "spine/Spine_0001/top",
+      "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+      "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+      "classification": "EXACT_SOURCE_CANDIDATE_STAGED",
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "work_result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+      "source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
+      "staging_receipt": "evidence/finalization/FINAL-0001/source-staging-evidence.json",
+      "staging_run_id": 45542301666,
+      "staging_artifact_id": 14989497781,
+      "finalization_request_id": "FD-FC-PGRH-FINAL-0001",
+      "finalization_authorized": false,
+      "dependency_attestation": "PENDING",
+      "trusted_signer": "PENDING",
+      "final_pass": false,
+      "published": false,
+      "frozen": false,
+      "sealed": false
+    }
   },
   "evidence": {
     "source_candidate": true,
     "b_tier_derivation": true,
-    "prepared_source": false,
-    "netcup_work_passes": 0,
+    "prepared_source": true,
+    "netcup_work_passes": 1,
     "netcup_final_passes": 0,
     "ci_published_binaries": 0,
     "frozen_bridges": 0,
@@ -37,5 +60,6 @@
     "cause": "No matching Netcup final receipt and composable binary are registered.",
     "unresolved_requirement": "Prepare exact endpoint source against the pinned published environment and obtain Netcup verification evidence."
   },
-  "next_branch": "spine/Spine_0001/top"
+  "next_branch": "spine/Spine_0001/top",
+  "exact_source_finalization": "EXACT_SOURCE_STAGED_FINAL_PASS_PENDING"
 }

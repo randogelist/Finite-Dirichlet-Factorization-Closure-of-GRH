@@ -50,17 +50,19 @@ Active Spine: `Spine_0001`.
 ## Evidence state
 
 ```text
-SOURCE_CANDIDATE
+NETCUP_WORK_PASS (exact external source overlay)
+EXACT_SOURCE_STAGED (active Spine branch)
 ```
 
-No Lean source has yet been compiled for this repository. No Netcup work pass, Netcup final pass, published binary, frozen bridge, or sealed Spine is claimed.
+The exact conditional module sources were compiled and audited on Netcup as the external WORK-0002 overlay (run 45540466620). The matching source bytes reside on [`spine/Spine_0001/top` at `33cae673`](https://github.com/randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH/commit/33cae6737d1bdb47692d1eeb94bb6cc98701d95b), tree `34fb7b1f24f863d2c272689ca3a57e74ba44ad45`. Netcup verified a clean checkout in staging run 45542301666. Main holds architecture and evidence only. See `evidence/work/NETCUP_WORK_PASS_45540466620.json` and `evidence/work/EXACT_SOURCE_PROVENANCE.json`. The work pass proves the conditional equivalence with the GRH proposition; it does not admit the proposed published witness. No Netcup final pass, published binary, frozen bridge, or sealed Spine is claimed.
 
 ## Execution policy
 
 - Local Lean and Lake execution are forbidden.
 - Assistant-side Lean and Lake execution are forbidden.
 - Authorized Lean execution is Netcup only.
-- GitHub Actions may validate receipts, hashes, manifests, and publish unchanged Netcup artifacts; it must not compile Lean.
+- GitHub Actions may relay explicit authenticated Netcup requests, retrieve diagnostics, verify receipts and hashes, and publish unchanged Netcup artifacts. It must not compile Lean or Lake, directly or through child processes, or launch the compiler service.
+- Netcup uses an independently managed persistent compiler service. Work requests must not silently update pinned dependencies or rebuild the base.
 - Prepared source is not verified proof.
 - Unknown evidence is never treated as a pass.
 
@@ -84,3 +86,7 @@ These are dependency candidates, not admitted binary evidence for this project.
 This project follows `randogelist/workflows-paradise` at the exact commit recorded in `WORKFLOW_PROVIDER.json`.
 
 The repository `main` branch contains architecture, canonical endpoints, registries, and integrated status only. Active proof development belongs on governed Spine, bridge-assembler, endpoint-recompiler, adapter, or seal branches.
+
+## Current certification gate
+
+`SPINE_COMPILED` reached by WORK-0002 (10.655 s). `NETCUP_CLEAN_EXACT_SOURCE_STAGED` reached for FINAL-0001. Finalization remains disabled; independent finalizer, dependency attestation and trusted signer configuration are pending. See `evidence/finalization/FINAL-0001/source-staging-evidence.json`.

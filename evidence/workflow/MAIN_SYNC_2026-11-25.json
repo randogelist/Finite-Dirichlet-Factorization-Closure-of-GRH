@@ -1,0 +1,42 @@
+{
+  "schema": "main-integrated-status-sync-v1",
+  "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "branch": "main",
+  "previous_main_commit": "a79d75bb33a16eaeab64132f95ab9a1057e844b6",
+  "source_spine_branch": "spine/Spine_0001/top",
+  "source_spine_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+  "source_spine_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+  "operational_evidence_commit": "2952d7289ad35a0ef1a28948154df6d0cfb1a522",
+  "old_provider_pin": "911540d4d2909ed1a99291b609a07e242167a61a",
+  "new_provider_pin": "907982e75e97f285a5461cba0ed2511122698be6",
+  "provider_semantic_diff": {
+    "commands": "Explicit authenticated Netcup work/final relay added; CI call unchanged.",
+    "statuses": "Unchanged.",
+    "schemas": "Exact provider pin retained.",
+    "protocol": "Transport-only Actions; independently managed Netcup compiler; no local or Actions Lean/Lake."
+  },
+  "work_pass": {
+    "request_id": "FD-FC-PGRH-WORK-0002",
+    "run_id": 45540466620,
+    "receipt_git_blob": "8f0b78eab0ead742912ec3e535468d28b099fd0f",
+    "status": "NETCUP_WORK_PASS",
+    "checkpoint": "SPINE_COMPILED"
+  },
+  "source_staging": {
+    "receipt_git_blob": "086b2e6953d21ea70bdceefc5fdea9818883c6ec",
+    "run_id": 45542301666,
+    "status": "NETCUP_CLEAN_EXACT_SOURCE_STAGED"
+  },
+  "finalization_request": "FD-FC-PGRH-FINAL-0001",
+  "finalization_enabled": false,
+  "goal_change": false,
+  "mathematical_source_change": false,
+  "active_lean_payload_on_main": false,
+  "evidence_promotion_beyond_existing_work_pass": false,
+  "final_pass": false,
+  "published": false,
+  "frozen": false,
+  "sealed": false,
+  "authorization": "User: sync main",
+  "sync_method": "Metadata and evidence only; no active proof payload merge."
+}

@@ -8,7 +8,7 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
   structural phase: SPINE_CONSTRUCTION
   active Spine: Spine_0001
   project status: OPEN
-  evidence status: B_TIER
+  evidence status: NETCUP_WORK_PASS (external exact overlay; no final pass)
 
 [CANONICAL ENDPOINTS]
   EP000001: FRONTIER_PUBLISHED := DirichletLZerosOnLine
@@ -17,11 +17,11 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
 [CANONICAL BRIDGES]
   BR000001: FRONTIER_PUBLISHED -> FiniteDirichletFactorizationGRH
     role: nontrivial finite-factor closure
-    status: PROPOSED
+    status: NETCUP_WORK_PASS (not frozen)
 
   BR000002: FiniteDirichletFactorizationGRH -> FRONTIER_PUBLISHED
     role: trivial singleton identity specialization
-    status: PROPOSED
+    status: NETCUP_WORK_PASS (not frozen)
 
 [PUBLISHED SOURCE CANDIDATE]
   repository: CocoSgt/riemann-hypothesis-lean
@@ -34,15 +34,18 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
 
 [WORKFLOW]
   provider: randogelist/workflows-paradise
-  exact pin: 911540d4d2909ed1a99291b609a07e242167a61a
-  version: 1.0.0
+  exact pin: 907982e75e97f285a5461cba0ed2511122698be6
+  version: 1.1.0
   local Lean/Lake: forbidden
   authorized Lean compiler: Netcup only
-  GitHub Actions Lean compilation: forbidden
+  GitHub Actions Lean/Lake compilation and compiler-service launch: forbidden
+  GitHub Actions explicit authenticated request relay and diagnostic retrieval: permitted
+  compiler: independently managed persistent Netcup service
+  implicit compile on source push: forbidden
 
 [FIRST OBSTRUCTIONS]
   OBS000001: published endpoint not admitted by matching Netcup final receipt
-  OBS000002: canonical Lean endpoint and bridge modules not yet written
+  OBS000002: exact source staged; finalizer, dependency attestation, signer and authenticated final pass pending
 
 [REQUIRED ROOTS]
   FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH
@@ -52,8 +55,12 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
   PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE_ATLAS
 
 [STATUS NON-CLAIMS]
-  no Lean source yet
-  no Netcup work pass
+  source branch: spine/Spine_0001/top
+  source commit: 33cae6737d1bdb47692d1eeb94bb6cc98701d95b
+  Statements.lean, ConditionalSpine.lean, Audit.lean present on active branch only
+  SPINE_COMPILED: REACHED
+  FINAL-0001 exact-source staging: PASS
+  WORK-0002: external Netcup work pass, source and six binary hashes verified
   no Netcup final pass
   no CI-published binary
   no frozen bridge

@@ -10,10 +10,38 @@
     {
       "id": "Spine_0001",
       "name": "Published frontier to finite factorization closure",
-      "nodes": ["A0", "A1"],
-      "bridges": ["BR000001", "BR000002"],
+      "nodes": [
+        "A0",
+        "A1"
+      ],
+      "bridges": [
+        "BR000001",
+        "BR000002"
+      ],
       "status": "OPEN_CHAIN",
-      "sealed": false
+      "sealed": false,
+      "conditional_work_checkpoint": "SPINE_COMPILED",
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "active_source": {
+        "branch": "spine/Spine_0001/top",
+        "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+        "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+        "classification": "EXACT_SOURCE_CANDIDATE_STAGED",
+        "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+        "work_result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+        "source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
+        "staging_receipt": "evidence/finalization/FINAL-0001/source-staging-evidence.json",
+        "staging_run_id": 45542301666,
+        "staging_artifact_id": 14989497781,
+        "finalization_request_id": "FD-FC-PGRH-FINAL-0001",
+        "finalization_authorized": false,
+        "dependency_attestation": "PENDING",
+        "trusted_signer": "PENDING",
+        "final_pass": false,
+        "published": false,
+        "frozen": false,
+        "sealed": false
+      }
     }
   ],
   "nodes": [
@@ -54,8 +82,9 @@
       "destination": "EP000002",
       "candidate_theorem": "FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH",
       "role": "NONTRIVIAL_FORWARD_CLOSURE",
-      "status": "PROPOSED",
-      "frozen": false
+      "status": "NETCUP_WORK_PASS",
+      "frozen": false,
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     },
     {
       "id": "BR000002",
@@ -63,15 +92,17 @@
       "destination": "EP000001",
       "candidate_theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED",
       "role": "TRIVIAL_SINGLETON_SPECIALIZATION",
-      "status": "PROPOSED",
-      "frozen": false
+      "status": "NETCUP_WORK_PASS",
+      "frozen": false,
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     }
   ],
   "identities": [
     {
       "id": "ID000001",
       "candidate_theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED",
-      "status": "PROPOSED"
+      "status": "NETCUP_WORK_PASS",
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     }
   ],
   "adapters": [

@@ -67,7 +67,7 @@ Proof spine:
 
 Role: nontrivial forward closure.
 
-Status: `PROPOSED`.
+Status: `NETCUP_WORK_PASS` (WORK-0002 overlay; not frozen).
 
 ## Bridge BR000002
 
@@ -83,7 +83,7 @@ Proof spine:
 
 Role: trivial specialization.
 
-Status: `PROPOSED`.
+Status: `NETCUP_WORK_PASS` (WORK-0002 overlay; not frozen).
 
 ## Identity
 
@@ -138,4 +138,6 @@ UNRESOLVED_REQUIREMENT
   binary receipt before freezing A0.
 ```
 
-No Lean verification claim is made by this document.
+## Conditional work checkpoint
+
+WORK-0002 compiled both implications, their equivalence and conditionalSpine with standard axioms only. Exact source commit `33cae6737d1bdb47692d1eeb94bb6cc98701d95b` is staged cleanly on Netcup. No final pass, frozen bridge or sealed Spine is claimed. The upstream GRH witness remains unadmitted.
