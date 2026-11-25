@@ -8,7 +8,7 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
   structural phase: SPINE_CONSTRUCTION
   active Spine: Spine_0001
   project status: OPEN
-  evidence status: B_TIER
+  evidence status: NETCUP_WORK_PASS (external exact overlay; no final pass)
 
 [CANONICAL ENDPOINTS]
   EP000001: FRONTIER_PUBLISHED := DirichletLZerosOnLine
@@ -45,7 +45,7 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
 
 [FIRST OBSTRUCTIONS]
   OBS000001: published endpoint not admitted by matching Netcup final receipt
-  OBS000002: canonical Lean endpoint and bridge modules not yet written
+  OBS000002: exact compiled overlay sources registered; clean final pass and authenticated package pending
 
 [REQUIRED ROOTS]
   FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH
@@ -55,8 +55,8 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
   PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE_ATLAS
 
 [STATUS NON-CLAIMS]
-  no Lean source yet
-  no Netcup work pass
+  Statements.lean, ConditionalSpine.lean, Audit.lean present
+  WORK-0002: external Netcup work pass, source and six binary hashes verified
   no Netcup final pass
   no CI-published binary
   no frozen bridge

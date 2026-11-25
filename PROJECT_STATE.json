@@ -7,7 +7,7 @@
   "status": "OPEN",
   "provider_pin": "WORKFLOW_PROVIDER.json",
   "notes": [
-    "The mathematical finite-product closure route is B-tier derived but no Lean source exists in this repository yet.",
+    "Conditional finite-product closure compiled and audited on Netcup WORK-0002; exact source candidate registered.",
     "The published dependency is a source candidate until exact Netcup import, compilation, and audit evidence are attached.",
     "No local or GitHub Actions Lean compilation is authorized."
   ]

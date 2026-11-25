@@ -2,8 +2,8 @@
   "schema": "factorization-closure-current-state-v1",
   "date": "2026-11-25",
   "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
-  "branch": "main",
-  "branch_role": "MAIN",
+  "branch": "spine/Spine_0001/top",
+  "branch_role": "SPINE",
   "mode": "A_TIER_PLANNING",
   "structural_phase": "SPINE_CONSTRUCTION",
   "active_spine": "Spine_0001",
@@ -18,15 +18,18 @@
       "FiniteDirichletFactorizationGRH conditional on FRONTIER_PUBLISHED",
       "reverse singleton specialization"
     ],
-    "externally_verified_in_this_repository": [],
+    "externally_verified_in_this_repository": [
+      "WORK-0002 conditional source overlay: two implications, equivalence, conditionalSpine"
+    ],
     "frozen": [],
-    "sealed": []
+    "sealed": [],
+    "work_pass_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
   },
   "evidence": {
     "source_candidate": true,
     "b_tier_derivation": true,
-    "prepared_source": false,
-    "netcup_work_passes": 0,
+    "prepared_source": true,
+    "netcup_work_passes": 1,
     "netcup_final_passes": 0,
     "ci_published_binaries": 0,
     "frozen_bridges": 0,
@@ -37,5 +40,6 @@
     "cause": "No matching Netcup final receipt and composable binary are registered.",
     "unresolved_requirement": "Prepare exact endpoint source against the pinned published environment and obtain Netcup verification evidence."
   },
-  "next_branch": "spine/Spine_0001/top"
+  "next_branch": "spine/Spine_0001/top",
+  "exact_source_finalization": "PENDING"
 }

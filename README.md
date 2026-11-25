@@ -50,10 +50,11 @@ Active Spine: `Spine_0001`.
 ## Evidence state
 
 ```text
-SOURCE_CANDIDATE
+NETCUP_WORK_PASS (exact external source overlay)
+EXACT_SOURCE_FINALIZATION_CANDIDATE (this branch)
 ```
 
-No Lean source has yet been compiled for this repository. No Netcup work pass, Netcup final pass, published binary, frozen bridge, or sealed Spine is claimed.
+The exact conditional module sources were compiled and audited on Netcup as the external WORK-0002 overlay (run 45540466620). This branch now contains their matching source bytes for clean exact-source finalization. See `evidence/work/NETCUP_WORK_PASS_45540466620.json` and `evidence/work/EXACT_SOURCE_PROVENANCE.json`. The work pass proves the conditional equivalence with the GRH proposition; it does not admit the proposed published witness. No Netcup final pass, published binary, frozen bridge, or sealed Spine is claimed.
 
 ## Execution policy
 

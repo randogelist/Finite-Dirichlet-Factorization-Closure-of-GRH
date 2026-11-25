@@ -10,10 +10,18 @@
     {
       "id": "Spine_0001",
       "name": "Published frontier to finite factorization closure",
-      "nodes": ["A0", "A1"],
-      "bridges": ["BR000001", "BR000002"],
+      "nodes": [
+        "A0",
+        "A1"
+      ],
+      "bridges": [
+        "BR000001",
+        "BR000002"
+      ],
       "status": "OPEN_CHAIN",
-      "sealed": false
+      "sealed": false,
+      "conditional_work_checkpoint": "SPINE_COMPILED",
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     }
   ],
   "nodes": [
@@ -54,8 +62,9 @@
       "destination": "EP000002",
       "candidate_theorem": "FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH",
       "role": "NONTRIVIAL_FORWARD_CLOSURE",
-      "status": "PROPOSED",
-      "frozen": false
+      "status": "NETCUP_WORK_PASS",
+      "frozen": false,
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     },
     {
       "id": "BR000002",
@@ -63,15 +72,17 @@
       "destination": "EP000001",
       "candidate_theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED",
       "role": "TRIVIAL_SINGLETON_SPECIALIZATION",
-      "status": "PROPOSED",
-      "frozen": false
+      "status": "NETCUP_WORK_PASS",
+      "frozen": false,
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     }
   ],
   "identities": [
     {
       "id": "ID000001",
       "candidate_theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED",
-      "status": "PROPOSED"
+      "status": "NETCUP_WORK_PASS",
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json"
     }
   ],
   "adapters": [

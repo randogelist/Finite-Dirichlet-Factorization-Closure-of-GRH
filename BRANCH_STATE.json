@@ -4,7 +4,7 @@
   "role": "SPINE",
   "active_scope": "Canonical source endpoint EP000001 FRONTIER_PUBLISHED.",
   "local_target": "Define the exact endpoint ABI, dependency adapter, and audit signature for FRONTIER_PUBLISHED without proving downstream closure.",
-  "evidence_status": "B_TIER",
+  "evidence_status": "NETCUP_WORK_PASS",
   "obstructions": [
     {
       "id": "OBS000001",
@@ -12,7 +12,16 @@
       "blocked_edge": "Published endpoint source -> admitted canonical FRONTIER_PUBLISHED endpoint",
       "cause": "No source-matched Netcup final pass or published composable binary has yet been attached.",
       "unresolved_requirement": "Prepare and externally verify the exact published endpoint adapter against the pinned source environment."
+    },
+    {
+      "id": "OBS000002",
+      "kind": "EXACT_SOURCE_FINALIZATION",
+      "blocked_edge": "Netcup work pass -> authenticated final pass -> CI binary publication",
+      "cause": "Only the overlay has passed, final certification has not run.",
+      "unresolved_requirement": "Clean exact commit build and audit; independent authenticated envelope; explicit CI publication."
     }
   ],
-  "provider_pin_file": "WORKFLOW_PROVIDER.json"
+  "provider_pin_file": "WORKFLOW_PROVIDER.json",
+  "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+  "exact_source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json"
 }
