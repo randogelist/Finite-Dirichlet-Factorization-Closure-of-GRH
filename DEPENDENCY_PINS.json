@@ -1,0 +1,26 @@
+{
+  "schema": "factorization-closure-dependency-pins-v1",
+  "workflow_provider": {
+    "repository": "randogelist/workflows-paradise",
+    "commit": "911540d4d2909ed1a99291b609a07e242167a61a",
+    "version": "1.0.0",
+    "status": "PINNED"
+  },
+  "published_frontier": {
+    "repository": "CocoSgt/riemann-hypothesis-lean",
+    "commit": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "module_candidate": "Main",
+    "theorem": "LFunction_eq_zero_re",
+    "statement": "DirichletLZerosOnLine",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "status": "SOURCE_CANDIDATE",
+    "admitted_binary": false
+  },
+  "architecture_reference": {
+    "repository": "randogelist/Generalized-Dirichlet-L-Function-Hypothesis",
+    "commit": "c399936b0b1bba945db1e745dfc03801589d2ba1",
+    "role": "REFERENCE_ONLY",
+    "status": "NOT_A_BUILD_DEPENDENCY"
+  }
+}
