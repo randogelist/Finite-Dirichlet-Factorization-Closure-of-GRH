@@ -1,0 +1,25 @@
+{
+  "schema": "workflow-sync-record-v1",
+  "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "branch": "spine/Spine_0001/top",
+  "base_project_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+  "old_provider_commit": "911540d4d2909ed1a99291b609a07e242167a61a",
+  "new_provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "old_version": "1.0.0",
+  "new_version": "1.1.0",
+  "authorization": "User: Adopt provider v1.1.0. Sync Workflow. Compile FD-FC-PGRH-WORK-0001 on Netcup.",
+  "diff": {
+    "commands": "Explicit authenticated work/final relay separate from CI call; go on unchanged.",
+    "statuses": "Unchanged.",
+    "schemas": "Same exact-pin schema, new version and exact commit.",
+    "protocols": "Transport-only relay, independent persistent Netcup service, no implicit source-push compilation; existing final archive protocol unchanged."
+  },
+  "resolved_mirror_conflict": "Old downstream execution-policy sentence omitted relay; replaced it with exact new authority.",
+  "unresolved_operational_gate": "Independent active worker deployment and actual work pass not verified.",
+  "mathematical_source_change": false,
+  "goal_change": false,
+  "evidence_promotion": false,
+  "unchanged_registry_git_blob": "0e7e6f1755a4486e500eadfad662de0663d8a5de",
+  "unchanged_current_state_git_blob": "5a82adafd26fe26cb0e0edf49eca0062770a8f18",
+  "unchanged_branch_state_git_blob": "dd8c566394f41d8cc1f654dfcdbb491aa63c9933"
+}

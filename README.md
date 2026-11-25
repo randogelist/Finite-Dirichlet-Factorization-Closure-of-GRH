@@ -60,7 +60,8 @@ No Lean source has yet been compiled for this repository. No Netcup work pass, N
 - Local Lean and Lake execution are forbidden.
 - Assistant-side Lean and Lake execution are forbidden.
 - Authorized Lean execution is Netcup only.
-- GitHub Actions may validate receipts, hashes, manifests, and publish unchanged Netcup artifacts; it must not compile Lean.
+- GitHub Actions may relay explicit authenticated Netcup requests, retrieve diagnostics, verify receipts and hashes, and publish unchanged Netcup artifacts. It must not compile Lean or Lake, directly or through child processes, or launch the compiler service.
+- Netcup uses an independently managed persistent compiler service. Work requests must not silently update pinned dependencies or rebuild the base.
 - Prepared source is not verified proof.
 - Unknown evidence is never treated as a pass.
 
