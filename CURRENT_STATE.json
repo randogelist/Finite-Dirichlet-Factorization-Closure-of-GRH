@@ -1,0 +1,41 @@
+{
+  "schema": "factorization-closure-current-state-v1",
+  "date": "2026-11-25",
+  "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "branch": "main",
+  "branch_role": "MAIN",
+  "mode": "A_TIER_PLANNING",
+  "structural_phase": "SPINE_CONSTRUCTION",
+  "active_spine": "Spine_0001",
+  "targets": {
+    "macro": "Externally verify and publish PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE from the exact published Dirichlet GRH anchor.",
+    "meso": "Initialize the governed repository and canonical theorem graph.",
+    "micro": "Prepare the canonical endpoint ABI for EP000001 and EP000002."
+  },
+  "reach": {
+    "reasoned": [
+      "FRONTIER_PUBLISHED",
+      "FiniteDirichletFactorizationGRH conditional on FRONTIER_PUBLISHED",
+      "reverse singleton specialization"
+    ],
+    "externally_verified_in_this_repository": [],
+    "frozen": [],
+    "sealed": []
+  },
+  "evidence": {
+    "source_candidate": true,
+    "b_tier_derivation": true,
+    "prepared_source": false,
+    "netcup_work_passes": 0,
+    "netcup_final_passes": 0,
+    "ci_published_binaries": 0,
+    "frozen_bridges": 0,
+    "sealed_spines": 0
+  },
+  "first_obstruction": {
+    "blocked_edge": "Published source candidate -> admitted FRONTIER_PUBLISHED endpoint",
+    "cause": "No matching Netcup final receipt and composable binary are registered.",
+    "unresolved_requirement": "Prepare exact endpoint source against the pinned published environment and obtain Netcup verification evidence."
+  },
+  "next_branch": "spine/Spine_0001/top"
+}
