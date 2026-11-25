@@ -1,0 +1,102 @@
+{
+  "schema": "factorization-closure-registry-v1",
+  "project": {
+    "id": "FD-FC-PGRH",
+    "name": "Finite Dirichlet Factorization Closure of Published GRH",
+    "status": "OPEN",
+    "structural_phase": "SPINE_CONSTRUCTION"
+  },
+  "spines": [
+    {
+      "id": "Spine_0001",
+      "name": "Published frontier to finite factorization closure",
+      "nodes": ["A0", "A1"],
+      "bridges": ["BR000001", "BR000002"],
+      "status": "OPEN_CHAIN",
+      "sealed": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A0",
+      "endpoint_id": "EP000001",
+      "name": "FRONTIER_PUBLISHED"
+    },
+    {
+      "id": "A1",
+      "endpoint_id": "EP000002",
+      "name": "FiniteDirichletFactorizationGRH"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "EP000001",
+      "canonical_name": "FRONTIER_PUBLISHED",
+      "candidate_lean_type": "DirichletLZerosOnLine",
+      "candidate_witness": "LFunction_eq_zero_re",
+      "source_repository": "CocoSgt/riemann-hypothesis-lean",
+      "source_commit": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+      "status": "SOURCE_CANDIDATE",
+      "frozen": false
+    },
+    {
+      "id": "EP000002",
+      "canonical_name": "FiniteDirichletFactorizationGRH",
+      "candidate_lean_type": "FiniteDirichletFactorizationGRH",
+      "status": "PROPOSED",
+      "frozen": false
+    }
+  ],
+  "bridges": [
+    {
+      "id": "BR000001",
+      "source": "EP000001",
+      "destination": "EP000002",
+      "candidate_theorem": "FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH",
+      "role": "NONTRIVIAL_FORWARD_CLOSURE",
+      "status": "PROPOSED",
+      "frozen": false
+    },
+    {
+      "id": "BR000002",
+      "source": "EP000002",
+      "destination": "EP000001",
+      "candidate_theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED",
+      "role": "TRIVIAL_SINGLETON_SPECIALIZATION",
+      "status": "PROPOSED",
+      "frozen": false
+    }
+  ],
+  "identities": [
+    {
+      "id": "ID000001",
+      "candidate_theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED",
+      "status": "PROPOSED"
+    }
+  ],
+  "adapters": [
+    {
+      "id": "AD000001",
+      "name": "Published Main endpoint to canonical FRONTIER_PUBLISHED",
+      "status": "PROPOSED"
+    }
+  ],
+  "roots": [
+    {
+      "id": "ROOT000001",
+      "candidate_theorem": "PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ROOT000002",
+      "candidate_theorem": "PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE_ATLAS",
+      "status": "PROPOSED"
+    }
+  ],
+  "binaries": [],
+  "trigger_events": [],
+  "seals": [],
+  "admission_checkers": [],
+  "witness_candidates": [],
+  "provider_pin": "WORKFLOW_PROVIDER.json"
+}
