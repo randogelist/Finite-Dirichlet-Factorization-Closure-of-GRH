@@ -210,7 +210,13 @@ lemma mem_GU (a : (𝔸f ℚ)ˣ) (h : xᴴ * x.1 = finAdeleIncl ℚ E a • 1) :
   simp [↓map_mul, ↓finIdeleAbs_principalIdele, finIdeleAbs, ideleAbs_eq_prod_of_v_eq_one,
     hu, -cast_inv]
   erw [and_iff_right_of_imp (⟨_, by simp, ·⟩)]
-  cases abs_choice s.1 <;> [use ν; use -ν] <;> simp [*, ν, ↓map_smul']
+  have normRat (D : Algebra ℚ ℚ) (q : ℚ) : (@Algebra.norm ℚ ℚ _ _ D) q = q := by
+    rw [Subsingleton.elim D (Algebra.id ℚ)]
+    exact DFunLike.congr_fun (Algebra.norm_self ℚ) q
+  have hsE : ((s : ℚ) : E) ≠ 0 := Rat.cast_ne_zero.mpr s.ne_zero
+  rcases abs_choice (s : ℚ) with hs | hs <;> [use ν; use -ν] <;>
+    simp [*, ν, ↓map_smul', neg_smul, s.ne_zero] <;>
+    simp [← Rat.cast_inv, Rat.cast_smul_eq_qsmul E, *, s.ne_zero]
 
 lemma mem_GUPlus_of_mem_levelGU : x ∈ levelGU n 𝔑 → x ∈ GUPlus E n :=
   .imp_right (·.1.isIntMatrix_inv)

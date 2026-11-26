@@ -10,26 +10,20 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "4853b152d64b2508c8be16f6908f189a5059d84c",
+  "source_tree": "805575ab9ce1ee9d83cd32786a1bf067f9cee9e5",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-v6-ErrorsOnly/Watch.cmd",
-    "source_commit": null,
-    "preceding_adapter_commit": "6400ce84245ff6edafea30a636e73fcbbcfab451",
+    "runner": "Compact-GRH-4330-Local-v7/Run.cmd",
+    "source_commit": "271adac39ebed529561d40cd5e3eb944247244a9",
     "platform": "native Windows",
+    "lean": "4.33.0",
     "result": "BUILD_ERRORS_REPORTED",
     "failed_modules_reported": [
-      "Lib.Shimura.ThetaNormality.NormalGeneration",
-      "Lib.DiscreteSeries.Theta.LocalThetaCorrespondence",
-      "Lib.CM.LocalHeight.IntegralParameter",
-      "New.Heights.OneDeterminant",
-      "Lib.Cohomology.ProperBaseChange.PointwiseTests",
-      "Lib.PadicComparison.Duality.IntegrationOverLine"
+      "Lib.Shimura.IntegralModel.NeatLevel"
     ],
-    "source_diagnostic_count": 27,
     "axiom_audit": "NOT_REACHED"
   }
 }
