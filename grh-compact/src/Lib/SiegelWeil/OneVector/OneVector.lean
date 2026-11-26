@@ -63,9 +63,21 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
      ← @IsIntegralClosure.isIntegral_iff _ ℤ, ← isIntegral_algebraMap_iff (A := R) (B := E), R,
      mul_comm (ι a).2.1, codifferent,
       differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 R) (𝓞 E)]
-    exact Ideal.map_le_iff_le_comap (f := algebraMap (𝓞 R) (𝓞 E))
+    refine (Ideal.map_le_iff_le_comap (f := algebraMap (𝓞 R) (𝓞 E))
       (I := differentIdeal ℤ (𝓞 R)) (K := (Subalgebra.toSubmodule ⟨_, @coe_mem_Ô E _ _⟩).comap
-        (LinearMap.toSpanSingleton (𝓞 E) (𝔸f E) (ι a).2.1))) (fun z ↦
+        (LinearMap.toSpanSingleton (𝓞 E) (𝔸f E) (ι a).2.1))).trans ?_
+    change (∀ d ∈ differentIdeal ℤ (𝓞 R),
+      (algebraMap E (𝔸f E)) (algebraMap R E (d : R)) *
+        (algebraMap E (𝔸f E)) (algebraMap R E a) ∈ Ô E) ↔
+      ∀ d ∈ differentIdeal ℤ (𝓞 R),
+        (algebraMap R (𝔸f R)) (d : R) * (algebraMap R (𝔸f R)) a ∈ Ô R
+    refine forall_congr' fun d ↦ imp_congr_right fun _ ↦ ?_
+    calc
+      _ ↔ IsIntegral ℤ (algebraMap R E ((d : R) * a)) := by
+        simpa only [map_mul] using (algebraMap_mem_Ô (E := E) (x := algebraMap R E ((d : R) * a)))
+      _ ↔ IsIntegral ℤ ((d : R) * a) := isIntegral_algebraMap_iff (algebraMap R E).injective
+      _ ↔ _ := by
+        simpa only [map_mul] using (algebraMap_mem_Ô (E := R) (x := (d : R) * a)).symm) (fun z ↦
     (exists_sub_mem_Ô (stdLattice.traceOneAdele * z.1)).imp' _
     fun _ h _ ↦ ψf_of_mem ∘ mul_mem (by simpa [← add_mul, ← map_add, sub_add_sub_comm,
     ← trace_maximalReal_eq_add_star] using! add_mem h (star_mem_Ô h))) exists_mixedEquiv_maximalReal

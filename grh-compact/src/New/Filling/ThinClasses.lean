@@ -77,19 +77,29 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
     (frameX₀Part ((u v)⁻¹ * S.ratToInf p₀ v) * inclMatrix ℂ (castLE j.is_le))
   apply (mul_le_mul_right ((lintegral_pi_prod ..).trans_le (prod_mono' iK)) _).trans'
   have := IsOpen.measurableSet (s := X) isOpen_ball
-  grw [← volume_pi, ← lintegral_const_mul, ← tsum_congr fun p ↦
-    (lintegral_sub_right_eq_self _ (L _)).trans (lintegral_indicator ‹_› _), ← lintegral_tsum]
+  grw [← volume_pi, ← lintegral_const_mul, ← tsum_congr fun p : B ↦
+    (lintegral_sub_right_eq_self _ (L (l p.1))).trans (lintegral_indicator ‹_› _), ← lintegral_tsum]
   any_goals fun_prop
   gcongr
   set w := fun _ : B ↦ _
-  choose q W using (w.support.pairwise_eq_iff_exists_eq (l ·)).1 fun _ hp _ h _ ↦ sub_eq_zero.1
-    (ext fun a _ ↦
+  choose q W using (w.support.pairwise_eq_iff_exists_eq (l ·)).1 fun p hp p' h _ ↦ sub_eq_zero.1
+    (ext fun a col ↦
     col_eq_zero_of_norm_lt_one (c := c) (by simp [Matrix.map_sub, IsIntMatrix.sub, *]) a fun v ↦ by
     simp [w] at h hp
     have e := X.sub_mem_sub h.1 hp.1
-    simp [X, L, pi_norm_lt_iff, norm_lt_iff, ← sub_mul,
-      ← lt_div_iff₀ (by positivity : 0 < |S.b| / π)] at e ⊢
-    grw [e, pi_le_four] <;> simp [field, Nonempty.intro a]; nlinarith [S.k_le_b])
+    simp [X, L, pi_norm_lt_iff, norm_lt_iff, ← sub_mul, abs_of_pos o, abs_of_pos pi_pos] at e ⊢
+    have hentry (row : 𝔰.κ) :
+        ‖Φ v (l p.1 row col) - Φ v (l p'.1 row col)‖ < 8 / S.b := by
+      have hscaled := (lt_div_iff₀ (div_pos o pi_pos)).2 (e v row col.1 col.2)
+      rw [div_div_eq_mul_div] at hscaled
+      exact hscaled.trans_le ((div_le_div_iff_of_pos_right o).2 (by linarith only [pi_le_four]))
+    calc
+      _ ≤ ∑ _row : 𝔰.κ, (8 / S.b) ^ 2 :=
+        Finset.sum_le_sum fun row _ ↦ pow_le_pow_left₀ (norm_nonneg _) (hentry row).le 2
+      _ = (𝔰.k : ℝ) * (8 / S.b) ^ 2 := by simp [Shape.k]
+      _ ≤ S.b * (8 / S.b) ^ 2 := mul_le_mul_of_nonneg_right S.k_le_b (sq_nonneg _)
+      _ = 64 / S.b := by field_simp [o.ne'] <;> ring
+      _ < 1 := (div_lt_iff₀ o).2 (by linarith only [b]))
   grw [tsum_classCutoff_box_le (V := (piMap fun v ↦ ((Fintype.linearCombination ℂ _).restrictScalars
     ℝ).compLeft _).range) (fun _ ↦ Subtype.ext) (fun p hp ↦ ⟨O _ (hB p.2), by simp, by
     exact (by simpa [schurWeight, boxCutoff, W p hp] using hp :).2.1.1, ?_⟩) fun p a r b ↦

@@ -10,25 +10,27 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "878e005e1f8e8758040f32473b132b3bd25a601c",
+  "source_tree": "2ecce9088f82a744edbafeb7e801eb0e682b2f1b",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-Local-v9/Run.cmd",
-    "source_commit": "f443257649766483454627b1c615ec1b86f9faf7",
+    "runner": "Compact-GRH-4330-Local-v10/Run.cmd",
+    "source_commit": "10f4facaba93f3b617db12d0fbf29b299394e68d",
     "platform": "native Windows",
     "lean": "4.33.0",
     "result": "BUILD_ERRORS_REPORTED",
     "failed_modules_reported": [
-      "Lib.CM.KroneckerLimit.LogTheta",
-      "Lib.Cohomology.ProjectiveLine.NormalizationPullback",
-      "Lib.Cyclotomic.Kolyvagin.ComponentBound",
-      "Lib.Shimura.Eigenspace.EigenQuotient",
+      "Lib.Cohomology.PointClass.LinePointClass",
       "Lib.SiegelWeil.OneVector.OneVector",
+      "New.Filling.ThinClasses"
+    ],
+    "previously_failed_modules_reported_built": [
       "Lib.Weil.Periods.BesselIntegral",
-      "New.RealPlace.BandLimits"
+      "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+      "Lib.Cohomology.ProjectiveLine.NormalizationPullback",
+      "Lib.Shimura.Eigenspace.EigenQuotient"
     ],
     "axiom_audit": "NOT_REACHED"
   }

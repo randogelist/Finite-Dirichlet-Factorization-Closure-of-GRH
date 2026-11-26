@@ -119,9 +119,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line : ∃ η, hodgeTateMap 1 (po
       erw [desc_of, desc_of, desc_of, IsUnit.unit_spec]
       simp [A, charTwist, pointOrTorus, AddEquiv.ulift, -AddMonoidAlgebra.coe_algebraMap,
         -Bool.cond_eq_ite]
-      erw [AddMonoidAlgebra.lift_single]
-      simp [-AddMonoidAlgebra.coe_algebraMap]
-      erw [AlgHom.commutes, teichmullerLift_epsTilt]; rfl)))]
+      rw [teichmullerLift_epsTilt c])))]
   have m A ψ := @relFreeAb.mk_eq_zero _ _ _ (offPoints {affinePoint 0 0}) A _ ((offPoints _).map ψ
     (a := (stdChart k 1 1).point)
     fun K ψ h ⟨_, rfl, e⟩ ↦ by have := h.nontrivial; simpa using (mk_mem_stdChart_iff ..).1 ⟨_, e⟩)
