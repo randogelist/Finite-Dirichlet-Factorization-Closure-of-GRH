@@ -41,7 +41,7 @@ lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.1 w) ≤ 1 �
   rw [count_well_defined K (a := b) (J := .span {a})]
   · simp_all [valuation_of_algebraMap, intValuation_def, inv_mul_eq_div, nonZeroDivisors.ne_zero hb]
   · exact spanSingleton_ne_zero_iff.2 (by simp_all [nonZeroDivisors.ne_zero hb])
-  · rw [coeIdeal_span_singleton, ← map_mul, inv_mul_eq_div]
+  · rw [coeIdeal_span_singleton, FractionalIdeal.spanSingleton_mul_spanSingleton, inv_mul_eq_div]
   · aesop (add simp [ne_comm])
 
 lemma exists_idele_classGroup_hom : ∃ c : (𝔸f K)ˣ →* ClassGroup (𝓞 K), c.ker = principalIdele.range

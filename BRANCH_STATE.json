@@ -10,25 +10,17 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "7863e454ae73ecc64153339912ba83f8a038257f",
+  "source_tree": "bb6c300336b001a67f4cca3e6b190fcb8720cd7e",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "source_commit": "bb36c16f165d31385c34e472ba58712833770a55",
+    "source_commit": "3cbd1aca5f2e6d49a3cd1d4c73994a14f8347f0e",
     "platform": "native Windows",
     "lean": "4.33.0",
-    "run_id": "20261126T172003Z-6d37574d",
     "result": "BUILD_ERRORS_REPORTED",
     "confirmed_compiled": [
-      "Lib.Cohomology.Hodge.CupProduct",
-      "Lib.Adelic.Adeles.CoprimeValuation",
-      "Lib.Cohomology.Etale.RelativeChains",
-      "New.Endgame.PrimeError",
-      "New.Endgame.OneSidedCriterion"
-    ],
-    "failed_modules_reported": [
       "Lib.General.LinearAlgebra.BlockDiagonalDet",
       "New.TwistedHecke.RootLemma",
       "Lib.GLn.SchurModule.Interlacing",
@@ -37,6 +29,10 @@
       "Lib.Weil.Construction.GaussSumSign",
       "Lib.Cohomology.ProjectiveLine.LineChernClass",
       "Lib.Cohomology.Hodge.GrothendieckSymbol"
+    ],
+    "failed_modules_reported": [
+      "Lib.ClassField.Places.AdeleNorm",
+      "Lib.PadicComparison.Duality.MovingKernel"
     ],
     "axiom_audit": "NOT_REACHED"
   }

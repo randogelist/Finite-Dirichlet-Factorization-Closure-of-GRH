@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The native Windows v4 run reused Mathlib and compiled `CupProduct`, `CoprimeValuation`, `RelativeChains`, `PrimeError`, and `OneSidedCriterion`. This revision ports proofs in the eight modules reported as failing and applies the same two Mathlib API changes at eight downstream sites. A native build of `+Main` and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
+The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The native Windows v5 run compiled all eight modules that had failed in v4. Its installer retained the five sampled compiled files and Lake reused the Mathlib cache. This revision updates the singleton fractional ideal calculation in `AdeleNorm` and the category-of-elements equality in `MovingKernel`. The native build of `+Main` and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
 
 
 This repository is the governed formalization project for the paper-facing theorem:

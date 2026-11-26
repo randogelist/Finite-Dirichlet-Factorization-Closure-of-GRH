@@ -59,9 +59,10 @@ lemma exists_move_kernel (K : TorsionCoeff g) (hQ : ∀ c m, m.IsMaximal → ∃
   replace z c k := @h (cons x q') (cons _ q') c (cases (z c k) (by simp))
   have E : IsLocallyEverything _ (((L x').topLocus ⊓ ((L x).topLocus ⊔ J.topLocus)).preimage
     (L _).topLocus.ι) := fun c y m M ↦ (hQ c m M).elim
-    fun _ ⟨f, k⟩ ↦ have n T := k ▸ map_eq T f ▸ Ideal.map_eq_bot_iff_le_ker _
-    by cases not_or_of_imp fun a b ↦ M.ne_top (eq_top_mono ((n _).1 (congr(I.I (.mk $(z _ ((n _).2
-      b)))) ▸ (n (L _)).2 a))
+    fun d' ⟨f, k⟩ ↦ have n T := k ▸ map_eq T f ▸ Ideal.map_eq_bot_iff_le_ker _
+    by cases not_or_of_imp fun a b ↦ M.ne_top (eq_top_mono ((n _).1
+      (congrArg (β := Ideal ((ringOf g).obj d')) (fun p ↦ I.I (X.elementsMk (g.obj d') p))
+        (z d' ((n J).2 b)) ▸ (n (L _)).2 a))
       y.2) <;> peel exists_notMem_eq_top _ ‹_› <;> use Subtype.prop _, by tauto
   refine ((relFreeAb.isCohomEquiv_of_le inf_le_left (K.zariski_descent E)).bijective_totalH.2
     ((K.mulClass ξ.toTotalH (pullbackAlong (relFreeAb.map (𝟙 _) inf_le_left) δ)).pullbackAlong
