@@ -315,7 +315,7 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
     choose u k v m e using (DoubleCoset.eq _ _ g _).1 (R ⟦g⟧).1.symm
     refine ENNReal.tsum_prod ▸ .trans (tsum_congr fun (b, a) ↦ if_congr
       (((congrArg ρ ((DoubleCoset.eq _ _ _ g).2 ⟨_,
-      one_mem _, _, b.2, by simp [g, mul_assoc]⟩)).trans e).congr_left.trans ⟨fun f ↦ ?_,
+      (a⁻¹).2, _, b.2, by simp [g, mul_assoc]⟩)).trans e).congr_left.trans ⟨fun f ↦ ?_,
       by simp_all [g, mul_assoc]⟩) rfl rfl) (tsum_ite_eq ⟨⟨⟨v, m.1⟩, m⟩⁻¹, u, k⟩ 1)
     obtain ⟨⟨w, l⟩, ⟨⟩⟩ := mul_left_surjective ⟨u, k⟩ a
     have e' := by simpa [mul_assoc] using congr($f * b)

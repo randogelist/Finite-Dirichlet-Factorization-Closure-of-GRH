@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v10 Windows run built `BesselIntegral`, `ComponentBound`, `NormalizationPullback`, and `EigenQuotient`. Its log reported failures in `OneVector`, `ThinClasses`, and `LinePointClass`. This revision adds the integrality comparison between the two fields, proves the coordinate sum bound explicitly, and applies the existing Teichmüller lift identity. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
+The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v11 Windows run built `ThinClasses`, `OneVector`, and `LinePointClass`. It reported failures in `New.Filling.BlockBound` and `Lib.Cohomology.PointClass.GaloisRep`. This revision uses the inverse left witness in the double-coset equality and removes a tactic following a closed singleton goal. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
 
 
 This repository is the governed formalization project for the paper-facing theorem:
