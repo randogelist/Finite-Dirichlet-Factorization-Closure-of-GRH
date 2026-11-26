@@ -150,7 +150,7 @@ lemma exists_summable_zeroTerm_bound (hm : 2 * card p < card m) :
   let K := Subtype.mk _
     ((hN.image_auto (P.radicalElt 0)).mul (hΩ.image_auto ((P.levi (dyadicDiag d, 1))⁻¹ * ·.2)))
   obtain ⟨⟨R, hR⟩, ⟨F, hF⟩, C, hC, hB⟩ := exists_zeroTerm_normalisedTorus_le T P P P.kCoord
-    (by simp) K.2, (tendsto_coe_cofinite_of_isDiscrete S.ratEmbed_injective
+    (by simp) K.2, (tendsto_coe_cofinite_of_discrete S.ratEmbed_injective
       ⟨S.discreteTopology_Gamma⟩
     (K.2.inv.mul K.2).compl_mem_cocompact).exists_encard_eq_coe,
     encard_hermitian_le (((isCompact_closedBall_prod_integral (E := E)).matrix.prod

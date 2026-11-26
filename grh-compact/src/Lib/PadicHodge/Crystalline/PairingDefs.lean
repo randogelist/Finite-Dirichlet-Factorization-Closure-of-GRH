@@ -76,6 +76,6 @@ lemma exists_isKilledBy_tateDual_tensor {s q r} (hs : IsWeilPair (toGp s) 0) (m 
   obtain _ := fun n ↦ linearFrob_baseChangePairing v (hs.pow n) u B (by tauto) t,
     fun a b ↦ congr(lift ((baseChangePairing
     B).restrictScalars₁₂ ..) (map (c m a) (c m' b) (f.symm $A.aeval_self_charpoly 1)))
-  ext z; exact z.inductionOn (by simp_all [coefEnd, A, B, c, baseChangePairing,
+  ext z; exact z.induction_on (by simp) (by simp_all [coefEnd, A, B, c, baseChangePairing,
     aeval_eq_sum_range, ↓aeval_modByMonic_eq_self_of_root, eval₂_map, ← mk_X, ← aeval_def,
     ← map_pow, DFunLike.ext_iff, ← linearFrob_pow]) (by grind [tmul_add])

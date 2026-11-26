@@ -66,7 +66,14 @@ lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZaris
   have D {c} (t : tateModule g c) : ℓ • t.1.comp (.mulRight ℓ⁻¹) = t.1 := by
     ext; simp [← map_nsmul, mul_left_comm]
   refine LocalIso.isCohomEquiv ⟨fun c (s : S' c) e ↦ hF fun d f m M ↦ ?_,
-    fun c t ↦ t.inductionOn (fun s t ↦ hF fun d f m M ↦ ?_) fun _ _ ↦ add_mem⟩
+    fun c t ↦
+      let α := tensorPoint (tateGen g) S'
+      let π := ((abCoker.π α).app c).hom
+      let Z := locallyZero F (abCoker α) c
+      TensorProduct.induction_on (motive := fun v ↦ π v ∈ Z) t
+        (by simpa only [map_zero] using Z.zero_mem)
+        (fun s t ↦ hF fun d f m M ↦ ?_)
+        (fun _ _ hx hy ↦ by simpa only [map_add] using Z.add_mem hx hy)⟩
   all_goals
     let ε := tateGen g c (.of ⟨⟩)
     let ψ := (algebraMap _ (Localization.AtPrime m)).comp ((ringOf g).map f.1).1

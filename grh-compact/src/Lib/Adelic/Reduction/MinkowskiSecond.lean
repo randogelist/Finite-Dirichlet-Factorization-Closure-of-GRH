@@ -106,7 +106,7 @@ lemma G.continuous_iff {X} [TopologicalSpace X] {f : X → G E s} :
 instance {E : Type _} [Field E] [CMType E] (W : Space E n 1) : DiscreteTopology W.Γf :=
     continuous_subtype_val.discrete_of_tendsto_cofinite_cocompact (.mono_left (by
   simpa [← Filter.coprod_cocompact] using!
-    W.ratEmbed.tendsto_coe_cofinite_of_isDiscrete W.ratEmbed_injective
+    W.ratEmbed.tendsto_coe_cofinite_of_discrete W.ratEmbed_injective
     ⟨W.discreteTopology_Gamma⟩) Set.rangeFactorization_surjective.le_map_cofinite)
 
 open Complex Int _root_.Matrix Finset Function

@@ -114,7 +114,7 @@ lemma IsAppellHumbert.summable_and_analyticAt_tsum {P b} [FinComplexSpace P] {T 
       simp_all [X]; grind [sq_nonneg, norm_zero, sq_abs, zero_re])).curry_nhds.exists_gt
   have s := (summable_of_isBigO (ZLattice.summable_norm_rpow _ _ (sub_one_lt _)) (.comp_tendsto
     (isLittleO_exp_neg_mul_rpow_atTop one_pos _).isBigO (tendsto_norm_cocompact_atTop.comp
-    (L.toAddSubgroup.tendsto_coe_cofinite_of_isDiscrete ⟨‹IsFullRankLattice _›.1⟩)))).mul_left
+    (L.toAddSubgroup.tendsto_coe_cofinite_of_discrete ⟨‹IsFullRankLattice _›.1⟩)))).mul_left
     (c⁻¹ ^ 2).exp
   exact (fun n ↦ ⟨s.of_norm_bounded (n.self_of_nhds · |>.2), funext (integral_count_eq_tsum <| t ·)
     ▸ analyticAt_of_eventually_differentiable (eventually_differentiableAt_integral

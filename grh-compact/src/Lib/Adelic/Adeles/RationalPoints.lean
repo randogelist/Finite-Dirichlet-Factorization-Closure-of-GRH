@@ -118,7 +118,7 @@ instance instLatMatrix𝔸RatM : IsCovolOneLattice (ratMatrices E m n) :=
 omit [SecondCountableTopology B] [LocallyCompactSpace B] [(@volume B _).IsAddHaarMeasure] in
 lemma IsCovolOneLattice.finite_preimage (k : IsCompact C) (h : IsCovolOneLattice f.range) (i :
   (⇑f).Injective := by simp [injective_iff_map_eq_zero, funext_iff, ← Matrix.ext_iff]) : (f ⁻¹'
-  C).Finite := by simpa using f.tendsto_coe_cofinite_of_isDiscrete i ⟨h.1⟩ k.compl_mem_cocompact
+  C).Finite := by simpa using f.tendsto_coe_cofinite_of_discrete i ⟨h.1⟩ k.compl_mem_cocompact
 
 section
 

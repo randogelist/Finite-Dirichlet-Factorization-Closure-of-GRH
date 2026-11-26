@@ -122,7 +122,7 @@ lemma exists_period_map [Flat S K] (h : IsPeriodRingPair p S K) : ∃ J : ∀ Y,
     (finite_and_primitive_comparison Ω (isAcyclicAt_almostCoeff h.pFlat_smul_eq_zero)
     Y).elim fun hN P ↦ (hB hN (isAffinelyCovered_algPoints (ι := algFunctor) (·.isTest.2)
     _).hasFlatBaseChange finite_padic_cohomology (P.2 he) n).comp ((hN ..).comp (E Y).bijective)⟩
-  all_goals refine (reindex_equiv (E _).symm).1.2 (·.inductionOn (fun a x ↦ (hT _ _ _
+  all_goals refine (reindex_equiv (E _).symm).1.2 (·.induction_on (by simp) (fun a x ↦ (hT _ _ _
     (x.map _ _ n)).trans ?_) (by simp_all))
   · simpa [hT] using (map_pull_eq_pull_map ..).symm
   simp [hT, pull_trans, ← map_pull_eq_pull_map (Category.id_comp _)]

@@ -151,7 +151,7 @@ lemma IsPotCrys.top_le_span_fixed (h : IsPotCrys ρ) (δ : R →ₐ[ℤ_[p]] Pad
     (((liftBaseChange Bcris (((IsScalarTower.toAlgHom _ _ BdR).comp δ).toLinearMap.compLeft ι ∘ₗ
     e.equivFun.1)).map_span_le _ (restrictScalars ..)).2 (fun y h ↦ subset_span (by
     apply EventuallyEq.trans _ (h.out.mono fun _ ↦ congrArg _)
-    exact y.inductionOn (fun _ x ↦
+    exact y.induction_on (by simp [Filter.EventuallyEq, tensorAction]) (fun _ x ↦
       .mono (.all (eventually_nearOne_apply_eq Γ <| δ <| e.1 x ·)) (by
       simp [funext_iff, tensorAction, ← toMatrix_mulVec_repr e, mulVec_eq_sum, Algebra.smul_def,
         mul_sum]

@@ -146,9 +146,38 @@ lemma TwistingData.root_lemma i (ha : a ≠ a') τ c {f α} (l : ℕ) (h : ∀ g
   convert by simpa [H, eq_zero_iff_dvd] using V (weight m α) D
   exact f.induction_on' (fun β r ↦ by
     simp [χ, aeval_monomial, monomial_pow, u, Finsupp.prod, ← monomial_sum_prod, ← single_finsetSum,
-      ↓coeff_uniqueAlgEquiv, apply_ite AddMonoidAlgebra.coeff,
-      DFunLike.ite_apply, ← ite_and, -single_mul]; congr!
-    use by bound, fun _ : mapDomain .. = _ ∧ weight m β = _ ↦ by
-      simpa +zetaDelta [*, by
-        simpa +zetaDelta [*, add_comm, weight_single, T.prime.ne_zero,
-        -ite_mul] using congr(($(hm α) + $((hm β).symm)).weight m)] using (hm β).symm) (by simp_all)
+      ↓coeff_uniqueAlgEquiv, DFunLike.ite_apply, ← ite_and, -single_mul]; congr!
+    change (if β = α then r else 0) =
+      coeff (single () (weight m α))
+        (if mapDomain π β = mapDomain π α then
+          C r * monomial (single () (weight m β)) 1 else 0)
+    by_cases hβα : β = α
+    · subst β
+      simp [MvPolynomial.C_mul_monomial]
+    · rw [if_neg hβα]
+      by_cases hπ : mapDomain π β = mapDomain π α
+      · have hw : weight m β ≠ weight m α := by
+          intro heq
+          have hyx := (‹∀ s t, y s ≠ x t ∧ x s ≠ y t› i i).1
+          have hy : m (y i) = 0 := by
+            change (if y i = x i then T.P ^ (i - i).val else 0) * T.q = 0
+            rw [if_neg hyx, zero_mul]
+          have hx : m (x i) = T.q := by
+            change (if x i = x i then T.P ^ (i - i).val else 0) * T.q = T.q
+            simp
+          have hwπ (γ : Fin k × ZMod N →₀ ℕ) :
+              weight m (mapDomain π γ) = weight m γ + γ (y i) * T.q := by
+            simpa only [map_add, weight_single, hy, hx, Nat.nsmul_eq_mul, mul_zero, add_zero]
+              using congrArg (weight m) (hm γ)
+          have hsum := (hwπ β).symm.trans ((congrArg (weight m) hπ).trans (hwπ α))
+          rw [heq] at hsum
+          have hq : 0 < T.q := pow_pos (pow_pos T.prime.pos _) _
+          have hcount := Nat.eq_of_mul_eq_mul_right hq (Nat.add_left_cancel hsum)
+          apply hβα
+          have hβ := (hm β).symm
+          rw [hcount, hπ, hm α] at hβ
+          exact add_right_cancel hβ
+        have hsingle : single () (weight m β) ≠ single () (weight m α) :=
+          fun hsingle ↦ hw (Finsupp.single_injective () hsingle)
+        simp only [if_pos hπ, MvPolynomial.C_mul_monomial, mul_one, coeff_monomial, if_neg hsingle]
+      · simp [hπ]) (by simp_all)

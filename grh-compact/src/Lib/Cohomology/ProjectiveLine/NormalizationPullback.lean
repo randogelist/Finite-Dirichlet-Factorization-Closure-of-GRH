@@ -183,8 +183,8 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
   simpa -dsimp [map_comp_assoc,
     TotalH.map_map] using! congr(comp (.map (restrictAlong _) $b) _).symm
   exact fun _ ↦ ((IsCohomEquiv.of_isIso (NatIso.ofComponents (F := abTensor (abTensor _ (freeAb _))
-    _) (fun _ ↦ (rightComm ℤ ..).toAddCommGrpIso) fun _ ↦ addCommGrp_tensor_hom_ext (·.inductionOn
-    (by tauto) (by simp_all [add_tmul]))).1).bijective_totalH.1.comp (sliceEquiv (N :=
+    _) (fun _ ↦ (rightComm ℤ ..).toAddCommGrpIso) fun _ ↦ addCommGrp_tensor_hom_ext (·.induction_on
+    (by simp) (by tauto) (by simp_all [add_tmul]))).1).bijective_totalH.1.comp (sliceEquiv (N :=
     abTensor (freeAb _) _).symm.injective.comp (DirectSum.of_injective _))).subsingleton
 
 end

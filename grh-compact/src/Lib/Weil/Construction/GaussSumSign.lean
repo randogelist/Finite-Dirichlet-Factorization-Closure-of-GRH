@@ -15,7 +15,9 @@ lemma eq_one_of_orbits {X} [AddCommGroup X] [Fintype X] (f : X → X) (F : X →
   by_contra; let s x : Finset X := {x, f x, -x, -f x}
   have E : r ^ b • ((Finset.univ.erase 0).sum F / 4) = ((r ^ a + r ^ b) / -4 : ℚ) := by
     have := congr(star $e); simp_all [IsSelfAdjoint, ↓star_mul', ← c.inv_eq_conj]; grind [norm_zero]
-  have ⟨k, _⟩ := (IsIntegral.smul _ ?_).exists_int_iff_exists_rat.1 ⟨_, E.symm⟩
+  have ⟨k, hk⟩ := (IsIntegral.smul (x := (Finset.univ.erase 0).sum F / 4)
+    (r ^ b : ℤ) ?_).exists_int_iff_exists_rat.mp ⟨_, E⟩
+  replace hk := hk.symm
   simp_all [field]; norm_cast at *
   grind [(hr.pow · |>.eq)]
   rw [Finset.sum_div, ← Finset.sum_fiberwise_of_maps_to fun _ ↦ Finset.mem_image_of_mem s]

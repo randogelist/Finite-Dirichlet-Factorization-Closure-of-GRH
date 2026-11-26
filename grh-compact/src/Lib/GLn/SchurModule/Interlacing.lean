@@ -51,6 +51,12 @@ lemma HasLeadingTerm.leadingCoeff_mem_nabla (hf :
   refine (IsRegular.right · ((sum (fun n ↦ mul of_monomial (prod fun j ↦ by
     simpa only [pow_eq_prod_const] using! prod fun _ ↦ sum (fun _ ↦ mul of_monomial of_monomial) j
       (by grind [columnOrder_lt_of_eq_above j]))) _ ?_ ?_).2.symm.trans
-      ((congrArg (AddMonoidAlgebra.coeff · _) H).trans ?_)))
+      ((congrArg (MvPolynomial.coeff _) H).trans ?_)))
     (by simpa using .monomial (.prod (by simp))) <;> simp_all [leadingCoeff, ↓prod_add_index',
-    pow_add, ↓prod_mapDomain_index, ← C_mul', lt_iff_le_and_ne] <;> grind [columnOrder.le_degree]
+    pow_add, ↓prod_mapDomain_index, ← C_mul', lt_iff_le_and_ne] <;> first
+  | ac_rfl
+  | intro i hi
+    have hle := columnOrder.le_degree (f := rowExpansion x f) (d := i)
+      (by first | exact hi | exact MvPolynomial.mem_support_iff.mpr hi)
+    grind
+  | grind [columnOrder.le_degree]

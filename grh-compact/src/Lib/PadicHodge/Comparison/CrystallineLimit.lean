@@ -275,7 +275,7 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
     _ ↦ lTensor_surjective _ (S k) _).ge (x := e ⊗ₜ 1) ((E (finBasis ..) (Y k (hc _ ·.2))).1 _))
   have hker {k v} (h : Q' k v = 0) : Q v ∈ nsmulRange (p ^ k) _ ∧ ∀ i ≤ k, Q' i v = 0 := by
     obtain ⟨v, rfl⟩ := (lTensor_exact _ (exact_subtype_ker_map _) (S k) _).1 h
-    exact v.inductionOn (fun a ⟨z, m⟩ ↦ have := by simpa [J, Sigma.forall] using m
+    exact v.induction_on (by simp) (fun a ⟨z, m⟩ ↦ have := by simpa [J, Sigma.forall] using m
       ⟨nsmulRange.map_mem (TensorProduct.mk _ _ _ a) ((Basis.ofEquivFun F).sum_equivFun (q z) ▸
         mem_span_pow_smul_top_iff.1 (sum_mem
         fun i _ ↦ smul_mem_smul (@maximalIdeal_eq_span_p p _ ▸ K k (by simpa [hu,

@@ -16,6 +16,7 @@ lemma norm_det_blockDiagPart : ‖(blockDiagPart ε g).det‖ = ‖principalMino
 @[simp] lemma U.principalMinor_sign_ne_zero : principalMinor g (ε · = σ) ≠ 0 :=
   (by simpa [·] using norm_det_blockDiagPart σ g)
 
+open scoped ComplexOrder in
 lemma sq_le_norm_det_blockDiagPart [Nonempty n] :
   (‖g.1.1‖ / 2) ^ 2 ≤ ‖(blockDiagPart ε g).det‖ := by
   have ⟨k, z, hz, _⟩ := exists_polar g
