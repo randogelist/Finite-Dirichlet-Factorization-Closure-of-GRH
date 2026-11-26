@@ -23,7 +23,7 @@ attribute [instance 20] MonTypeEquivalenceMon.monMonoid
   LeftPreLieAlgebra.toModule LieAlgebra.toModule LieRing.toAddCommGroup
   Action.FintypeCat.instMulActionObjFiniteOf NonarchimedeanRing.toIsTopologicalRing
   NonarchimedeanAddGroup.toIsTopologicalAddGroup LieRinehartAlgebra.toIsScalarTower
-  GroupConeClass.toSubmonoidClass IsAffineAddMonoid.toIsAddTorsionFree IsAffineAddMonoid.toIsAddFG
+  GroupConeClass.toSubmonoidClass IsAffineAddMonoid.toIsAddTorsionFree IsAffineAddMonoid.toFG
   instNontrivialOfCharZero MeasureTheory.instSFiniteOfCountable
   CategoryTheory.Limits.instHasProductsOfShapeOfHasCountableProductsOfCountable
   CategoryTheory.Limits.instHasCoproductsOfShapeOfHasCountableCoproductsOfCountable
