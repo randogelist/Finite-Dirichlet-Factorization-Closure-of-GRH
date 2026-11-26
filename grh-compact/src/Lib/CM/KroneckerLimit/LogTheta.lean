@@ -161,12 +161,39 @@ lemma CMLattice.exists_log_theta {p : ℕ} {d} [Fact p.Prime] [PrimeSevenModEigh
     apply derivative.ext <;> simp [*, θ] <;> ring
   have hDD : d⁄dX ℂ_[p] (d⁄dX ℂ_[p] L) =
       PowerSeries.C (-ιₚ (deriv (deriv C.θ) 0)) + taylorVia ιₚ C.translatedWp := by
-    simp_all [sub_eq_sub_iff_add_eq_add, ← add_mul] <;>
-      grind [by simpa (disch := fun_prop) using congr(map ιₚ $(C.taylorAtZero_congr h))]
+    have hcomplex (z : ℂ) (hz : z + C.t ∉ C.Λ) :
+        deriv (deriv C.θ) z * C.θ z + C.θ z ^ 2 * C.translatedWp z =
+          deriv C.θ z ^ 2 + C.θ z ^ 2 * deriv (deriv C.θ) 0 := by
+      have hz' := h z hz
+      rw [show deriv C.θ 0 = 0 from t] at hz'
+      linear_combination (1 / 2 : ℂ) * hz'
+    have htaylor : taylorVia ιₚ (deriv (deriv C.θ)) * θ + θ ^ 2 * taylorVia ιₚ C.translatedWp =
+        taylorVia ιₚ (deriv C.θ) ^ 2 + θ ^ 2 * PowerSeries.C (ιₚ (deriv (deriv C.θ) 0)) := by
+      simpa (disch := fun_prop) only [θ, taylorVia, taylorAtZero_add, taylorAtZero_mul,
+        taylorAtZero_pow, taylorAtZero_const, map_add, map_mul, map_pow, PowerSeries.map_C]
+        using congr(map ιₚ $(C.taylorAtZero_congr hcomplex))
+    have hid : d⁄dX ℂ_[p] (d⁄dX ℂ_[p] θ) * θ + θ ^ 2 * taylorVia ιₚ C.translatedWp =
+        (d⁄dX ℂ_[p] θ) ^ 2 + θ ^ 2 * PowerSeries.C (ιₚ (deriv (deriv C.θ) 0)) := by
+      simpa only [θ, CMLattice.derivative_taylorVia] using htaylor
+    rw [e]
+    simp only [Derivation.leibniz, smul_eq_mul, map_neg, PowerSeries.derivative_inv']
+    linear_combination -(θ⁻¹ ^ 2) * hid +
+      (d⁄dX ℂ_[p] (d⁄dX ℂ_[p] θ) * θ⁻¹ +
+        (taylorVia ιₚ C.translatedWp - PowerSeries.C (ιₚ (deriv (deriv C.θ) 0))) *
+          (θ⁻¹ * θ + 1)) * i
+  have hθ1 : coeff 1 θ = 0 := by
+    simp [θ, taylorVia, iteratedDeriv_one, t]
+  have hL1 : coeff 1 L = 0 := by
+    have hc : coeff 1 θ = -(coeff 1 L) := by
+      simpa [hL0] using congr(coeff 1 $hθ)
+    rw [hθ1] at hc
+    simpa only [neg_eq_zero] using hc.symm
+  change taylorVia ιₚ C.θ = expSubst (-L) at hθ
+  clear hθ1 e i h
   refine have H := forall₂_imp (fun _ _ ↦ .imp_right fun h ↦ ⟨h,
       (C.isSeriesGenerator_translatedWpDeriv.exists_mul_eq_one h (by simp [*])).elim fun _ k ↦ by
       convert mul_mem (C.deriv_mem_phiSeriesRing h) k.1; simp_all; grind⟩) (closure_minimal ?_ ?_)
-    ⟨L, -ιₚ (deriv (deriv C.θ) 0), hL0, by simpa [t, hL0] using congr(coeff 1 $hθ), hθ, hDD, ?_, H⟩
+    ⟨L, -ιₚ (deriv (deriv C.θ) 0), hL0, hL1, hθ, hDD, ?_, H⟩
   rintro _ ⟨a, k, ⟨⟩⟩
   cases exists_isIsogeny_of_mul_mem_lattice (C.5 k)
   apply (C.rescale_translatedWpDeriv_mem ‹_›).imp_right (·.elim _)

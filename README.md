@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v11 Windows run built `ThinClasses`, `OneVector`, and `LinePointClass`. The v12 Windows run reported a parser error in `Lib.CM.KroneckerLimit.LogTheta`. This revision gives the two intermediate power-series equalities explicit types and separates their proof blocks. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
+The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v11 Windows run built `ThinClasses`, `OneVector`, and `LinePointClass`. The v13 Windows run elaborated the exponential identity in `Lib.CM.KroneckerLimit.LogTheta` and reported recursive simplification and a first-coefficient mismatch later in that proof. This revision derives the second derivative from the Taylor identity, proves the first coefficient vanishes, and removes the derivative rewrite before the remaining simplifications. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
 
 
 This repository is the governed formalization project for the paper-facing theorem:
