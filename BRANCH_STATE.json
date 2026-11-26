@@ -10,26 +10,21 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "ca053e9ecbfc8bcf44082611ef3b768ec220d9b7",
+  "source_tree": "04d9a89e81a383088908380bd32d05a4ea25bd81",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-Local-v11/Run.cmd",
-    "source_commit": "ad5ed78e2efcb90fa1d4522e6913cfd89429ddb1",
+    "runner": "Compact-GRH-4330-Local-v12",
+    "source_commit": "2f8cf1584faff3024ad934e7004377fd6451819d",
     "platform": "native Windows",
     "lean": "4.33.0",
     "result": "BUILD_ERRORS_REPORTED",
     "failed_modules_reported": [
-      "Lib.Cohomology.PointClass.GaloisRep",
-      "New.Filling.BlockBound"
+      "Lib.CM.KroneckerLimit.LogTheta"
     ],
-    "previously_failed_modules_reported_built": [
-      "New.Filling.ThinClasses",
-      "Lib.SiegelWeil.OneVector.OneVector",
-      "Lib.Cohomology.PointClass.LinePointClass"
-    ],
+    "previously_failed_modules_reported_built": [],
     "axiom_audit": "NOT_REACHED"
   }
 }

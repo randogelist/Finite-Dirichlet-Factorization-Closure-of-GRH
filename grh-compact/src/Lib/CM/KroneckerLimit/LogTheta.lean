@@ -156,11 +156,14 @@ lemma CMLattice.exists_log_theta {p : ℕ} {d} [Fact p.Prime] [PrimeSevenModEigh
     (-d⁄dX ℂ_[p] θ * θ⁻¹)
   simp (disch := fun_prop) [deriv_comp_const_add, deriv_comp_const_sub] at h
   ring_nf at h
-  refine have hθ := by apply inv_unique i (derivative.ext ..) <;>
-      simp [*, θ]; ring
-    have hDD := by simp_all [sub_eq_sub_iff_add_eq_add, ← add_mul]; grind [by
-      simpa (disch := fun_prop) using congr(map ιₚ $(C.taylorAtZero_congr h))]
-    have H := forall₂_imp (fun _ _ ↦ .imp_right fun h ↦ ⟨h,
+  have hθ : θ = expSubst (-L) := by
+    apply inv_unique i
+    apply derivative.ext <;> simp [*, θ] <;> ring
+  have hDD : d⁄dX ℂ_[p] (d⁄dX ℂ_[p] L) =
+      PowerSeries.C (-ιₚ (deriv (deriv C.θ) 0)) + taylorVia ιₚ C.translatedWp := by
+    simp_all [sub_eq_sub_iff_add_eq_add, ← add_mul] <;>
+      grind [by simpa (disch := fun_prop) using congr(map ιₚ $(C.taylorAtZero_congr h))]
+  refine have H := forall₂_imp (fun _ _ ↦ .imp_right fun h ↦ ⟨h,
       (C.isSeriesGenerator_translatedWpDeriv.exists_mul_eq_one h (by simp [*])).elim fun _ k ↦ by
       convert mul_mem (C.deriv_mem_phiSeriesRing h) k.1; simp_all; grind⟩) (closure_minimal ?_ ?_)
     ⟨L, -ιₚ (deriv (deriv C.θ) 0), hL0, by simpa [t, hL0] using congr(coeff 1 $hθ), hθ, hDD, ?_, H⟩
