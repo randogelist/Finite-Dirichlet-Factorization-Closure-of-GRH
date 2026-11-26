@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v8 Windows run reported errors in `New.Selmer.RibetFirstOrder` and `New.Selmer.RootsOfUnityPoints`. This revision supplies the ambient lattice in the compactness argument and applies the pinned nonarchimedean norm lemma to the strict inequality. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
+The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v9 Windows run reported a ring homomorphism inference error in `Lib.SiegelWeil.OneVector.OneVector`. This revision supplies the map between the two rings of integers and the different ideal used in `classSum_norm_eq`. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
 
 
 This repository is the governed formalization project for the paper-facing theorem:

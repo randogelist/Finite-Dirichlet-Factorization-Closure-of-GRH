@@ -10,20 +10,19 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "4971bd0f2f28df32bda40820dcbfe0729de7a1ee",
+  "source_tree": "6f5dbb3c7eb26a9cd4b931ccb45f9bfc9ba498c5",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-Local-v8/Run.cmd",
-    "source_commit": "2598cfa910e903a5cd3a9458af056e9019331385",
+    "runner": "Compact-GRH-4330-Local-v9/Run.cmd",
+    "source_commit": "f443257649766483454627b1c615ec1b86f9faf7",
     "platform": "native Windows",
     "lean": "4.33.0",
     "result": "BUILD_ERRORS_REPORTED",
     "failed_modules_reported": [
-      "New.Selmer.RibetFirstOrder",
-      "New.Selmer.RootsOfUnityPoints"
+      "Lib.SiegelWeil.OneVector.OneVector"
     ],
     "axiom_audit": "NOT_REACHED"
   }

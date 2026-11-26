@@ -63,8 +63,10 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
      ← @IsIntegralClosure.isIntegral_iff _ ℤ, ← isIntegral_algebraMap_iff (A := R) (B := E), R,
      mul_comm (ι a).2.1, codifferent,
       differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 R) (𝓞 E)]
-    exact Ideal.map_le_iff_le_comap (K := (Subalgebra.toSubmodule ⟨_, @coe_mem_Ô E _ _⟩).comap
-      (.toSpanSingleton ..))) (fun z ↦ (exists_sub_mem_Ô (stdLattice.traceOneAdele * z.1)).imp' _
+    exact Ideal.map_le_iff_le_comap (f := algebraMap (𝓞 R) (𝓞 E))
+      (I := differentIdeal ℤ (𝓞 R)) (K := (Subalgebra.toSubmodule ⟨_, @coe_mem_Ô E _ _⟩).comap
+        (LinearMap.toSpanSingleton (𝓞 E) (𝔸f E) (ι a).2.1))) (fun z ↦
+    (exists_sub_mem_Ô (stdLattice.traceOneAdele * z.1)).imp' _
     fun _ h _ ↦ ψf_of_mem ∘ mul_mem (by simpa [← add_mul, ← map_add, sub_add_sub_comm,
     ← trace_maximalReal_eq_add_star] using! add_mem h (star_mem_Ô h))) exists_mixedEquiv_maximalReal
   let s := ι.ofInjective (by simp [Injective, ι, r])
