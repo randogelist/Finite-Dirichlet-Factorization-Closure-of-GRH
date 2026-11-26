@@ -45,7 +45,7 @@ lemma IsProperOver.proper_base_change {ℓ} [ThePrime ℓ] {Y A} [CommRing A] [I
       cases @j.prime.2.2 e (1 - e) (by simp [i]) <;>
         [use ⊤; use ⊥] <;> rw [← span_singleton_le_iff_mem] at * <;> tauto) fun q T g ↦ ?_).bij
   have M := isMaximal_iff.2 ⟨q.ne_top_iff_one.1 T, fun J t ↦ by grind [z.absolutely_flat t,
-    IsIdempotentElem, mul_mem_right, mul_mem_left, J.sub_mem_iff_left, IsConcreteLE.le_iff]⟩
+    IsIdempotentElem, mul_mem_right, mul_mem_left, J.sub_mem_iff_left, SetLike.le_def]⟩
   let γ := (algebraMap P q.ResidueField).comp (baseRingMap s ξ).hom
   let φ {C} (y : killingPlaces z q C) : finiteSubring z y →+* C :=
     .liftOfSurjective _ (rangeRestrict_surjective _) ⟨.domRestrict (snd ..) _, fun v k ↦

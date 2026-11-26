@@ -41,6 +41,6 @@ lemma exchange_theorem σ (hs : negCount s = negCount t + negCount t') {e} (he :
     fun_prop [matToVec])) (P.lift_of_reduction π ⟨fun u h ↦ isUnit_iff_residueAt_ne_zero.2
     (e · u ▸ (h.map _).ne_zero)⟩ (𝔪.reduction_surjective.forall.2 fun _ ↦
     ⟨_, liftOfRightInverse_comp_apply ..⟩) (by
-    simp_intro .. [← finprod_comp_equiv (Set.equivOfEq o),
+    simp_intro .. [← finprod_comp_equiv (Equiv.setCongr o),
     a₃, charOfTamePart, ← e, 𝔠.localChar_apply_of_isUnit, finprod_eq_prod_of_fintype]; rfl))
   repeat grind [card_sum, card_congr σ, card_unit]

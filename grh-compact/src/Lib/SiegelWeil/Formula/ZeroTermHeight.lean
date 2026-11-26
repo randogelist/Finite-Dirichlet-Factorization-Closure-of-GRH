@@ -57,7 +57,7 @@ def CompleteSplitting.lagrangian : Lagrangian S :=
 
 omit [WeilData E] in
 lemma Lagrangian.eq_of_le {L L' : Lagrangian S} : L.1 ≤ L' → L =
-  L' := by grind +extAll [IsConcreteLE.le_iff]
+  L' := by grind +extAll [SetLike.le_def]
 
 /-- For a Lagrangian L of S, a chosen rank r and splitting S = lE^r ⊕ kE^r into dual isotropic
 frames l, k such that kE^r = L. -/

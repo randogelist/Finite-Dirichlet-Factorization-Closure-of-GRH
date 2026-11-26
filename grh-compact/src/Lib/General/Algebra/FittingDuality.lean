@@ -239,7 +239,7 @@ lemma fittingIdeal.triangle {J} [LinearOrder J] {I : Finset J} {v} r :
   → r j • v j ∈ K) → ∃ K ≥ N, ↑I ⊆ v ⁻¹' K ∧ ∀ d ∈ fittingIdeal K, d * I.prod r ∈ fittingIdeal N :=
   I.induction_on_max (by aesop) fun e s _ ih h ↦ (ih (by grind)).imp' (· ⊔ R ∙ v e) (by
     simp_all [Set.subset_def, mem_sup_right]
-    grind [IsConcreteLE.le_iff, → mul_mem_of_smul_mem, le_sup_left])
+    grind [SetLike.le_def, → mul_mem_of_smul_mem, le_sup_left])
 
 variable {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] [Algebra O R]
   (Φ : (n → O) →ₗ[O] ι → R) (z : G → _) (N : Submodule R (ι → R)) (p : O)

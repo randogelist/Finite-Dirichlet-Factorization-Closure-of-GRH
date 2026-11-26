@@ -136,7 +136,7 @@ lemma partialHecke_hyperplane_count {W} [AddCommGroup W] [Module ℂ W] {ψ : V 
   have M r := v_mul_inv_le_one_iff (z :=
     diagonal (if ·.1 < r then 1 else 0)) (transposeGL_mem_basicDoubleCoset.2 h.1)
   set L := residueKer (transposeGL g.out).1
-  simp [IsConcreteLE.le_iff, funext_iff, apply_ite, diagonal_apply] at M
+  simp [SetLike.le_def, funext_iff, apply_ite, diagonal_apply] at M
   rw [partialCosets, Set.mem_ofPred_eq, M, filter_congr (q := (· ∈ L)) fun u _ ↦ by
     simp [map_residueOrZero_mul (m u).1.isIntMatrix h.1.1, mul_apply_eq_vecMul, transpose_map, L]
     congr!; ext; simp [residueOrZero_coe, b, apply_ite (IsLocalRing.residue _)]

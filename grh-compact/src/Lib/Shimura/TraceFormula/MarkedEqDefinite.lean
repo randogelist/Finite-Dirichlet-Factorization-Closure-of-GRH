@@ -32,7 +32,7 @@ lemma finsum_orbits_eq_zero_of_blocks {Γ X} [Group Γ] [MulAction Γ X] {F : or
     mem_orbit_symm).symm.trans
     (finsum_image_eq_zero_of_fibers T (⟦·⟧) (by rwa [finsum_mem_inter_support])
     fun p h ↦ by rw [← Nat.card_congr ((Equiv.Set.image (· • p) (stabilizer Γ (π c.out)) fun a b e ↦
-    inv_mul_eq_one.1 ((h0 p h.2).1 (by simp [mul_smul, ← e]))).trans (Set.equivOfEq (by aesop)))]))
+    inv_mul_eq_one.1 ((h0 p h.2).1 (by simp [mul_smul, ← e]))).trans (Equiv.setCongr (by aesop)))]))
 
 /-- Let E⁺ ≠ ℚ, n odd, 𝔑 neat, f a regular Hecke function of level K(𝔑), χ-eigen under left
 translation by J at w₀ with χ cuspidal, both unweighted counts finite modulo GL_n(E). Then

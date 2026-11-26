@@ -153,7 +153,7 @@ lemma exists_quadratic_step E [Field E] [EmbeddedNumberField E] [IsCMField E] [S
   let t := ite (s = 0) 1 (s * star s)
   have T {w} (h : ↑n ∈ asIdeal w) : 1 - α * t * ite (w < star w) i (star α) ^ 2 ∈ w.1 ^ k ∨ star w =
     w ∧ α * t ∉ w.1 ∧ 2 ∉ w.1 := by grind [hs ⟨w, h⟩, =_ Quotient.eq_zero_iff_mem, star_star,
-    one_notMem w.1, IsConcreteLE.le_iff, Ideal.mem_comap, le_comap_pow _ k (hs ⟨star w, by simpa⟩),
+    one_notMem w.1, SetLike.le_def, Ideal.mem_comap, le_comap_pow _ k (hs ⟨star w, by simpa⟩),
     pow_le_self, show k ≠ 0 by simp [k], starRingEnd_apply, mem_star_place, → w.2.2]
   obtain ⟨⟨b, hb⟩, ⟨G, -, U⟩, _⟩ := IsAIC.exists_pow_eq 2 (↑(↑(α * t) : E) : Ω), B.decompGroup_spec
     Gal(Ω/E), by simpa [addOrderOf_eq_prime_iff] using QZ.addOrderOf_mk_inv two_pos

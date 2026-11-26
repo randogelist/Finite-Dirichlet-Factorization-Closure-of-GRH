@@ -204,7 +204,7 @@ lemma sieve [WeilData E] [T.StarStable]
       mem_image_of_mem _ h, sum_image fun p _ q _ e ↦ funext fun j ↦ ?_]
     · simp_rw [@prod_range _ _ i, @prod_comm (Fin i), ← prod_mul_distrib]
       gcongr 3 <;> simp [m]
-      split <;> simp +contextual [denomIndex, relIndex_eq_one.2, IsConcreteLE.le_iff, div_nonneg, *]
+      split <;> simp +contextual [denomIndex, relIndex_eq_one.2, SetLike.le_def, div_nonneg, *]
     simpa [m, prod_range_succ] using congr($e j / $(@Fin.cases i (fun k ↦ m p k = m q k) (by bound)
       (congrFun e) j.castSucc))) 𝔰.ϱ le_rfl U hU).trans_eq' (by congr! <;> ext <;> simp)).trans ?_
   gcongr

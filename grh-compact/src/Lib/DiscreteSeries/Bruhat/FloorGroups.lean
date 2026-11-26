@@ -101,7 +101,7 @@ lemma floorOf_besselFrame : floorOf (𝔰.besselFrame b) = b := b.lastCases (by 
 attribute [grind .] mem_floorGroup mem_unipotentBelow mem_unitriGroup floorOf_besselFrame
   level_besselFrame floorGroup_apply
 
-attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec IsConcreteLE.le_iff
+attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec SetLike.le_def
   floorUnipotent Antitone
 
 lemma orbitPoint_eq_iff : orbitPoint b g = e ↔ g *ᵥ e = Pi.single (𝔰.besselFrame b) 1 :=

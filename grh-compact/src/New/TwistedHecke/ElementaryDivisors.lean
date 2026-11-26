@@ -21,7 +21,7 @@ namespace TwistingData
 open MvPolynomial Matrix IsLocalRing Function Module PiTensorProduct Finset Fintype Kronecker Equiv
   ClassMean Ideal Pointwise MatMul
 attribute [local simp] dotProduct prod_prod_type prod_eq_zero_iff mul_sum sum_mul vecMul
-  sum_prod_type mulVec polyOfCoeffs Matrix.map IsConcreteLE.le_iff Submodule.mem_sup_left
+  sum_prod_type mulVec polyOfCoeffs Matrix.map SetLike.le_def Submodule.mem_sup_left
 attribute [local simp ←] map_mul kroneckerPi_mul Matrix.mul_apply
 attribute [-simp] Matrix.one_apply _root_.map_inv
 attribute [local grind] dvd_trans deepIndicator twoBlock pow_mul pow_dvd_pow dvd_mul_of_dvd_right
@@ -253,7 +253,7 @@ lemma hasType_twisted_hecke (hp : ¬IsUnit (T.p : O)) {r ℓ κ y z} (big : Heck
   grw [← (by bound : c / 2 ≤ y)]
   simp [Subgroup.index, card_congr J, c, ← mul_sum] at L U U' ⊢; rify at L
   linear_combination (norm := linarith!) ↑m * L + card X * card H * (↑m * U + U')
-  simp [← LinearMap.range_comp, -IsConcreteLE.le_iff]
+  simp [← LinearMap.range_comp, -SetLike.le_def]
   refine le_sup_of_le_left fun | _, ⟨F, rfl⟩ => ⟨ε ((b ·.2) * F), ?_⟩
   simp [hY]; erw [hj, j']; congr!
   simp [ε, ← J.symm.sum_comp, @sum_prod_type_right _ _ H, ← mulVec_mulVec, sq,

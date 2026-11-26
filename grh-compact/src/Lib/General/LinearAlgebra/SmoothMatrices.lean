@@ -35,7 +35,7 @@ lemma exists_eigenvector_of_trace_identity {J} {B : J → End ℂ V} (st : ∀ a
       ∧ ∀ t ∈ Q, (∀ a, Commute t.2 (A' a)) → trace ℂ _ (y * t.2 * s) = c * trace ℂ _ (x * t.1)}
       <;> simp_all [add_mul, mul_add, Commute.smul_left, mul_left_comm, -Prod.forall]
   obtain ⟨χ, ⟨⟨⟨x, y⟩, h1, h2, h4⟩, ⟨_, h5⟩, h6⟩, -⟩ := by simpa only [Classical.skolem, mem_iInf,
-    genEigenspace_restrict, IsConcreteLE.not_le_iff_exists, mem_comap, mem_maxGenEigenspace,
+    genEigenspace_restrict, SetLike.not_le_iff_exists, mem_comap, mem_maxGenEigenspace,
     ← map_smul, ← map_sub, ← (map_one (Algebra.lmul ..)), ← map_pow] using
       (exists_eigenvector_of_commute
     (S := S) (Algebra.lmul ℂ _ <| Sum.elim (fun a ↦ (A (k a), A' (j a))) (fun b :

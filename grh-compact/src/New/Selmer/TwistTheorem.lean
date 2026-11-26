@@ -86,7 +86,7 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
     grw [length_mono, H k t h, length_mono, relLength_add_length_inf]
     grw [K hk .rfl]
     grw [A]
-    simp +contextual [u, smul_smul, IsConcreteLE.le_iff],
+    simp +contextual [u, smul_smul, SetLike.le_def],
     fun j e ↦ by simpa [bot_eq_zero'] using length_mono ((A ..).trans (by simp [u, X, *]))⟩
   have L := lt_of_le_of_lt' (by simpa [bot_eq_zero', sum_update_of_mem, X] using sum_mono (U ha
     ht)) (ENat.lt_add_left (by simp [g, length_ne_top]) y)

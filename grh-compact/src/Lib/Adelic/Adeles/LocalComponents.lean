@@ -70,7 +70,7 @@ lemma Gf.atPlace_star_eq_one_iff : g.atPlace (star w') = 1 ↔ g.atPlace w' = 1 
   aesop (add safe Units.ext, simp [(atPlace_star (star_star w')), atPlace_star])
 
 attribute [local grind .] atPlace_star_eq_one_iff mem_trivialOn mem_supportedOn one_mem
-  IsConcreteLE.le_iff mem_Kf_iff star_star
+  SetLike.le_def mem_Kf_iff star_star
 
 lemma Gf.supportedOn_mono {T} : S ⊆ T → supportedOn n S ≤ supportedOn n T := by grind
 

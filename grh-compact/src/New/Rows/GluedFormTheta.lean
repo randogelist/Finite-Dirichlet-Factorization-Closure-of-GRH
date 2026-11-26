@@ -356,7 +356,7 @@ lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h,
   congr!
   simp [finprod_eq_prod_of_fintype, RingHom.map_det, ← submatrix_map, -Matrix.map_mul,
     show charOfTamePart _ _ _ = ∏ᶠ j, O.ψ _ (levelResidueAt j _) from (finprod_comp_equiv
-    (.trans (.ofInjective _ O.apart.1) (Set.equivOfEq places_levelModulus.symm))).symm]
+    (.trans (.ofInjective _ O.apart.1) (Equiv.setCongr places_levelModulus.symm))).symm]
   rw [@Finset.prod_eq_one O.ChosenIndex]; simp [Kf.reduceAt_eq_one_of_atPlace (w :=
     O.placeAt (inr _)) (atPlace_twistPlace_eq_one (liftMod_mem_supportedOn _) _)]; rfl
   intros; rw [← Function.id_comp id, ← submatrix_submatrix, submatrix_map,

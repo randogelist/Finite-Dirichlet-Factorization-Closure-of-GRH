@@ -112,7 +112,7 @@ lemma exists_relLength_deepConstants_le i : relLength (S.constantAt i).range
       (pointsOver_nonempty_of_killsCokernel (killsCokernel_of_isUnramified
       s (a - s) (by grw [← le_add_tsub]; grind) hk hp) d) (hs i) _ (by grind)).rec fun x ⟨a, b, c,
       d⟩ ↦ ⟨⟨x, a⟩, ⟨mem_withExponents_of_le c H, by simp [b, nsmul_mem], d⟩, by simp [b, hk.2]⟩
-    refine Int.leInduction (fun _ ↦ by simpa [IsConcreteLE.le_iff]
+    refine Int.leInduction (fun _ ↦ by simpa [SetLike.le_def]
       using (X 0 · _ (by grind))) fun t ht ih h₀ ↦ ?_
     rw [← sum_Ico_add_eq_sum_Ico_add_one ht, mul_add]
     refine relLength_trans (ih (by lia))

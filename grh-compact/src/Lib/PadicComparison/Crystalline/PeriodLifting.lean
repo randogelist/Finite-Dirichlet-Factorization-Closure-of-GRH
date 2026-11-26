@@ -113,7 +113,7 @@ lemma CoeffCompBij.periodAlg_of_almostCoeff {C C'} [Category C] [Category C'] {p
     ((assoc _ _ _ _ S _).symm ≪≫ₗ equivOfCompatibleSMul OFlat ..)).restrictScalars _
   let e b : P b →+ _ := ((E b).1 ∘ₗ (wittConstCoeff b).lTensor _).toAddMonoidHom
   let q : P ⋙ Q ⋙ forget₂ .. ⟶ almostCoeff _ ⋙ forget₂ .. := ⟨fun b ↦ ofHom (.comp
-    (QuotientAddGroup.lift _ (e b) (by simp [p_eq_zero_of_algebra_oFlat, ↓IsConcreteLE.le_iff,
+    (QuotientAddGroup.lift _ (e b) (by simp [p_eq_zero_of_algebra_oFlat, ↓SetLike.le_def,
     ↓mem_toAddSubgroup, ↓nsmulRange.mem_span_pow_smul_top_iff, ← Nat.cast_smul_eq_nsmul OFlat]))
     (AdicCompletion.eval _ _ 1).toAddMonoidHom), fun _ _ f ↦ ConcreteCategory.coe_ext (map_ext
     _ (DFunLike.congr_fun (tmul_ext : (e _).comp (P.2 f).1.toAddMonoidHom = .comp _ (e _)) <| · 1))⟩

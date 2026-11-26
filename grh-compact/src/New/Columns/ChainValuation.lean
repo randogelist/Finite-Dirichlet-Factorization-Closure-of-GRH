@@ -68,7 +68,7 @@ lemma detPeriod_insert {𝔪' : Modulus E} [h : α.HasWeight (-c ·) ψ] (hψ : 
       ← name_union (S := {v}) _ d (by simpa)
       (hΨ := Set.range_const (ι := Unit) ▸ isSchwartzBruhat_residueDatum _ (by simpa)), l, l]
     simp +unfoldPartialApp [residueDatum, hS, Pi.mul_def, ← ite_and, finprod_eq_prod_of_fintype,
-      reindex_equiv ((Set.equivOfEq hS).trans (Set.subtypeInsertEquivOption hv)).symm]
+      reindex_equiv ((Equiv.setCongr hS).trans (Set.subtypeInsertEquivOption hv)).symm]
     congr!; bound; show _ = ψ v (det (.map _ (residueOrZero ∘ evalAt v)))
     erw [hψ v hv, MulChar.trivial_apply]
     split <;> simp_all [rank_of_isUnit, card_sub_rank, prod_eq_zero (i := 0), zero_lt_iff,
