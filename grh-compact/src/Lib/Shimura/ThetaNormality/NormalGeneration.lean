@@ -43,8 +43,8 @@ lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
   let := ofValuation V.valuation
   let := (algebraMap _ V).comp f
   refine have ⟨g, k⟩ := (@isRankLeOne_iff_mulArchimedean ℂ).2 ⟨valuation_surjective.forall₂.2 ?_⟩
-    ⟨i, .map ⟨g, k.monotone⟩ (valuation ℂ), ((isEquiv_iff_valuationSubring ..).1
-    (isEquiv_map_self_of_strictMono ⟨g, k.monotone⟩ k.injective · · |>.trans
+    ⟨i, .map g k.monotone (valuation ℂ), ((isEquiv_iff_valuationSubring ..).1
+    (isEquiv_map_self_of_strictMono g k · · |>.trans
       (valuation ℂ).vle_iff_le.symm)).trans
     V.valuationSubring_valuation ▸ ⟨specMap (this.comp (e.toRingHom.comp (algebraMap O _))) ≫
     fromSpecStalk .., map_comp_assoc .. ▸ congr(Spec.map (ofHom $(RingHom.ext ((aeval_C ..).trans <|
@@ -169,9 +169,12 @@ lemma HasGoodReduction.normBall_pow (R : HasGoodReduction (r • B) (χ ^ r) v r
   R.normBall (f ^ r) := by
   obtain ⟨Y, p, P, a, rfl⟩ := Z.nsmul r, thetaSpace.pow hf, thetaSpace.pow Hf,
     le_iff_exists_add'.1 G.one_lt.le
-  exact le_antisymm (by delta normBall; exact a.rec (by simp) fun _ h ↦ (mul_left_mono h).trans (by
-    simpa [↓thetaNorm_pow, pow_add, add_smul, ↓Submodule.mul_le] using fun _ i k _ j l ↦
-      ⟨thetaSpace.mul i j, fun i ↦ (v.map_mul ..).trans_le (mul_le_mul' (k i) (l i))⟩)) fun x h ↦
+  exact le_antisymm (by delta normBall; exact a.rec (by simp) fun n h ↦ (mul_left_mono h).trans (by
+    simpa [↓thetaNorm_pow, pow_add, add_smul, ↓Submodule.mul_le] using fun y hy k z hz l ↦
+      ⟨thetaSpace.mul hy hz, fun i ↦ by
+        change (n • B + B + B).sizeAt v (y * z) i ≤ _
+        rw [sizeAt_mul, Pi.mul_apply]
+        exact mul_le_mul' (k i) (l i)⟩)) fun x h ↦
     R.mem_of_mem_normBall (p _) le_rfl R.isAppellHumbert (p _) h.1 (fun b k ↦ by
     apply R.mem_of_mem_normBall (succ_nsmul B _ ▸ thetaSpace.mul (p a)
       (G.thetaShift_mem_of_dual (mem_dualLattice_nsmul.1 k) hf)) (by solve_by_elim [nsmul_mem])

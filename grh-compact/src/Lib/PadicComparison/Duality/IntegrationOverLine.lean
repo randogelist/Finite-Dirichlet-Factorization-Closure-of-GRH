@@ -197,10 +197,10 @@ lemma isGood_topPoints_of_surjective {J d θ} (k : Surjective (@lerayHirsch _ _ 
   D.IsGood (relFreeAb I.topPoints) := let X := ringOf (𝟭 (TestOver A)) ⋙ projLinePow (Fin m)
   (((isBijective_relFreeAb_taut (I.topPoints.whisker (elementsProj X))).bijective_totalH.2.comp
     k).exists.1 (I.exists_move_kernel ((Theory.locallyConstant.onElements (X := X).onZeros
-    I).onElements (X := _ ⋙ X)) (fun a m M ↦ (TestOver.exists_quotient _ m).elim fun _ ⟨π, k⟩ ↦
-    ⟨.mk (obj := ⟨X.map π a.obj.val⟩) (X.map π a.val), ⟨⟨π, rfl⟩, rfl⟩, M.isPrime.radical ▸ k.1⟩)
+    I).onElements (X := _ ⋙ X)) (fun a m M ↦ (TestOver.exists_quotient a.1.1 m).elim fun B ⟨π, k⟩ ↦
+    ⟨⟨X.elementsMk B (X.map π a.1.2), X.map π a.2⟩, ⟨⟨π, rfl⟩, rfl⟩, M.isPrime.radical ▸ k.1⟩)
       (fun r ↦ ⟨_, (funext
-    fun j ↦ (r j).2 ·)⟩) (by aesop) (projLinePow.component ⟨_, (·.hom.map_val)⟩)
+    fun j ↦ (r j).2 ·)⟩) (by aesop) (projLinePow.component ⟨_, (·.1.2)⟩)
       (projLinePow.component ⟨_,
     (·.2)⟩) (pullbackAlong ((elementsProj _).whiskerLeft (abCoker.π _)) (.homClass ((elementsProj
     _).whiskerLeft I.constToZeros))))).elim fun β h ↦ D.isGood_of_integrate_params I (β.1.restrict

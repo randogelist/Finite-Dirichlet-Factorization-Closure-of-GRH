@@ -70,7 +70,7 @@ namespace CMLattice
 @[simp ↓] lemma constantCoeff_taylorVia f :
     constantCoeff (taylorVia ι f) = ι (f 0) := congr(ι $constantCoeff_taylorAtZero)
 
-lemma derivative_taylorVia [CharZero K] f : d⁄dX (taylorVia ι f) = taylorVia ι (deriv f) := ext
+lemma derivative_taylorVia [CharZero K] f : d⁄dX K (taylorVia ι f) = taylorVia ι (deriv f) := ext
     (by simp [coeff_derivative, iteratedDeriv_succ', factorial, field])
 
 attribute [local simp] CMLattice.derivative_taylorVia map_ofNat taylorVia sub_eq_add_neg
@@ -85,12 +85,12 @@ lemma taylorVia_curve_eq : taylorVia ι C.translatedWpDeriv ^ 2 + .C (ι C.a₁)
   simpa (disch := fun_prop) using congr(map ι $(C.taylorAtZero_congr @C.weierstrass_equation))
 
 @[simp] lemma derivative_taylorVia_translatedWp [CharZero K] :
-    d⁄dX (taylorVia ι C.translatedWp) = 2 *
+    d⁄dX K (taylorVia ι C.translatedWp) = 2 *
   taylorVia ι C.translatedWpDeriv + .C (ι C.a₁) * taylorVia ι C.translatedWp := by
   simp (disch := fun_prop) [funext C.deriv_translatedWp]
 
 @[simp] lemma derivative_taylorVia_translatedWpDeriv [CharZero K] :
-    d⁄dX (taylorVia ι C.translatedWpDeriv) =
+    d⁄dX K (taylorVia ι C.translatedWpDeriv) =
   1 + 3 * taylorVia ι C.translatedWp ^ 2 - .C (ι C.a₁) * taylorVia ι C.translatedWpDeriv := by
   simp (disch := fun_prop) [← neg_mul, C.taylorAtZero_congr @C.deriv_translatedWpDeriv_eq]
 
@@ -300,7 +300,7 @@ lemma CMLattice.taylorVia_translatedWp_mem_phiSeriesRing : taylorVia ιₚ C.tra
 
 /-- The ring 𝔬[[φ]] of integral power series in φ, viewed as series in z over ℂ_p, is stable
 under d/dz. -/
-lemma CMLattice.deriv_mem_phiSeriesRing : f ∈ C.phiSeriesRing → d⁄dX f ∈ C.phiSeriesRing :=
+lemma CMLattice.deriv_mem_phiSeriesRing : f ∈ C.phiSeriesRing → d⁄dX ℂ_[p] f ∈ C.phiSeriesRing :=
   fun ⟨_, e⟩ ↦ by aesop (add 1% [taylorVia_translatedWp_mem_phiSeriesRing,
   C.isSeriesGenerator_translatedWpDeriv.generator_mem,
   C.isSeriesGenerator_translatedWpDeriv.smul_mem, norm_a₁_le_one, (by simp [derivative_subst,

@@ -63,7 +63,7 @@ lemma integratedRep_fix {f : _ → ℂ} (hf : Integrable fun g ↦ f g * ‖g.1.
     apply_ite (lowerOp ..), ← smul_sum, ← Int.cast_mul, (canonical_commutation ..).2.2]
   rw [@sum_comm C _ C]
   simp_all [oscRows, ← smul_sum, ← sum_smul, ← eq_sub_iff_add_eq, @sum_comm R _ C,
-    -LinearMap.coe_add, (canonical_commutation ..).2.1]
+    (canonical_commutation ..).2.1]
   match_scalars <;> simp; norm_cast
 
 /-- For an oscillator pair π, π' on Fock space, a joint harmonic Φ of parameters λ, λ' and any

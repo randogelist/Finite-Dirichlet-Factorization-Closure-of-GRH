@@ -48,33 +48,48 @@ locus is dense for F, then F satisfies `IsDetectedAtPoints`. -/
 lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime A ℓ] {p} (hX :
   @IsProperOver X ⟨ℤ⟩ p) {F} (β : locConstAlong (testOfPoint A X) ⟶ F) (hβ : ∀ a,
   I.pullToTests.I a = ⊥ → Bijective (β a)) (hΓ : IsCohomDense F I.pullToTests.botLocus) :
-  IsDetectedAtPoints (testOfPoint A X) F := let W : Subfunctor (baseChangeOf _ (zIsInitial.to _)) :=
-    ⟨_, fun f x ↦ @I.botLocus.map ⟨x.1⟩ _ ⟨f, rfl⟩ ⟨⟩⟩
-  have ⟨h, T, a, ha⟩ := hX.baseChange _
+  IsDetectedAtPoints (testOfPoint A X) F :=
+  let W : Subfunctor (baseChangeOf p (zIsInitial.to (of A))) :=
+    ⟨fun R ↦ {x | I.I ((X ⊗ reprBy (of A)).elementsMk R x.1) = ⊥},
+      fun {R S} f {x} hx ↦ @I.botLocus.map ((X ⊗ reprBy (of A)).elementsMk R x.1)
+        ((X ⊗ reprBy (of A)).elementsMk S ((baseChangeOf p (zIsInitial.to (of A))).map f x).1)
+        ⟨f, rfl⟩ ⟨⟩ hx⟩
+  have ⟨h, T, a, ha⟩ := hX.baseChange (zIsInitial.to (of A))
   let s := W.ι ≫ fibreProd.snd ..
-  have k {C} f := @I.2 ⟨a.1⟩ (.mk (obj := C) ((baseChangeOf ..).map f a).1) ⟨f, rfl⟩
+  have k {C} (f : T ⟶ C) := @I.2 ((X ⊗ reprBy (of A)).elementsMk T a.1)
+    ((X ⊗ reprBy (of A)).elementsMk C ((baseChangeOf p (zIsInitial.to (of A))).map f a).1)
+    ⟨f, rfl⟩
   have hs : IsProperOver s := ⟨(by convert h · ·.1 ·.1; exact Subtype.ext_iff), _, ⟨_, (k (ofHom
     _)).symm.trans (map_quotient_self _)⟩, fun O z i ↦ (ha O z.1 i).elim fun u e ↦ ⟨ofHom
     (Ideal.Quotient.lift _ _ fun _ b ↦ Subtype.ext (((k _).trans (e ▸ z.2)).le (le_comap_map b))),
     Subtype.ext ((Functor.map_comp_apply ..).symm.trans e)⟩⟩
   let κ : Comparison (locConstCoeff _) F := ⟨_ ⋙ TestOver.toTest A, β⟩
-  let u c : (I.pullToTests.botLocus.preimage (toUnit (testOfPoint A X ⋙ reprBy c))).toFunctor ⟶ κ.φ
-    ⋙ testIncl ⋙ baseChangeOf s (ofHom _) := ⟨fun _ ↦ ↾fun x ↦ ⟨(⟨⟨_, congr(⟨$(zIsInitial.hom_ext
-    ..)⟩)⟩, x.2⟩, ⟨_⟩), congr(⟨ofHom $(x.1.1.1.1.comp_algebraMap.symm)⟩)⟩, fun _ _ f ↦
+  let u (c : TestOver A) : (I.pullToTests.botLocus.preimage
+    (toUnit (testOfPoint A X ⋙ reprBy c))).toFunctor ⟶ κ.φ ⋙ testIncl ⋙ baseChangeOf s
+      (ofHom (algebraMap A c.1)) := ⟨fun _ ↦ ↾fun x ↦ ⟨(⟨⟨_, congr(⟨$(zIsInitial.hom_ext ..)⟩)⟩, x.2⟩, ⟨_⟩), congr(⟨ofHom $(x.1.1.1.1.comp_algebraMap.symm)⟩)⟩, fun _ _ f ↦
     .symm congr(↾fun _ ↦ ⟨(⟨$(baseChangeOf.ext f.2 f.1.1.1.2), _⟩, _), _⟩)⟩
   have t c := Comparison.HasUnivPoints.isBijective (u :=
     u c) fun T y ↦ let : Algebra A T.1 := y.1.1.1.1.2.1.1.toAlgebra
-    ⟨.mk (obj := ⟨_, T.2⟩) _, ⟨⟨⟨CommAlgCat.ofHom ⟨_, (congr($(y.2).1.1 ·).symm)⟩⟩⟩, y.1.1.2⟩,
+    ⟨(ringOf (𝟭 (TestOver A)) ⋙ X).elementsMk ⟨.of A T.1, T.2⟩ y.1.1.1.1.1,
+      ⟨⟨⟨CommAlgCat.ofHom ⟨_, (congr($(y.2).1.1 ·).symm)⟩⟩⟩, y.1.1.2⟩,
       𝟙 T, .symm
       (Functor.map_id_apply ..), fun _ _ f k ↦ ⟨⟨⟨CommAlg.homOfRingHom _ (congr($k.1.1.1.1.2.1.1
       ·).symm)⟩, congr($k.1.1.1.1.1).symm⟩, ⟨congr(⟨⟨⟨CommAlg.homOfRingHom $k.symm.1.2.1.1 _⟩⟩, _⟩),
       rfl⟩, fun _ e ↦ e.2 ▸ rfl⟩, .comp (hβ _ y.1.1.2) bijective_id⟩
   let e {c n} := (ofBijective _ ((hΓ.preimage _).isCohomEquiv n)).trans (ofBijective _ (t c n)).symm
-  have w {c k} φ n x : HV.map _ (baseChangeTransition s ((ringOf (𝟭 _)).map φ) (hom_ext
-    φ.1.1.comp_algebraMap)) n _ = e _ := (t k n).1 (.trans (κ.map_pull_eq_pull_map (a :=
-    freeAbMap (u c)) (a' := freeAb.map (Subfunctor.fromPreimage _
+  have wbase {c k : TestOver A} (φ : c ⟶ k) :
+      ofHom (algebraMap A c.1) ≫ (ringOf (𝟭 _)).map φ = ofHom (algebraMap A k.1) :=
+    hom_ext φ.1.1.comp_algebraMap
+  have w {c k : TestOver A} (φ : c ⟶ k) n x : HV.map ⟨ZMod ℓ⟩
+    (baseChangeTransition s ((ringOf (𝟭 _)).map φ) (wbase φ)) n
+    (e (c := c) (n := n) x) = e (c := k) (n := n)
+      (H.map F (freeAb.map ((testOfPoint A X).whiskerLeft (reprMap φ))) n x) :=
+    (t k n).1 (.trans (κ.map_pull_eq_pull_map (a := freeAbMap (u c)) (a' := freeAb.map (Subfunctor.fromPreimage _
     (Functor.whiskerLeft _ (reprMap φ)))) ..).symm (by simp [e, H.map_map, -Functor.map_comp]; rfl))
   ⟨fun c n x ↦ by simpa only [← e.map_eq_zero_iff, ← w] using!
     hs.isOpen_zero_set_and_eq_zero InvertsPrime.isUnit_prime ⟨of _, c.2⟩, fun V k φ a b n ↦
-    (Comparison.bijective_iff_of_comm_sq (w φ n) e.bijective e.bijective).2
-    (hs.isCohomEquiv_field_extension InvertsPrime.isUnit_prime _ a b V.2.1 k.2.1 n)⟩
+    (Comparison.bijective_iff_of_comm_sq
+      (f' := HV.map ⟨ZMod ℓ⟩ (baseChangeTransition s ((ringOf (𝟭 _)).map φ) (wbase φ)) n) (w φ n)
+      (e (c := V) (n := n)).bijective (e (c := k) (n := n)).bijective).2
+    (hs.isCohomEquiv_field_extension InvertsPrime.isUnit_prime
+      (φ := (ringOf (𝟭 _)).map φ) (wbase φ) a b V.2.1 k.2.1 n)⟩
