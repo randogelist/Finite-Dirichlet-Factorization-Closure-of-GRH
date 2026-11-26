@@ -165,9 +165,14 @@ def locMap := let := f.toAlgebra; have := LiesOver.mk congr($h.1).symm
 
 attribute [irreducible] locMap
 
-lemma exists_v_locMap_eq_pow : ∃ e ≠ 0, ∀ x, v (locMap f h x) = v x ^ e := let := f.toAlgebra
-            have := LiesOver.mk congr($h.1).symm; ⟨_, (w.1.ramificationIdx_pos (𝓞 K)).ne',
-              (u.denseRange_algebraMap K).eq (by simp [valuation_liesOver L]; tauto)⟩
+lemma exists_v_locMap_eq_pow : ∃ e ≠ 0, ∀ x, v (locMap f h x) = v x ^ e := by
+  letI := f.toAlgebra
+  haveI : w.asIdeal.LiesOver u.asIdeal := LiesOver.mk congr($h.1).symm
+  refine ⟨_, (w.1.ramificationIdx_pos (𝓞 K)).ne', (u.denseRange_algebraMap K).eq ?_⟩
+  intro a
+  simpa only [locMap_algebraMap, v_algebraMap_eq_valuation,
+    Ideal.ramificationIdx'_eq_ramificationIdx u.asIdeal w.asIdeal u.ne_bot] using
+    (valuation_liesOver L u w a).symm
 
 @[simp] lemma v_locMap_le_one {x} : v (locMap f h x) ≤ 1 ↔ v x ≤ 1 := by
   grind [exists_v_locMap_eq_pow f h, pow_le_one_iff]

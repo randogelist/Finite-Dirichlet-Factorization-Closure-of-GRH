@@ -130,12 +130,12 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
   have k :=
     w.trans_gt (by apply one_lt_rpow <;> grw [← P.thirteen_le_of_chiK_ne_one hp.1 l] <;> norm_num)
   have ⟨G, v⟩ := (V.isUnit_iff_constantCoeff.2 (by
-    simpa [h1, Ψ0] using congr(‖coeff 0 $H‖).symm)).dvd (a := V.pderiv (t σ))
-  let R := Ψ.pderiv (t σ) * Q + C ⟨_, norm_inv κ ▸ inv_le_one_of_one_le₀ k.le⟩ *
-    (Q.pderiv (t σ) + Q * G)
+    simpa [h1, Ψ0] using congr(‖coeff 0 $H‖).symm)).dvd (a := pderiv (valRingCp p) (t σ) V)
+  let R := pderiv (valRingCp p) (t σ) Ψ * Q + C ⟨_, norm_inv κ ▸ inv_le_one_of_one_le₀ k.le⟩ *
+    (pderiv (valRingCp p) (t σ) Q + Q * G)
   refine ⟨R, _, mul_ne_zero ((D ..).2 (by use i σ, (σ, ()))) u, ?_, by simp [τ, ← mul_assoc, m, w,
     MvPolynomial.monomial_single_add, ← g, jet_mul_X, one_add, pow_succ,
-    show (seriesToCp Q * F).pderiv (t σ) = κ • (seriesToCp R * F) by
+    show pderiv ℂ_[p] (t σ) (seriesToCp Q * F) = κ • (seriesToCp R * F) by
     simp [R, F, *, PowerSeries.subst, add_mul, mul_add, ← map_pderiv, ← smul_eq_C_mul,
       ← PowerSeries.derivative.eq_def, PowerSeries.derivative_exp, ← norm_pos_iff, rpow_pos_of_pos]
     ring_nf]⟩

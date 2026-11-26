@@ -39,7 +39,7 @@ lemma translatedWpDeriv_add_mem_multiPhiRing :
     m (by simpa [m, x, translatedWp] using ·.map (constantCoeff.domRestrict _))).exists_left_inv
   convert ((1 + m * u) ^ 2 * ((1 + m) * 1 ⬝ᵥ y - a * univ.prod y) + u ^ 3 * ((1 + 1 + 1 + m) *
     1 ⬝ᵥ x + a * a * m) * (x ⬝ᵥ y ∘ rev + a * m)).2
-  apply_fun fun E ↦ (E.pderiv 0 - E.pderiv 1, E.rescale (↑)); ext1
+  apply_fun fun E ↦ (pderiv _ 0 E - pderiv _ 1 E, E.rescale (↑)); ext1
   any_goals simp +zetaDelta [PowerSeries.subst, linearSeries, ← PowerSeries.derivative.eq_def,
     Derivation.leibniz_of_mul_eq_one _ congr(($hu).1), Subtype.ext_iff] at *
   simp_all [← PowerSeries.subst.eq_def, ← PowerSeries.toMvPowerSeries_eq_subst, map_ofNat]; grind

@@ -110,8 +110,8 @@ lemma setLIntegral_le_of_hasFibreBound {Φ G : _ → _} : Γ.HasFibreBound b q j
   (∀ p, Measurable (G p) ∧ ∫⁻ w, G p w ≤ K) → (∀ x ∈ Γ.vecsOfSize (j + 4), Φ (F.floorBasis b *ᵥ x) ≤
   G (x (inl 1), x ∘ inr ∘ inl) (x ∘ inr ∘ inr ∘ inl)) → ∫⁻ x in Γ.vecsOfSize j, Φ x ∂q ≤ M * K := by
   rintro ⟨Z, _, ζ, _, k, μ, _, ⟨_, rfl⟩, rfl, _, _, hμ, hM⟩ hG _
-  grw [← lintegral_indicator, lintegral_map_le _ (by fun_prop),
-    lintegral_map_le _ (by fun_prop), ← hM, lintegral_prod_le,
+  grw [← lintegral_indicator, lintegral_map_le _ (F.floorBasis b *ᵥ ·),
+    lintegral_map_le _ k, ← hM, lintegral_prod_le,
     lintegral_prod_le, ← lintegral_mul_const]
   gcongr
   grw [mul_comm, ← (hG ‹_›).2, ← lintegral_mul_const, ← hμ _ ‹_›, ← lintegral_indicator_const_le]

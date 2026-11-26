@@ -88,7 +88,7 @@ lemma thetaProducts_normal_form (hp : chiK P.d p ≠ 1) : ∃ ϖ π, ‖ϖ‖ = 
   s 1 r I, (∀ B, IsIntegralOnNullCone (fun j v ↦ P.placeOfInt s (-p ^ j) * v) {j ≤ p.log B | Odd j ∨
   p = P.d} ϖ π B Θ) ∧ (chiK P.d p = -1 → r = 1 → ∃ (κ : ℂ_[p]) (Ψ V : MvPowerSeries _
   (valRingCp p)), ‖κ‖ = p ^ (1 - 1 / (p - 1) : ℝ) ∧ constantCoeff Ψ = 0 ∧ Θ.rescale (fun _ ↦ ϖ) =
-  expSubst (κ • seriesToCp Ψ) * seriesToCp V ∧ ∀ x d, (pderiv x (Ψ.map (residue _))).coeff d ≠ 0 ↔
+  expSubst (κ • seriesToCp Ψ) * seriesToCp V ∧ ∀ x d, (pderiv (ResidueField (valRingCp p)) x (Ψ.map (residue _))).coeff d ≠ 0 ↔
   ∃ j y, Odd j ∧ (P.placeOfInt s (-p ^ j) * y.1, y.2) = x ∧ d = .single y (p ^ j)) := by
   obtain ⟨⟨e, ϖ, π, S, E, ⟨-, hϖ, hπ, π1, S0, ε, _⟩, H⟩, hP⟩ := P.cmCurve.exists_formal_parameter,
     fp.1
@@ -136,7 +136,7 @@ lemma thetaProducts_normal_form (hp : chiK P.d p ≠ 1) : ∃ ϖ π, ‖ϖ‖ = 
   obtain ⟨⟨⟩⟩ := he.resolve_left (by simp [·, chiK] at h)
   have K (x : valRingCp p) h := (residue_eq_zero_iff x).2 (π1.not_ge <|
     isUnit_integer_iff_norm_eq_one.1 · ▸ h)
-  have E i := congr((fun f ↦ (f, pderiv x f)) (map (residue _) (c i $ε)))
+  have E i := congr((fun f ↦ (f, pderiv (ResidueField (valRingCp p)) x f)) (map (residue _) (c i $ε)))
   simp [cX, @smul_eq_C_mul (_ × I), K, ← map_natCast C, cast_eq_zero] at E
   simpa [ψ, cast_eq_zero, Ψ, *, ← mul_sum, @smul_eq_C_mul (_ × I), ← map_natCast C, Odd, ite_and,
     Fintype.sum_prod_type, Prod.ext_iff, cast_eq_zero_iff, hF _ _ K] using

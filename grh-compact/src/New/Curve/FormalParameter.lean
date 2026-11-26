@@ -34,7 +34,7 @@ lemma CMLattice.jet_theta_prod_integral {d} [PrimeSevenModEight d] (C : CMLattic
   let S := adjoin (valRingCp p)
     {f.substAlgHom (s i) | (i) (f ∈ C.phiSeriesRing.carrier ∪ {d⁄dX L, expSubst (-L)})}
   have m {i f} hf : _ ∈ S := subset_adjoin ⟨i, f, hf, rfl⟩
-  have h {F} : F ∈ S → F.constantCoeff ∈ valRingCp p ∧ ∀ x, F.pderiv x ∈ S := by
+  have h {F} : F ∈ S → F.constantCoeff ∈ valRingCp p ∧ ∀ x, MvPowerSeries.pderiv ℂ_[p] x F ∈ S := by
     apply adjoin_induction
     rintro _ ⟨i, f, hf, ⟨⟩⟩
     simp [coe_substAlgHom]

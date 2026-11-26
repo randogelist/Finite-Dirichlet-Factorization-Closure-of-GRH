@@ -10,19 +10,29 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "c9ccb8b5934c1451afff58aef65e5358feadfc42",
+  "source_tree": "e28bc848f3a6df55bbbf117f5734dc2fb875aa9b",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "source_commit": "4dd4e5fb27b8842672d548f60cd049140abbd355",
+    "source_commit": "1a2570894aae29448288965a16caa1d5e21130ce",
     "platform": "native Windows",
     "lean": "4.33.0",
-    "result": "BUILD_FAILED",
-    "completed_module": "Statements",
-    "first_failed_module": "Lib.General.LinearAlgebra.Base",
-    "diagnostic": "Unknown constant `IsAffineAddMonoid.toIsAddFG`",
-    "axiom_audit": "NOT_RUN"
+    "result": "BUILD_ERRORS_REPORTED",
+    "confirmed_compiled": [
+      "Lib.General.LinearAlgebra.Base",
+      "Lib.General.LinearAlgebra.SubmersionZero"
+    ],
+    "failed_modules_reported": [
+      "Lib.Adelic.Adeles.CoprimeValuation",
+      "Lib.Adelic.Hecke.ClassMean",
+      "Lib.General.Algebra.ZerosCostDegree",
+      "Lib.Cohomology.Etale.BijectiveComparisons",
+      "Lib.Cyclotomic.Voronoi.StickelbergerInteger",
+      "New.RealPlace.FlatCharts",
+      "Lib.LocalGL.Green.CuspidalInnerProduct"
+    ],
+    "axiom_audit": "NOT_REACHED"
   }
 }

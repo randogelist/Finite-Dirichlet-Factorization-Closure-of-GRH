@@ -76,7 +76,7 @@ lemma IsLabelledTerm.eq_of_frameImage_eq [S.IsAdmissible]
     one_mul r ▸ termsOver.mul hu'.1.2 g
   refine (termsOver.eq_and_mem_classUnip₀ ⟨k, rfl, a⟩ ⟨_, Equiv.injective _
     (Prod.ext (QuotientGroup.eq.2 ?_) e), a'⟩ f).rec fun e x ↦ Prod.ext e (by rw [← o.1.2,
-    (DoubleCoset.eq (b := p'.2)).2 ⟨_, mul_mem (inv_mem hu') hu, _, x, by group⟩, e, o'.1.2])
+    (DoubleCoset.eq _ _ _ p'.2).2 ⟨_, mul_mem (inv_mem hu') hu, _, x, by group⟩, e, o'.1.2])
   use k'⁻¹ * k, mem_besselS_iff_frameImage.2 (by erw [frameImage_inv_mul_eq_iff.2] <;> simp [*,
     frameImage_termPosition]), by simp
 

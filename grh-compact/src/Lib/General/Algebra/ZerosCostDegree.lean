@@ -161,8 +161,8 @@ omit [Fintype Φ] [∀ τ, Fintype (n τ)] in
 
 lemma jet_monomial : jet R (monomial α a) F = a * (α.prod fun _ : σ ↦ (↑·!)) * F.coeff α := by aesop
 
-@[local simp↓] lemma jet_mul_X : jet R (f * X i) F = jet R f (F.pderiv i) := by
-  simp +singlePass [← mul_prod_erase' _ i, F.coeff_pderiv]; simp!; grind
+@[local simp↓] lemma jet_mul_X : jet R (f * X i) F = jet R f (MvPowerSeries.pderiv R i F) := by
+  simp +singlePass [← mul_prod_erase' _ i, MvPowerSeries.coeff_pderiv F]; simp!; grind
 
 /-- The Fock pairing of the monomial a·y^α with a polynomial g over R equals α! · a ·
 (coefficient of y^α in g), where α! is the product of the factorials of the exponents. -/

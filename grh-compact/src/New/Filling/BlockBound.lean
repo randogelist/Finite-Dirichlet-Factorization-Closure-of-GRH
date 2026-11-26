@@ -26,7 +26,7 @@ lemma sum_latticeDisc_inv_le [StablyUnram E]
   set f := fun _ ↦ _; let A := Kf .. ⧸ (S.latStabilizer.comap S.inclHFin).subgroupOf _
   have := Subgroup.fintypeOfIndexNeZero (Nat.cast_pos.1 (ok.le_relIndex.trans_lt' (by bound))).ne'
   have hB u : ∑ φ : A, f ⟦u * φ.out⟧ ≤ .ofReal (Nat.card A * b)
-  choose g hη k hk h using fun φ : A ↦ mk_out_eq_mul stdRatPoints S.columnLevel (u * φ.out)
+  choose g k hη hk h using fun φ : A ↦ mk_out_eq_mul stdRatPoints S.columnLevel (u * φ.out)
   let y (φ : A) := φ.out * ⟨_, S.hasFiniteType_columnLevel.1 (hk φ)⟩
   have hy φ : ↑(y φ) = φ := .trans (QuotientGroup.mk_mul_of_mem _
     (S.principalLevel_eq_unitaryLevel.le (ok.1.le (hk φ))).1) φ.out_eq
@@ -312,9 +312,9 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
     simp [mul_assoc, -ite_mul, ENNReal.tsum_comm]
     apply ωt; intro x
     let g := γ * x⁻¹
-    choose u k v m e using (eq (a := g)).1 (R ⟦g⟧).1.symm
+    choose u k v m e using (DoubleCoset.eq _ _ g _).1 (R ⟦g⟧).1.symm
     refine ENNReal.tsum_prod ▸ .trans (tsum_congr fun (b, a) ↦ if_congr
-      (((congrArg ρ ((eq (b := g)).2 ⟨_,
+      (((congrArg ρ ((DoubleCoset.eq _ _ _ g).2 ⟨_,
       one_mem _, _, b.2, by simp [g, mul_assoc]⟩)).trans e).congr_left.trans ⟨fun f ↦ ?_,
       by simp_all [g, mul_assoc]⟩) rfl rfl) (tsum_ite_eq ⟨⟨⟨v, m.1⟩, m⟩⁻¹, u, k⟩ 1)
     obtain ⟨⟨w, l⟩, ⟨⟩⟩ := mul_left_surjective ⟨u, k⟩ a
@@ -357,7 +357,7 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
     (ht v).2 _ (by simpa [mul_assoc, frameBox, frameVector_mul, ht _] using ωs _ v z.1.1 (hy v).2)
     ((hy v).1.trans (pow_right_mono₀ S.one_le_b (by nlinarith [S.ϱ_le])))
   choose u H B using exists_classUnip_mul_mem_boxedPoints c (hy · |>.1)
-  choose a A b B' o using mk_out_eq_mul (S.classUnip₀ c) _ (u * γ)
+  choose a b A B' o using mk_out_eq_mul (S.classUnip₀ c) _ (u * γ)
   exact n (e ▸ (R _).2 ((eq ..).2 ⟨_, mul_mem A.1 H, b, B', o.trans (by group)⟩).symm
     (fun h ↦ (n (e ▸ h)).elim) ⟨o ▸
     .mul_of_mem_besselU0 ⟨_, B, by simp [boxedPoints, *, -Pi.mul_apply]⟩ A.2 B'.2, by simp⟩)
@@ -386,7 +386,7 @@ lemma enorm_amplitudeSum_le_classSize (hT : S.IsStable T) {j} (h : ∀ γ ∈ T,
   simp [*, t.1, tsum_amplitudeAbs_class_le k _ (not_lt.1 t.2), Function.extend_val_apply]
   cases show j = ⊤ by grind [HasLevel]
   split <;> simp [*, classGauge, k.out.le, Function.extend_val_apply]
-  exact fun γ ⟨⟨t, w⟩, z⟩ ↦ (mk_out_eq_mul _ _ γ).elim fun u ⟨a, v, b, o⟩ ↦ mem_biUnion ⟨o ▸
+  exact fun γ ⟨⟨t, w⟩, z⟩ ↦ (mk_out_eq_mul _ _ γ).elim fun u ⟨v, a, b, o⟩ ↦ mem_biUnion ⟨o ▸
     ⟨(sK u⁻¹ (inv_mem a.1.1) _ b.1.1 _).2 t, by simpa using termsOver.mul (.mul a.1.2 w) b.1.2⟩,
     o ▸ .mul_of_mem_besselU0 (((pow_ne_zero 2 z).pos.trans_le amplitudeAbs_sq_le).ne'.imp_symm
     (by simp +contextual [schurIntegral, schurWeight, boxCutoff, indicator, IsNear, -mul_ite])) a.2

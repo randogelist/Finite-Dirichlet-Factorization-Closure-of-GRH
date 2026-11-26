@@ -14,7 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {σ R S} [CommRing R] [CommRing S] {ι} [Finty
 lemma mem_range_seriesToCp {f : ℂ_[p]⟦X⟧} : f ∈ seriesToCp.range ↔ ∀ n, ‖f.coeff n‖ ≤ 1 :=
     ⟨fun ⟨g, e⟩ _ ↦ e ▸ (g _).2, (⟨fun d ↦ ⟨_, d.unique_single ▸ · _⟩, rfl⟩)⟩
 
-lemma map_pderiv (Ψ : R →+* S) (i : σ) f : MvPowerSeries.map Ψ (pderiv i f) = pderiv i
+lemma map_pderiv (Ψ : R →+* S) (i : σ) f : MvPowerSeries.map Ψ (pderiv R i f) = pderiv S i
     (MvPowerSeries.map Ψ f) := MvPowerSeries.ext (by simp [coeff_pderiv])
 
 @[simp] lemma isUnit_integer_iff_norm_eq_one {c : valRingCp p} : IsUnit c ↔ ‖c.1‖ = 1 :=
@@ -26,8 +26,8 @@ lemma map_pderiv (Ψ : R →+* S) (i : σ) f : MvPowerSeries.map Ψ (pderiv i f)
 attribute [simp] jet_monomial hasSubst_of_constantCoeff_zero
 
 @[simp] lemma pderiv_subst {a} (ha : @HasSubst ι σ R _ a) k (F : MvPowerSeries ι R) :
-  pderiv k (subst a F) = ∑ i,
-  (pderiv i F).subst a * pderiv k (a i) := let : UniformSpace R := ⊥
+  pderiv R k (subst a F) = ∑ i,
+  (pderiv R i F).subst a * pderiv R k (a i) := let : UniformSpace R := ⊥
   have := continuous_subst
   denseRange_toMvPowerSeries.induction_on F (by apply isClosed_eq <;> simp [pderiv] <;> fun_prop
     [pderivFun]) (by simp_intro Q [pderiv_coe, subst_coe]; apply Q.induction_on <;> simp_all

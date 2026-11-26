@@ -51,8 +51,8 @@ attribute [local simp] map_rat_smul classSum.eq_1 le_def out_eq' mul_assoc mul_m
 omit [TopologicalSpace G] in
 lemma surjective_doubleCoset_mk_mul : Surjective fun x : DoubleCosets Γ K × _ ⧸ K'.subgroupOf K ↦
   mk Γ K' (x.1.out *
-  x.2.out) := Quot.ind fun g ↦ (mk_out_eq_mul Γ K g).elim fun _ ⟨a, _, b, _⟩ ↦ ⟨(⟦g⟧, _), .symm
-  ((eq ..).2 ⟨_, a, _, mem_subgroupOf.1 (QuotientGroup.eq.1 ⟦⟨_, b⟩⁻¹⟧.out_eq.symm), by aesop⟩)⟩
+  x.2.out) := Quot.ind fun g ↦ (mk_out_eq_mul Γ K g).elim fun γ ⟨k, hγ, hk, hout⟩ ↦ ⟨(⟦g⟧, _), .symm
+  ((DoubleCoset.eq Γ K' _ _).2 ⟨γ, hγ, _, mem_subgroupOf.1 (QuotientGroup.eq.1 ⟦⟨k, hk⟩⁻¹⟧.out_eq.symm), by aesop⟩)⟩
 
 /-- The set of left Γ-invariant functions G → W whose stabiliser under right translation is open
 in G. -/
@@ -76,7 +76,8 @@ section
 omit [TopologicalSpace G]
 
 lemma card_classAut_out g : Nat.card (classAut Γ K g) = .card (classAut Γ K (mk Γ K g).out) := by
-  choose γ _ _ _ using mk_out_eq_mul Γ K g; apply card_congr ((conj γ).subtypeEquiv _)
+  obtain ⟨γ, k, hγ, hk, hout⟩ := mk_out_eq_mul Γ K g
+  apply card_congr ((conj γ).subtypeEquiv _)
   simp_all; simp_all [← mul_assoc]
 
 @[simp] lemma classIntegral_const_mul (β : ℂ) f : classIntegral Γ K (β * f ·) =

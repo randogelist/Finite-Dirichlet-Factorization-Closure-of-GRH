@@ -21,7 +21,7 @@ def IsUnitary (B : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) := (∀ x ≠ 0, 0 < B x 
 local instance : Module ℚ V := .restrictScalars ℚ ℂ V
 
 instance : Unique (@Quotient G _ {1} .univ) := ⟨⟨⟦1⟧⟩,
-  (·.out_eq ▸ ((eq (H := ⊥) (K := ⊤)).2 (by simp)).symm)⟩
+  (·.out_eq ▸ ((DoubleCoset.eq ⊥ ⊤ _ _).2 (by simp)).symm)⟩
 
 variable [IsTopologicalGroup G] [IsSmoothRep ρ] [CompactSpace H]
 

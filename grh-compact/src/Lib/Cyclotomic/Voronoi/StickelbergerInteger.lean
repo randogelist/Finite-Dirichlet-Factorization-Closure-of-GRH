@@ -110,7 +110,10 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e
     zify; simpa using T.det_le (abv := .abs) (by simp [T]; grind)]
   trans; apply_rules [tsub_le_self.trans, (factorial_le_pow _).trans,
     pow_le_pow_left', mul_le_mul', Nat.lt_two_pow_self.le]
-  simp only [← pow_mul, ← pow_add]; gcongr; grw [totient_le]; lia
+  simp only [← pow_mul, ← pow_add]
+  apply pow_le_pow_right₀ (by decide : (1 : ℕ) ≤ 2)
+  grw [totient_le]
+  lia
   have : ∀ f [NeZero f] F, (range f).sum F = ∑ a, (F (@val f a) : O) | _ + 1, _ => sum_range
   replace U := congr(∑ t ∈ range $(add_comm N (N * m)), χ t * p.eval ↑t)
   simp_all [add_comm (N * _), (p.binomExpansion _ (_ * _)).2, mul_add, g,

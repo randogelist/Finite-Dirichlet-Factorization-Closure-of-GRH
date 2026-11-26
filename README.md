@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The first native Windows 4.33.0 run built `Statements` and stopped in `Lib.General.LinearAlgebra.Base`. This revision corrects the name of the finite-generation instance for affine additive monoids. The full local build and five endpoint audits are pending. The evidence below records earlier work on the enclosing finite-factorization project.
+The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The native Windows 4.33.0 build compiled the foundational linear algebra module and reused its Mathlib cache. This revision adapts proofs for the errors reported in the next native build. The full local build and five endpoint audits are pending. The evidence below records earlier work on the enclosing finite-factorization project.
 
 
 This repository is the governed formalization project for the paper-facing theorem:
