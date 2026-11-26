@@ -25,7 +25,13 @@ lemma sq_le_norm_det_blockDiagPart [Nonempty n] :
     rw [← hz.1.cfc_eq, cfc_const_mul .., cfc_add .., cfc_id' .., cfc_inv_id _]
     simp [blockDiagPart_eq, inv_mat, hz.1.eq, ← ext_iff], norm_mem_unitary_mul, mem_iff,
     ← maxCompactU.coe_inv, IsHermitian.cfc, -conjStarAlgAut_apply, -ofReal_mul]
-  have ⟨⟨i, _⟩, j, _⟩ := hz.1.spectrum_real_eq_range_eigenvalues ▸ And.intro
-    (norm_mem_spectrum_of_nonneg z.1.1) (spectrum.inv₀_mem (norm_inv z ▸
-    norm_mem_spectrum_of_nonneg _ (CFC.inv_nonneg_of_nonneg _)))
+  have hnorm : ‖z.1.1‖ ∈ spectrum ℝ z.1.1 :=
+    norm_mem_spectrum_of_nonneg hz.posSemidef.nonneg
+  have hinv : ‖(z⁻¹).1.1‖ ∈ spectrum ℝ (z⁻¹).1.1 :=
+    norm_mem_spectrum_of_nonneg (CFC.inv_nonneg_of_nonneg z.1 hz.posSemidef.nonneg)
+  rw [U.norm_inv z] at hinv
+  have hrecip : ‖z.1.1‖⁻¹ ∈ spectrum ℝ z.1.1 := spectrum.inv₀_mem (a := z.1) hinv
+  rw [hz.1.spectrum_real_eq_range_eigenvalues] at hnorm hrecip
+  obtain ⟨i, hi⟩ := hnorm
+  obtain ⟨j, hj⟩ := hrecip
   grw [← subset_univ {i, j}, (by simp : ∀ a, ‖a‖ ≤ ‖a‖ + ‖a‖⁻¹)] <;> grind [one_le_cosh, sq]

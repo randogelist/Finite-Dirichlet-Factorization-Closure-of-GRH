@@ -132,7 +132,7 @@ lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ 
   have p (u : Δ) : MeasurePreserving (u • ·) ρ ρ :=
     (measurePreserving_count (MulAction.toPerm u)).prod (measurePreserving_mul_left ..)
   have := MeasurableSMul₂.mk (measurable_from_prod_countable_right (p · |>.1))
-  have := (((smulInvariantMeasure_tfae Δ ρ).out 7 1).1 p :)
+  have := (((smulInvariantMeasure_tfae Δ ρ).out 6 0).1 p :)
   have k [Side] (u : Δ) p : K (u • p) =
     K p := by simp +zetaDelta [besselKernel, HSMul.hSMul, besselFn_mul_of_mem_classUnip]
   have mK [Side] : Measurable K := by fun_prop [besselKernel]

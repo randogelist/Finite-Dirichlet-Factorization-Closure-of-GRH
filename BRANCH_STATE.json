@@ -10,28 +10,24 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "e28bc848f3a6df55bbbf117f5734dc2fb875aa9b",
+  "source_tree": "1c308ac0601ba0d62abdcf00d696fe4597451dcb",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
   "obstructions": [],
   "previous_local_build": {
-    "source_commit": "1a2570894aae29448288965a16caa1d5e21130ce",
+    "source_commit": "643efa40191a77706d8f0c1354f42bcd5cd28e07",
     "platform": "native Windows",
     "lean": "4.33.0",
     "result": "BUILD_ERRORS_REPORTED",
     "confirmed_compiled": [
-      "Lib.General.LinearAlgebra.Base",
-      "Lib.General.LinearAlgebra.SubmersionZero"
+      "Lib.LocalGL.Green.CuspidalInnerProduct",
+      "Lib.General.Algebra.ZerosCostDegree"
     ],
     "failed_modules_reported": [
+      "Lib.General.LinearAlgebra.BlockDiagonalDet",
       "Lib.Adelic.Adeles.CoprimeValuation",
-      "Lib.Adelic.Hecke.ClassMean",
-      "Lib.General.Algebra.ZerosCostDegree",
-      "Lib.Cohomology.Etale.BijectiveComparisons",
-      "Lib.Cyclotomic.Voronoi.StickelbergerInteger",
-      "New.RealPlace.FlatCharts",
-      "Lib.LocalGL.Green.CuspidalInnerProduct"
+      "Lib.Cohomology.Hodge.CupProduct"
     ],
     "axiom_audit": "NOT_REACHED"
   }
