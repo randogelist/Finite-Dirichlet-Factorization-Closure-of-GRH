@@ -1,21 +1,24 @@
 {
   "schema": "governed-branch-state-v1",
-  "branch": "observer/Spine_0001/top/lsernau-grh-compact-433",
-  "role": "OBSERVER",
-  "active_scope": "B-tier discovery of grh-compact Lean 4.33 migration to canonical EP000001",
-  "local_target": "Record source pins, source endpoint interface, eight proposed unregistered lanes, and first obstruction.",
-  "evidence_status": "B_TIER_DISCOVERY",
+  "branch": "adapter/grh-compact-lean4330",
+  "role": "ADAPTER",
+  "active_scope": "Port the full compact Dirichlet GRH proof to Lean 4.33.0.",
+  "local_target": "Build the compact Main module and audit the five upstream endpoints on the authorized Netcup worker.",
+  "evidence_status": "SOURCE_PORT_PREPARED",
+  "provider_pin_file": "WORKFLOW_PROVIDER.json",
+  "project_directory": "grh-compact",
+  "upstream_repository": "lsernau/grh-lean",
+  "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "upstream_subdirectory": "grh-compact",
+  "source_tree": "e4d86d5b9ca60b2bdb15c4289ac4bb188befad5c",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "work_receipt": null,
   "obstructions": [
     {
-      "id": "OBS-GRH-COMPACT-001",
-      "kind": "SOURCE_MIGRATION_AND_NETCUP_REGISTRATION",
-      "blocked_edge": "grh-compact source candidate -> migrated, admitted canonical FRONTIER_PUBLISHED",
-      "cause": "Required source closure not ported; active scoped GRH Netcup registrations and matching compilation receipts not identified.",
-      "unresolved_requirement": "Resolve import DAG, migrate required modules under the pinned destination environment, register actual authorized workers, and obtain exact-source Netcup verification."
+      "id": "COMPACT-4330-NETCUP-WORK",
+      "kind": "NETCUP_REGISTRATION",
+      "cause": "An eligible work request for this compact source tree and the 4.33.0 environment has not been identified."
     }
-  ],
-  "provider_pin_file": "WORKFLOW_PROVIDER.json",
-  "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
-  "exact_source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
-  "observer_inventory": "migration/lsernau-grh-compact/README.md"
+  ]
 }

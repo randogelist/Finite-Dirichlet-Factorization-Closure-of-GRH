@@ -1,5 +1,10 @@
 # Finite Dirichlet Factorization Closure of Published GRH
 
+## Compact GRH on Lean 4.33.0
+
+The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. This 4.33.0 source port awaits its first matching Netcup run. The evidence below records earlier work on the enclosing finite-factorization project.
+
+
 This repository is the governed formalization project for the paper-facing theorem:
 
 > **Finite Dirichlet Factorization Closure of Published GRH**
