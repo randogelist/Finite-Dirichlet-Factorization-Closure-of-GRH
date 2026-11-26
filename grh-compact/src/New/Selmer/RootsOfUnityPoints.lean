@@ -54,8 +54,9 @@ lemma exists_root_of_unity_eval_large [Fintype κ] (y : κ → ℝ) {r} (hy :
     have z i := (norm_pow_sub_one_le_norm_sub_one (norm_le_one η) i).trans
       ((lt_of_pow_lt_pow_left₀ _ (by bound) (by rwa [norm_zeta_sub_one_pow (by simpa),
       Nat.totient_prime_pow_succ p.out, pow_mul, rpow_inv_natCast_pow h0.le out])).le.trans (m ht))
-    have V a b := congr(g t $s) ▸ n.add_eq_right_of_lt (map_neg_eq_map _)
-      ((n.apply_sum_le_sup a).trans_lt b)
+    conv_lhs at s => rw [sub_eq_add_neg]
+    have V a b := (congrArg (g t) s).symm.trans
+      (n.add_eq_right_of_lt (f := g t) ((n.apply_sum_le_sup a).trans_lt b))
     simp [map_neg_eq_map, -map_neg, -map_sub, -map_natCast, ne, *] at V
     use (eq_inv_mul_iff_mul_eq₀ (by positivity)).2 (V fun _ _ ↦ by
       grw [ρ1, (u _).le, G, mul_assoc, ← map_mul, ← hQ, mul_pow, pow_mul, ha] <;> simp [*]))

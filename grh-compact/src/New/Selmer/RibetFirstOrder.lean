@@ -119,8 +119,11 @@ lemma ribet_first_order [DVR O] [Fintype Y] [Fintype J] [LinearOrder J] {r : Typ
   choose q hq using fun e ↦ show ∃ q, ∀ k, η k q = ite (k = e) (.C C) 0 from (hC e).elim fun w h ↦
     ⟨w • Polynomial.aeval (U a) (Lagrange.nodal {e}ᶜ (κ <| ξ · a)), fun k ↦ by split <;> simp [κ, Λ,
     mul_comm, Lagrange.nodal, -aeval_eq_sum_range, ← aeval_algHom_apply, prod_eq_zero (i := k), *]⟩
-  obtain ⟨⟨s₀, h₁⟩, _⟩ := ((fg_iff_compact _).1 .of_finite).exists_finset_of_le_iSup
-    (fun g ↦ O ∙ (u · g - 1)) le_rfl, ϵ.symm.nonempty
+  have hcompact : IsCompactElement (⨆ g : G, O ∙ (u · g - 1)) :=
+    (fg_iff_compact _).1 .of_finite
+  obtain ⟨⟨s₀, h₁⟩, _⟩ := CompleteLattice.IsCompactElement.exists_finset_of_le_iSup
+    (Submodule O (Y → Matrix σ σ O)) hcompact (fun g : G ↦ O ∙ (u · g - 1)) le_rfl,
+    ϵ.symm.nonempty
   let x : W ⊕ s₀ ⊕ s → G := δ ⊕ᵥ ((↑) ⊕ᵥ (↑))
   let T := Fintype.linearCombination O fun i ↦ (u · (x i) - 1)
   choose z hz using by simpa using h₁.trans (c := T.range) (by
