@@ -374,14 +374,13 @@ instance : Mono (affineToLines e) := mono_of_app_injective fun c ψ χ
 lemma multihomIdeal_eq_top_iff {a c q} : multihomIdeal (e.symm a) ⊥ (algebraMap A c.1)
   (unimodularRow <| q ·) = ⊤ ↔ q ∈ range ((testUnitLocus a).ι ≫ affineToLines e) c := by
   obtain ⟨ψ, rfl⟩ | h := em (q ∈ range (affineToLines e) c)
-  erw [← (ψ.1.hom.comp e.toAlgHom).comp_algebraMap, ← map_multihomIdeal _ _ (r := (.X ·, 1)) fun _ ↦
-    .trans ?_ (@exists_unit_smul_unimodularRow (.of _) _).choose_spec, range_comp,
-    (injective_of_mono _).mem_set_image] <;>
-    simp [multihomIdeal, ← MvPolynomial.eval₂_eq', testUnitLocus]
-  exact ψ.1.hom.map_one
-  use fun k ↦ h.elim ?_, by aesop
-  choose x r using ((IsUnit.dvd (by simp_all [multihomIdeal])).imp <| affinePt_eq_map (𝟙 _) <| q ·)
-  use ⟨ofHom (.comp (MvPolynomial.aeval x) e.symm)⟩, by simp [affineToLines, testSpec.asAlgHom, *]
+  · erw [← (ψ.1.hom.comp e.toAlgHom).comp_algebraMap, ← map_multihomIdeal _ _ (r := (.X ·, 1)) fun _ ↦
+      .trans ?_ (@exists_unit_smul_unimodularRow (.of _) _).choose_spec, range_comp,
+      (injective_of_mono _).mem_set_image] <;>
+      simp [multihomIdeal, ← MvPolynomial.eval₂_eq', testUnitLocus] <;> exact ψ.1.hom.map_one
+  · use fun k ↦ h.elim ?_, by aesop
+    choose x r using ((IsUnit.dvd (by simp_all [multihomIdeal])).imp <| affinePt_eq_map (𝟙 _) <| q ·)
+    use ⟨ofHom (.comp (MvPolynomial.aeval x) e.symm)⟩, by simp [affineToLines, testSpec.asAlgHom, *]
 
 variable [InvertsPrime A ℓ] (D : ComparedTheory g)
 

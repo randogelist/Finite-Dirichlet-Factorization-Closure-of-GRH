@@ -71,7 +71,7 @@ lemma isCocompact_ratBessel : (Y.ratBessel.subgroupOf Y.besselGroup).Cocpt := by
   refine ⟨_, (K.mul (hD.image_auto Y.inclX)).preimage_val, fun g ↦ ?_⟩
   have s := Y.inclX_mem_ratBessel (hδ (p g))
   have hn := Y.mem_unipotent.1 (inv_mem (u (⟨_, s.2⟩ * g))); set n := V.ratCoordMatrix _
-  have a i k := WellFounded.fix_eq (@Finite.to_wellFoundedLT _ _ (.lift Y.gradeOf)) (fun i γ ↦
+  have a i k := WellFounded.fix_eq (@Finite.to_wellFoundedLT _ _ (.lift Y.gradeOf)).wf (fun i γ ↦
     ite (-Y.gradeOf k ≤ -Y.gradeOf i) (diagonal 1 i k) (q (∑ l,
     (n - 1) i l * dite (Y.gradeOf l < _) ((↑) ∘ γ l) fun _ ↦ 0))) i
   have t i k h := a i k ▸ if_pos h

@@ -63,8 +63,11 @@ lemma IsEigenQuotient.isKilledBy {f g} (hg : IsWeilPair (toGp g) f) (hφ : ∀ i
   erw [← φ.baseChange_tmul, eval₂_finsetSum]
   simp [C_mul_X_pow_eq_monomial, -map_mul, ← linearFrob_pow P hg, ← baseChange_linearFrob
     (hρ i).isPotCrys (hg.pow _) P φ (by simp [φ, ← h.1]), -baseChange_tmul]
-  congr! 1; induction linearFrob (ρ i) _ _ _ <;> [simp [h.2.2, φ, smul_comm c];
-    simp only [map_add, mul_add, *]]) congr(φ.baseChange _ $(hφ i _))⟩
+  congr! 1
+  induction linearFrob (ρ i) _ _ _ using TensorProduct.induction_on with
+  | zero => simp
+  | tmul => simp [h.2.2, φ, smul_comm c]
+  | add => simp only [map_add, mul_add, *]) congr(φ.baseChange _ $(hφ i _))⟩
 
 /-- Let θ cut r out of crystalline ρ_i (toGp Γ open, the T_s commuting with each other and with Γ),
 and η = γθ. If u is no jump of r at γ, some polynomial c with c(η) = 1 has c(T) killing the weight u

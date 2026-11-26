@@ -386,7 +386,7 @@ that a cocycle in `component` vanishing at all of them is zero.
 Known result: Stickelberger annihilation and Kolyvagin–Rubin bound for odd twisted components. -/
 lemma exists_detecting_points_component (hX : X ≠ 0) (hl : N + e + 3 < l) : ∃ γ :
     Fin (X.factorization l + 1) → _, ∀ x ∈ component l e ψ ν, (∀ i, x (γ i) = 0) → x = 0 := by
-  obtain ⟨⟨b, ha⟩, o, _, _, op⟩ := exists_isPrimitiveRoot (ZMod l) (l - 1),
+  obtain ⟨⟨b, ha⟩, o, _, _, op⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (ZMod l) (l - 1),
     N.coprime_of_lt_prime out
     (by lia) L.1, N.totient_le, pos (φ N),
     (@valuation_comap_intQpBar_lt_one · · (IsAlgClosed.lift (R := ℚ)).1)

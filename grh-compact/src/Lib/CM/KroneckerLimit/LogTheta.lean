@@ -157,9 +157,8 @@ lemma CMLattice.exists_log_theta {p : ℕ} {d} [Fact p.Prime] [PrimeSevenModEigh
   simp (disch := fun_prop) [deriv_comp_const_add, deriv_comp_const_sub] at h
   ring_nf at h
   refine have hθ := by apply inv_unique i (derivative.ext ..) <;>
-      simp [*, θ, -MvPowerSeries.inv_pow]; ring
-    have hDD := by simp_all [sub_eq_sub_iff_add_eq_add, ← add_mul,
-      -MvPowerSeries.inv_pow]; grind [by
+      simp [*, θ]; ring
+    have hDD := by simp_all [sub_eq_sub_iff_add_eq_add, ← add_mul]; grind [by
       simpa (disch := fun_prop) using congr(map ιₚ $(C.taylorAtZero_congr h))]
     have H := forall₂_imp (fun _ _ ↦ .imp_right fun h ↦ ⟨h,
       (C.isSeriesGenerator_translatedWpDeriv.exists_mul_eq_one h (by simp [*])).elim fun _ k ↦ by

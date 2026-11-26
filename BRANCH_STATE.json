@@ -10,7 +10,7 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "6f5dbb3c7eb26a9cd4b931ccb45f9bfc9ba498c5",
+  "source_tree": "878e005e1f8e8758040f32473b132b3bd25a601c",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
@@ -22,7 +22,13 @@
     "lean": "4.33.0",
     "result": "BUILD_ERRORS_REPORTED",
     "failed_modules_reported": [
-      "Lib.SiegelWeil.OneVector.OneVector"
+      "Lib.CM.KroneckerLimit.LogTheta",
+      "Lib.Cohomology.ProjectiveLine.NormalizationPullback",
+      "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+      "Lib.Shimura.Eigenspace.EigenQuotient",
+      "Lib.SiegelWeil.OneVector.OneVector",
+      "Lib.Weil.Periods.BesselIntegral",
+      "New.RealPlace.BandLimits"
     ],
     "axiom_audit": "NOT_REACHED"
   }

@@ -35,6 +35,7 @@ lemma IsCutBessel.continuous_sieveVector : Continuous (sieveVector F) := .of_at 
     · ▸ by simp))).continuousAt ((Set.finite_Iic _).eventually_all.2 fun i l ↦ (ContinuousAt.norm
     ?_).eventually_le_const ((a i l).trans_lt (by simp)))) <;> fun_prop (disch := simp [ne_of_gt])
 
+set_option maxHeartbeats 16000000 in
 /-- Let W, F be a cut pair of Bessel functions with the numerical conditions of `IsCutBessel`. If W
 has Schur's bound with constant deg⁻¹|I|, where 0 < deg and deg·Θ ≤ b^{4r²} (Θ =
 `Shape.bandConst`), then F has the band
@@ -88,7 +89,8 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
   obtain ⟨k, k', V⟩ := K c.1, @K W ⟨hW.1, by simpa using hW.2⟩, (⟨⟨by fun_prop, _,
     (norm_sub_le_of_le (a _) <| d ·)⟩, by simp_all [hW.2, B.2, smul_sub]⟩ :
     Place.IsBessel (⇑F - ⇑W) 1)
-  grw [if_pos, add_div, one_div, ← ofReal_le_ofReal_iff, ofReal_add, ← (?_ : 2 * _ ≤ _ / deg),
+  rw [if_pos (Nat.zero_le 𝔰.ϱ)]
+  grw [add_div, one_div, ← ofReal_le_ofReal_iff, ofReal_add, ← (?_ : 2 * _ ≤ _ / deg),
     ofReal_mul, ← hF.formConst_mul_lintegral_le zero_le V hF.lintegral_sq_sub_le _ _ _ (fun {y} _ ↦
     ⟨y⁻¹, by simp [hF.ten_le.trans']⟩) le_rfl le_rfl, ofReal_norm, enorm_mul, enorm_floorForm_le,
     lintegral_mono fun x ↦ (?_ : _ ≤ ‖δ x‖ₑ ^ 2 + 2 * hF.complexLevel.formMajorant 0 p q F (F - W)
