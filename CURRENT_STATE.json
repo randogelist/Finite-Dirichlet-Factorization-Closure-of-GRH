@@ -1,16 +1,16 @@
 {
   "schema": "factorization-closure-current-state-v1",
-  "date": "2026-11-25",
+  "date": "2026-11-26",
   "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
-  "branch": "spine/Spine_0001/top",
-  "branch_role": "SPINE",
-  "mode": "A_TIER_PLANNING",
+  "branch": "observer/Spine_0001/top/lsernau-grh-compact-433",
+  "branch_role": "OBSERVER",
+  "mode": "B_TIER_DISCOVERY",
   "structural_phase": "SPINE_CONSTRUCTION",
   "active_spine": "Spine_0001",
   "targets": {
     "macro": "Externally verify and publish PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE from the exact published Dirichlet GRH anchor.",
-    "meso": "Initialize the governed repository and canonical theorem graph.",
-    "micro": "Prepare the canonical endpoint ABI for EP000001 and EP000002."
+    "meso": "Investigate migration of lsernau/grh-lean grh-compact to the existing Lean 4.33 endpoint environment.",
+    "micro": "Inventory the source, endpoint compatibility, proposed work lanes and first obstruction."
   },
   "reach": {
     "reasoned": [
@@ -36,10 +36,11 @@
     "sealed_spines": 0
   },
   "first_obstruction": {
-    "blocked_edge": "Published source candidate -> admitted FRONTIER_PUBLISHED endpoint",
-    "cause": "No matching Netcup final receipt and composable binary are registered.",
-    "unresolved_requirement": "Prepare exact endpoint source against the pinned published environment and obtain Netcup verification evidence."
+    "blocked_edge": "grh-compact source candidate -> migrated, admitted canonical FRONTIER_PUBLISHED",
+    "cause": "Required source closure is not ported and active scoped GRH registrations and matching receipts are not identified.",
+    "unresolved_requirement": "Attest the Netcup environment and registrations, follow the source import DAG, port and verify exact source."
   },
-  "next_branch": "spine/Spine_0001/top",
-  "exact_source_finalization": "PENDING"
+  "next_branch": "UNRESOLVED_GOVERNED_PROOF_BRANCH",
+  "exact_source_finalization": "PENDING",
+  "migration_inventory": "migration/lsernau-grh-compact/README.md"
 }

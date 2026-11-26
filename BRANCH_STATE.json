@@ -1,27 +1,21 @@
 {
   "schema": "governed-branch-state-v1",
-  "branch": "spine/Spine_0001/top",
-  "role": "SPINE",
-  "active_scope": "Canonical source endpoint EP000001 FRONTIER_PUBLISHED.",
-  "local_target": "Define the exact endpoint ABI, dependency adapter, and audit signature for FRONTIER_PUBLISHED without proving downstream closure.",
-  "evidence_status": "NETCUP_WORK_PASS",
+  "branch": "observer/Spine_0001/top/lsernau-grh-compact-433",
+  "role": "OBSERVER",
+  "active_scope": "B-tier discovery of grh-compact Lean 4.33 migration to canonical EP000001",
+  "local_target": "Record source pins, source endpoint interface, eight proposed unregistered lanes, and first obstruction.",
+  "evidence_status": "B_TIER_DISCOVERY",
   "obstructions": [
     {
-      "id": "OBS000001",
-      "kind": "DEPENDENCY_ADMISSION",
-      "blocked_edge": "Published endpoint source -> admitted canonical FRONTIER_PUBLISHED endpoint",
-      "cause": "No source-matched Netcup final pass or published composable binary has yet been attached.",
-      "unresolved_requirement": "Prepare and externally verify the exact published endpoint adapter against the pinned source environment."
-    },
-    {
-      "id": "OBS000002",
-      "kind": "EXACT_SOURCE_FINALIZATION",
-      "blocked_edge": "Netcup work pass -> authenticated final pass -> CI binary publication",
-      "cause": "Only the overlay has passed, final certification has not run.",
-      "unresolved_requirement": "Clean exact commit build and audit; independent authenticated envelope; explicit CI publication."
+      "id": "OBS-GRH-COMPACT-001",
+      "kind": "SOURCE_MIGRATION_AND_NETCUP_REGISTRATION",
+      "blocked_edge": "grh-compact source candidate -> migrated, admitted canonical FRONTIER_PUBLISHED",
+      "cause": "Required source closure not ported; active scoped GRH Netcup registrations and matching compilation receipts not identified.",
+      "unresolved_requirement": "Resolve import DAG, migrate required modules under the pinned destination environment, register actual authorized workers, and obtain exact-source Netcup verification."
     }
   ],
   "provider_pin_file": "WORKFLOW_PROVIDER.json",
   "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
-  "exact_source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json"
+  "exact_source_provenance": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
+  "observer_inventory": "migration/lsernau-grh-compact/README.md"
 }

@@ -61,3 +61,8 @@ FINITE DIRICHLET FACTORIZATION CLOSURE OF PUBLISHED GRH
   no CI-published binary
   no frozen bridge
   no sealed Spine
+
+[OBSERVER: GRH-COMPACT MIGRATION]
+  inventory: migration/lsernau-grh-compact/README.md
+  proposed worker lanes: 8, all UNREGISTERED
+  port, Netcup work pass, final pass, and source admission for this candidate: NONE
