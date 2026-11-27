@@ -83,3 +83,31 @@ Two isolated reads that fail on that file trigger a backed-up, module-specific
 rebuild. When a parallel build fails solely on the same read, the launcher
 retries the outstanding native modules in dependency order. The first build
 log is `04-build.log` and the incremental retry log is `04-retry.log`.
+
+## Conductor-one entry point from compact arithmetic
+
+Import `RHNative.FromCompactArithmetic` for the source declaration
+`RHNative.riemannHypothesis_fromCompactArithmetic : _root_.RiemannHypothesis`.
+Its only direct imports are the namespaced arithmetic cut and
+`RHNative.ZeroExclusion`. The cut copies the two arithmetic declarations
+from lines 117–167 of `grh-compact/src/New/Main.lean` at
+`2fd9968c7ce79e371ab8d66f7c86d14099da25e7`. The compact project's
+`LICENSE`, `NOTICE` and `ATTRIBUTION.md` apply.
+
+For a putative zero with real part σ between 1/2 and 1, choose
+ε = (σ − 1/2)/64. The compact prime-error bound gives the exponent
+β − 1 with 1/2 < β = 1/2 + 8ε < σ. Apply the compact one-sided
+criterion at modulus 18480 to auxiliary primes congruent to 9239.
+At a zeta zero in the open strip, the principal character's pole-removed
+function `entireL` vanishes by the principal Euler-factor identity. This
+contradicts the criterion. The existing native functional-equation theorem
+converts right-strip exclusion into ordinary RH.
+
+This route enters at zero exclusion. The cyclotomic target still takes
+`FourthPowerBound` or `PrimeWindowBound` as input. The 4.33.0 source is
+prepared for a separate audit on the registered Netcup service. In the
+exact checkout, run `bash grh-compact/scripts/netcup-rh-compact-input.sh FULL_SOURCE_COMMIT`
+with the provisioned dependency cache. The audit checks the type of the
+argument-free theorem and the kernel axioms of the prime estimate, zero
+exclusion and RH. A successful work record identifies its source revision,
+compiler, module hashes and axiom reports.
