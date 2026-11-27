@@ -20,13 +20,14 @@ theorem fourthTail_eq_normalizedGz (m : ℕ) :
     have hle : (n : ℝ) ≤ N := by exact_mod_cast hnN
     have hquot : (1 : ℝ) ≤ N / (n : ℝ) := (le_div_iff₀ hpos).mpr (by simpa using hle)
     rw [max_eq_right (sub_nonneg.mpr hquot)]
-  have hs4 : Formalism.Sz ((m : ℝ)^4) =
-      ∑ n ∈ Icc 1 (m^4), Λ n * max 0 ((m : ℝ)^4 / n - 1) := by
-    simpa only [Nat.cast_pow] using hs (m^4)
-  unfold fourthTail factorialSlack
-  rw [W_eq_log_factorial_sub_sum, Formalism.Gz, hs4]
-  simp only [Nat.cast_pow]
-  ring
+  have hnat (N : ℕ) : Real.eulerMascheroniConstant * (N : ℝ) + factorialSlack N - W N =
+      Formalism.Gz (N : ℝ) := by
+    rw [factorialSlack, W_eq_log_factorial_sub_sum, Formalism.Gz, hs N]
+    ring
+  have hcast : ((m ^ 4 : ℕ) : ℝ) = (m : ℝ) ^ (4 : ℕ) :=
+    Nat.cast_pow m 4
+  unfold fourthTail
+  rw [← hcast, hnat (m ^ 4)]
 
 theorem normalizedGz_tendsto_zero :
     Tendsto (fun x : ℝ => Formalism.Gz x / x) atTop (𝓝 0) := by
