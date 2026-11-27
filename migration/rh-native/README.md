@@ -73,8 +73,9 @@ pick up committed Lean repairs, or pass `-Once` to exit after one attempt.
 
 A successful local run checks the five declarations in
 `scripts/AuditRHNative.lean`, including the conditional RH implication. The
-signed-window estimate remains an argument to the theorem. The console
-prints the attempt directory, build log and local receipt path.
+signed-window estimate remains an argument to the theorem. Normal console output lists one module name per line. Compiler errors and their
+multiline explanations remain visible. The full Lake output, linter messages and
+axiom report are saved in the attempt directory under `rh-native-runs`.
 
 On Windows the launcher also imports the Mathlib module
 `Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic` before the full build.

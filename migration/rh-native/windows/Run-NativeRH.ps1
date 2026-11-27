@@ -53,13 +53,33 @@ function Open-Lock([string]$Path) {
 function Invoke-Logged([string]$Program, [string[]]$Arguments, [string]$Log, [switch]$Append) {
     $writer = [IO.StreamWriter]::new($Log, [bool]$Append, $utf8)
     $writer.AutoFlush = $true
+    $errorBlock = $false
+    $jobHeader = '^\s*(?:\S+\s+)?\[\d+/\d+\]\s+(?:\(Optional\)\s+)?'
+    $moduleJob = $jobHeader + "(?:Built|Replayed|Reused|Unpacked|Fetched)\s+(?<module>[\w']+(?:\.[\w']+)*)(?:\s+\([^)]*\))?\s*$"
     try {
         # Native stderr shares the log with stdout in Windows PowerShell 5.1.
         $ErrorActionPreference = 'Continue'
         & $Program @Arguments 2>&1 | ForEach-Object {
             $line = $_.ToString()
             $writer.WriteLine($line)
-            Write-Host $line
+            $display = $line -replace '\x1B\[[0-?]*[ -/]*[@-~]', ''
+            if ($display -match $moduleJob) {
+                $errorBlock = $false
+                Write-Host $Matches['module']
+            } elseif ($display -match '^All targets up-to-date\b' -and $Arguments -ccontains 'build' -and
+                      $Arguments[-1] -cmatch '^(@[^/]+/)?\+(?<module>[\w.]+)$') {
+                $errorBlock = $false
+                Write-Host $Matches['module']
+            } elseif ($display -match '^\s*(?:.+?:\d+:\d+:\s*)?(?:error|fatal(?: error)?|panic):') {
+                $errorBlock = $true
+                Write-Host $display -ForegroundColor Red
+            } elseif ($display -match $jobHeader -or
+                      $display -match '^\s*(?:.+?:\d+:\d+:\s*)?(?:warning|info|trace|debug|note|hint):' -or
+                      $display -match '^(?:Some required targets logged failures|Build completed|All targets up-to-date)') {
+                $errorBlock = $false
+            } elseif ($errorBlock) {
+                Write-Host $display -ForegroundColor Red
+            }
         }
         return $LASTEXITCODE
     } finally { $writer.Dispose() }
@@ -172,7 +192,7 @@ function Invoke-SerialNativeBuild([string]$OriginalLog, [string]$RetryLog, [bool
     $threads = $env:LEAN_NUM_THREADS
     try {
         $env:LEAN_NUM_THREADS = '1'
-        Write-Host 'Retrying with one native module at a time in import order.'
+        Write-Verbose 'Retrying with one native module at a time in import order.'
         foreach ($name in Get-NativeBuildOrder) {
             if ($name -ne 'RHNative' -and $done.ContainsKey($name)) { continue }
             $command = $lakeOptions + @('--no-cache','--no-ansi','build',('+' + $name))
@@ -350,8 +370,8 @@ try {
     }
     $first = $true
     $lastNotice = ''
-    Write-Host "Windows cached native RH target $target. Logs: $runBase"
-    if (-not $Once) { Write-Host 'The session will remain open for source repairs. Ctrl+C closes it.' }
+    Write-Verbose "Windows cached native RH target $target. Logs: $runBase"
+    if (-not $Once) { Write-Verbose 'The session will remain open for source repairs. Ctrl+C closes it.' }
     while ($true) {
         if (-not $first) { Start-Sleep -Seconds $PollSeconds }
         $first = $false
@@ -365,7 +385,7 @@ try {
             $buildLock = Open-Lock (Join-Path $work 'run.lock')
             if ($null -eq $buildLock) {
                 $msg = 'Another compact build owns the cache. Waiting for the lock.'
-                if ($lastNotice -ne $msg) { Write-Host $msg; $lastNotice = $msg }
+                if ($lastNotice -ne $msg) { Write-Verbose $msg; $lastNotice = $msg }
                 continue
             }
             $phase = 'install-source'
@@ -396,7 +416,7 @@ try {
             $sourceForAttempt = $Repository
             $lastNotice = ''
             $buildLog = Join-Path $run '04-build.log'
-            Write-Host "Building $target at $sha in $project"
+            Write-Verbose "Building $target at $sha in $project"
             $build = $lakeOptions + @('--no-cache','--no-ansi','--log-level=info','build',$target)
             $code = Invoke-Logged $lake $build $buildLog
             $retryLog = $null
@@ -431,7 +451,7 @@ try {
                 retryLogSha256=$(if ($retryLog) { Get-Sha $retryLog } else { $null })
                 completedUtc=[DateTime]::UtcNow.ToString('o')
             })
-            Write-Host "Five native theorem audits passed. Prime-window assumption open. Receipt: $receipt"
+            Write-Verbose "Five native theorem audits passed. Prime-window assumption open. Receipt: $receipt"
             if ($Once) { break }
         } catch {
             $msg = "Stage $phase failed: $($_.Exception.Message)"
