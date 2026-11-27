@@ -91,7 +91,35 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
     atPlaces D.nonInducedPlaces k b c w = k.atPlace w b c by tauto]
   congr! 1; split <;> simp [inv_mul_cancel_of_invertible, *, l.3, inv_mul_le_one₀, mul_right_comm,
     D.isSplitLevel_piPlaces.1, ((D.isSplitLevel_piPlaces.4 _).1 (l.natCast_mem ..)).resolve_left]
-  grind [mul_le_one', show exp (-1) ≤ 1 by tauto]
+  have hp : 0 < exp (1 : ℤ) := WithZero.exp_pos
+  have he : 1 ≤ exp (1 : ℤ) := by
+    change exp (0 : ℤ) ≤ exp (1 : ℤ)
+    exact WithZero.exp_le_exp.mpr (by decide)
+  have hi := inv_le_one_of_one_le₀ he
+  have scaleLeft (z : WithZero (Multiplicative ℤ)) :
+      exp (1 : ℤ) * z ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
+    rw [← le_div_iff₀' hp, one_div]
+  have scaleRight (z : WithZero (Multiplicative ℤ)) :
+      z * exp (1 : ℤ) ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
+    rw [← le_div_iff₀ hp, one_div]
+  have scaleInv (z : WithZero (Multiplicative ℤ)) :
+      z * (exp (1 : ℤ))⁻¹ ≤ 1 ↔ z ≤ exp (1 : ℤ) := by
+    rw [mul_inv_le_iff₀ hp, one_mul]
+  have unitForall (Q : PUnit.{1} → Prop) : (∀ u, Q u) ↔ Q PUnit.unit :=
+    ⟨fun h ↦ h _, fun h u ↦ by cases u; exact h⟩
+  have relaxSmall {z : WithZero (Multiplicative ℤ)} (hz : z ≤ (exp (1 : ℤ))⁻¹) :
+      z ≤ 1 := hz.trans hi
+  have relaxOne {z : WithZero (Multiplicative ℤ)} (hz : z ≤ 1) :
+      z ≤ exp (1 : ℤ) := hz.trans he
+  simp only [unitForall, WithZero.exp_neg, scaleLeft, scaleRight, scaleInv] <;>
+    first
+    | (try apply propext)
+      constructor
+      · rintro ⟨ul, _, ll, lr, ur, diag⟩
+        exact ⟨ul, ur, fun i ↦ relaxSmall (ll i), lr, ll, diag⟩
+      · rintro ⟨ul, ur, _, lr, ll, diag⟩
+        exact ⟨ul, fun i ↦ relaxOne (ur i), ll, lr, ur, diag⟩
+    | grind [→ relaxSmall, → relaxOne]
   simp [← v_conjLoc rfl (k.atPlace _ _ _ - 1)]
 
 lemma Data.atPlaces_conj_mem_mirabolic {j} (k : D.columnLevel j) :

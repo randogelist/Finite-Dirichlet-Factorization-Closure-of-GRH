@@ -2,8 +2,9 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The target is the [794-module compact GRH project](grh-compact/) at Lean 4.33.0. The v14 Windows log records 94 built modules and 673 replays. `Lib.CM.KroneckerLimit.LogTheta` compiled in 167 seconds. `New.Curve.JetDivisibility` left a coefficient equality open and `New.RealPlace.BandLimits` reached 16 million heartbeats in 855 seconds. The other 25 modules depend on at least one of those two. The next Windows excerpt again reports the jet coefficient equality after 144 seconds. This revision identifies the evaluation map with its subtype coordinates before polynomial expansion and closes remaining definitionally equal coefficients by reflexivity. The `BandLimits` proof from v15 is retained. Its retry result is pending. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup work request for this revision. The evidence below records earlier work on the enclosing finite-factorization project.
+The target is the [794-module compact GRH project](grh-compact/) on Lean 4.33.0. The Windows build in run `20261127T021621Z-de2aa08a` compiled `New.Curve.JetDivisibility` in 455 seconds and exited with errors in `New.RealPlace.BandLimits` and `New.Seesaw.LiftCharacters`. This revision splits the band-limit integral estimate into separate Fubini, Schur and cancellation steps, specializes the floor estimate to the given heads, and proves the scaled valuation bounds in the character lift explicitly. Verification of `+Main` and the five endpoint axiom reports is pending. The branch has no authenticated Netcup work relay for the compact project and its pinned cache.
 
+The evidence below records earlier work on the enclosing finite-factorization project.
 
 This repository is the governed formalization project for the paper-facing theorem:
 

@@ -10,7 +10,7 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "a2032e0216760f999930d2b56d6bdb21a528584f",
+  "source_tree": "daf33641d638ae04685251da3540ee64a75ff629",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
@@ -18,36 +18,21 @@
     "No authenticated Netcup work relay registered for this compact GRH source tree and pinned Lean 4.33.0 cache."
   ],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-Local-v15/Run.cmd",
-    "source_commit": "04b5a55b3e5eaa9c991bb40995ee24a240e9b805",
-    "source_attribution": "Based on the immediately preceding v15 invocation in the conversation",
+    "runner": "Compact-GRH-4330-Local-v16/Run.cmd",
+    "source_commit": "e27267916a64cb7cb23c69f39e7d3da3270c6b62",
+    "source_attribution": "Based on the preceding v16 package and the newly compiled JetDivisibility repair in the supplied Windows log",
+    "run_directory": "20261127T021621Z-de2aa08a",
     "platform": "native Windows",
     "lean": "4.33.0",
-    "result": "PARTIAL_LOG_WITH_BUILD_ERROR",
-    "failed_modules_reported": [
-      "New.Curve.JetDivisibility"
-    ],
-    "module_elapsed_seconds": 144,
-    "band_limits": "NO_RESULT_IN_EXCERPT",
-    "axiom_audit": "NOT_REACHED"
-  },
-  "previous_complete_local_build": {
-    "runner": "Compact-GRH-4330-Local-v14/Run.cmd",
-    "source_commit": "7a58fd971ce14c8cb1f167b0af698c5ac8841cd1",
-    "platform": "native Windows",
-    "lean": "4.33.0",
-    "processor_budget": 24,
     "result": "BUILD_FAILED",
     "failed_modules_reported": [
-      "New.Curve.JetDivisibility",
-      "New.RealPlace.BandLimits"
+      "New.RealPlace.BandLimits",
+      "New.Seesaw.LiftCharacters"
     ],
     "previously_failed_modules_reported_built": [
-      "Lib.CM.KroneckerLimit.LogTheta"
+      "New.Curve.JetDivisibility"
     ],
-    "project_modules_built": 94,
-    "project_modules_replayed": 673,
-    "project_modules_blocked_downstream": 25,
+    "jet_divisibility_elapsed_seconds": 455,
     "axiom_audit": "NOT_REACHED"
   }
 }
