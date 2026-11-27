@@ -316,7 +316,8 @@ function Read-NativeAudit([string]$Log) {
 }
 
 function Get-NativeSources {
-    $sourcePaths = @($lakeConfig, $auditFile, 'src/RHNative.lean', 'scripts/native-sources/formalism-sources.json')
+    $sourcePaths = @('lean-toolchain', 'lake-manifest.json', $lakeConfig, $auditFile,
+                     'src/RHNative.lean', 'scripts/native-sources/formalism-sources.json')
     $modules = Get-ChildItem -LiteralPath (Join-Path $project 'src/RHNative') -Recurse -File -Filter '*.lean'
     foreach ($module in $modules) { $sourcePaths += $module.FullName.Substring($project.Length + 1).Replace('\','/') }
     $lock = Get-Content -LiteralPath (Join-Path $project 'scripts/native-sources/formalism-sources.json') -Encoding UTF8 -Raw | ConvertFrom-Json
@@ -362,7 +363,8 @@ try {
     $lean = Join-Path $bin 'lean.exe'
     $lake = Join-Path $bin 'lake.exe'
     $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
-    $attempted = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $lastAttemptedRevision = $null
+    $lastSuccessfulInventory = $null
     $lakeOptions = @('--keep-toolchain','--file',$lakeConfig)
     $sourceForAttempt = $Repository
     if (-not $Repository -and [IO.File]::Exists((Join-Path $PSScriptRoot 'source/native-snapshot.json'))) {
@@ -381,7 +383,7 @@ try {
         $phase = 'check-revision'
         try {
             $sha = Get-SourceRevision 'Check' '' $sourceForAttempt
-            if ($attempted.Contains($sha)) { continue }
+            if ($sha -ceq $lastAttemptedRevision) { continue }
             $buildLock = Open-Lock (Join-Path $work 'run.lock')
             if ($null -eq $buildLock) {
                 $msg = 'Another compact build owns the cache. Waiting for the lock.'
@@ -393,6 +395,14 @@ try {
             $phase = 'check-environment'
             if (-not [IO.File]::Exists($lean) -or -not [IO.File]::Exists($lake)) { throw "Missing pinned compiler at $bin" }
             Test-WarmProject $project
+            [string[]]$before = @(Get-NativeSources)
+            $inventory = $before -join "`n"
+            if ($inventory -ceq $lastSuccessfulInventory) {
+                # The existing receipt identifies the revision that actually passed.
+                $lastAttemptedRevision = $sha
+                continue
+            }
+            $lastSuccessfulInventory = $null
             Push-Location -LiteralPath $project
             $entered = $true
             $stamp = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
@@ -408,11 +418,10 @@ try {
             $probe = $lakeOptions + @('--no-cache','--no-build','build','@mathlib/+Mathlib')
             if ((Invoke-Logged $lake $probe $probeLog) -ne 0) { throw "Pinned mathlib cache check failed. See $probeLog" }
             $sourceList = Join-Path $run '02-sources.txt'
-            [string[]]$before = @(Get-NativeSources)
             [IO.File]::WriteAllLines($sourceList, $before, $utf8)
             $sourceHash = Get-Sha $sourceList
             $phase = 'build'
-            [void]$attempted.Add($sha)
+            $lastAttemptedRevision = $sha
             $sourceForAttempt = $Repository
             $lastNotice = ''
             $buildLog = Join-Path $run '04-build.log'
@@ -451,6 +460,7 @@ try {
                 retryLogSha256=$(if ($retryLog) { Get-Sha $retryLog } else { $null })
                 completedUtc=[DateTime]::UtcNow.ToString('o')
             })
+            $lastSuccessfulInventory = $inventory
             Write-Verbose "Five native theorem audits passed. Prime-window assumption open. Receipt: $receipt"
             if ($Once) { break }
         } catch {
