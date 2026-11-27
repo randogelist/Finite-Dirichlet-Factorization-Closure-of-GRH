@@ -82,7 +82,7 @@ private lemma cutBandTestIntegral [Nonempty I] (β : 𝔰.G₁ → ℂ)
     (hker : hF.complexLevel.IsPairingKernel 0 (translatePairing F W 1) 1) :
     ‖∫ x, β x * hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1 x‖ₑ ≤
       ∫⁻ z, ‖F z‖ₑ * ‖∫ x, β x • W (z * x)‖ₑ ∂hF.complexLevel.upperMeasure 0 := by
-  let μ := hF.complexLevel.upperMeasure 0
+  let μ : Measure 𝔰.G₁ := hF.complexLevel.upperMeasure 0
   let K (x z : 𝔰.G₁) := β x * ⟪F z, W (z * x)⟫_ℂ
   obtain ⟨D, hD, hbound⟩ := hker.exists_lintegral_le 0
   have kBound (x : 𝔰.G₁) : (∫⁻ z, ‖⟪F z, W (z * x)⟫_ℂ‖ₑ ∂μ) ≤ D := by
@@ -100,15 +100,19 @@ private lemma cutBandTestIntegral [Nonempty I] (β : 𝔰.G₁ → ℂ)
       β x * hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1 x = ∫ z, K x z ∂μ := by
     simp only [K, μ, upperPairing, translatePairing, mul_one, one_mul, integral_const_mul]
   have hW : IsBesselFunction rep W := hF.isBesselFunction .full
+  have hInner (z : 𝔰.G₁) :
+      ‖∫ x : 𝔰.G₁, K x z ∂volume‖ₑ ≤ ‖F z‖ₑ * ‖∫ x : 𝔰.G₁, β x • W (z * x) ∂volume‖ₑ := by
+    simp only [K, ← inner_smul_right, integral_inner (𝕜 := ℂ) (hW.integrable_smul iβ z) (F z)]
+    simpa only [enorm_eq_nnnorm, ← ENNReal.coe_mul, ENNReal.coe_le_coe] using
+      nnnorm_inner_le_nnnorm (𝕜 := ℂ) (F z) (∫ x, β x • W (z * x) ∂volume)
   calc
-    _ = ‖∫ x, ∫ z, K x z ∂μ‖ₑ :=
+    _ = ‖∫ x : 𝔰.G₁, (∫ z : 𝔰.G₁, K x z ∂μ) ∂volume‖ₑ :=
       congrArg (fun a : ℂ ↦ ‖a‖ₑ) (integral_congr_ae (.of_forall hAvg))
-    _ = ‖∫ z, ∫ x, K x z ∂μ‖ₑ := congrArg (fun a : ℂ ↦ ‖a‖ₑ) (integral_integral_swap hK)
-    _ ≤ _ := (enorm_integral_le_lintegral_enorm _).trans <| lintegral_mono fun z ↦ by
-      change ‖∫ x, β x * ⟪F z, W (z * x)⟫_ℂ‖ₑ ≤ _
-      simp only [← inner_smul_right, integral_inner (hW.integrable_smul iβ z)]
-      simpa only [enorm_eq_nnnorm, ← ENNReal.coe_mul, ENNReal.coe_le_coe] using
-        nnnorm_inner_le_nnnorm (𝕜 := ℂ) (F z) (∫ x, β x • W (z * x))
+    _ = ‖∫ z : 𝔰.G₁, (∫ x : 𝔰.G₁, K x z ∂volume) ∂μ‖ₑ :=
+      congrArg (fun a : ℂ ↦ ‖a‖ₑ) (integral_integral_swap (μ := volume) (ν := μ) (f := K) hK)
+    _ ≤ ∫⁻ z : 𝔰.G₁, ‖∫ x : 𝔰.G₁, K x z ∂volume‖ₑ ∂μ :=
+      enorm_integral_le_lintegral_enorm (μ := μ) (fun z ↦ ∫ x, K x z ∂volume)
+    _ ≤ _ := lintegral_mono hInner
 
 set_option maxHeartbeats 16000000 in
 private lemma cutBandSchurIntegral [Nonempty I] {deg : ℝ}
@@ -138,33 +142,45 @@ private lemma cutBandSchurIntegral [Nonempty I] {deg : ℝ}
     _ = _ := by ac_rfl
 
 set_option maxHeartbeats 16000000 in
-private lemma cutBandPairingIntegral [Nonempty I] {deg : ℝ}
-    (hS : SchurLe W (.ofReal deg⁻¹ * card I)) :
-    ∫⁻ x, ‖hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1 x‖ₑ ^ 2 ≤
-      hF.haarRatio ^ 2 * card I * (.ofReal deg⁻¹ * card I) := by
-  let δ := hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1
-  have hW := hF.isBesselFunction .full
-  have hk : hF.complexLevel.IsPairingKernel 0 (translatePairing F W 1) 1 := by
-    simpa using hF.gauge.isPairingKernel_translatePairing (W' := ⇑W) hF.isCut_complexLevel
-      ⟨hW.1, by simpa using hW.2⟩ 0 1 1
-  have hδ : Measurable δ := by
-    exact (hk.stronglyMeasurable_upperPairing (l := 0)).measurable.comp
-      (measurable_const.prodMk measurable_id)
-  obtain ⟨D, hD, hbound⟩ := hk.exists_lintegral_le 0
-  have hδD (x : 𝔰.G₁) : ‖δ x‖ₑ ≤ D :=
-    (enorm_integral_le_lintegral_enorm _).trans (hbound 1 x)
-  apply lintegral_le_of_forall_fin_meas_le
+private lemma cutBandKernel [Nonempty I] :
+    hF.complexLevel.IsPairingKernel 0 (translatePairing F W 1) 1 := by
+  let Γ : Gauge hF.complexLevel := hF.gauge (le_refl ρ)
+  have hW : IsBesselFunction rep W := hF.isBesselFunction .full
+  have hr : (weylRatio 0 (1 : ℕ → ℂˣ) 1 : 𝔰.G₁) = 1 := by simp only [weylRatio, inv_mul_cancel]
+  simpa only [hr] using Γ.isPairingKernel_translatePairing (W' := ⇑W) hF.isCut_complexLevel
+    ⟨hW.1, by simpa using hW.2⟩ 0 (1 : ℕ → ℂˣ) 1
+
+set_option maxHeartbeats 16000000 in
+private lemma cutBandMeasurablePairing [Nonempty I] :
+    Measurable (hF.complexLevel.upperPairing 0 (translatePairing F W 1) (1 : 𝔰.G₁)) := by
+  let K : 𝔰.G₁ → 𝔰.G₁ → ℂ := hF.complexLevel.upperPairing 0 (translatePairing F W 1)
+  have hK : StronglyMeasurable (Function.uncurry K) :=
+    (cutBandKernel hF).stronglyMeasurable_upperPairing (l := 0)
+  exact (StronglyMeasurable.of_uncurry_left (f := K) (x := (1 : 𝔰.G₁)) hK).measurable
+
+omit hF in
+private lemma cutBandScalarBound {X : Type*} [MeasureSpace X] [SigmaFinite (volume : Measure X)]
+    (δ : X → ℂ) (hδ : Measurable δ) {D C : ℝ≥0∞} (hD : D < ⊤) (hδD : ∀ x, ‖δ x‖ₑ ≤ D)
+    (hpair : ∀ β : X → ℂ, Measurable β → Integrable β →
+      ‖∫ x, β x * δ x‖ₑ ^ 2 ≤ C * ∫⁻ x, ‖β x‖ₑ ^ 2) :
+    ∫⁻ x, ‖δ x‖ₑ ^ 2 ≤ C := by
+  classical
+  apply lintegral_le_of_forall_fin_meas_le C
   intro t ht hfin
-  letI : IsFiniteMeasure (volume.restrict t) := isFiniteMeasure_restrict.2 hfin
-  let β := t.indicator (star δ)
+  letI : IsFiniteMeasure ((volume : Measure X).restrict t) := isFiniteMeasure_restrict.2 hfin
+  let β : X → ℂ := t.indicator (star δ)
   have hβ : Measurable β := (continuous_star.measurable.comp hδ).indicator ht
-  have hLp (q : ℝ≥0∞) : MemLp β q := (memLp_indicator_iff_restrict ht).2
-    ((MemLp.of_enorm_bound hδ.aestronglyMeasurable hD.ne (.of_forall hδD)).star)
-  have iβ := memLp_one_iff_integrable.1 (hLp 1)
-  let A := ∫⁻ x, ‖β x‖ₑ ^ 2
+  have hLp (q : ℝ≥0∞) : MemLp β q := by
+    apply (memLp_indicator_iff_restrict ht).2
+    have hδq : MemLp δ q ((volume : Measure X).restrict t) :=
+      MemLp.of_enorm_bound hδ.aestronglyMeasurable hD.ne (.of_forall hδD)
+    exact hδq.star
+  have iβ : Integrable β := memLp_one_iff_integrable.1 (hLp 1)
+  let A : ℝ≥0∞ := ∫⁻ x, ‖β x‖ₑ ^ 2
   have hA : A = .ofReal (∫ x, ‖β x‖ ^ 2) := lintegral_enorm_sq iβ (hLp ⊤)
-  have hcast (x : 𝔰.G₁) : Complex.ofRealLI (‖β x‖ ^ 2) = β x * δ x := by
-    by_cases hx : x ∈ t <;> simp [β, hx, Complex.ofRealLI_apply, RCLike.conj_mul]
+  have hcast (x : X) : Complex.ofRealLI (‖β x‖ ^ 2) = β x * δ x := by
+    by_cases hx : x ∈ t <;>
+      simp [β, hx, Complex.ofRealLI_apply, Complex.star_def, Complex.norm_conj, Complex.conj_mul']
   have htest : A ≤ ‖∫ x, β x * δ x‖ₑ := by
     calc
       A = _ := hA
@@ -172,16 +188,33 @@ private lemma cutBandPairingIntegral [Nonempty I] {deg : ℝ}
       _ = ‖∫ x, Complex.ofRealLI (‖β x‖ ^ 2)‖ₑ := by
         rw [LinearIsometry.integral_comp_comm, LinearIsometry.enorm_map]
       _ = _ := congrArg (fun a : ℂ ↦ ‖a‖ₑ) (integral_congr_ae (.of_forall hcast))
-  have hb := htest.trans (cutBandTestIntegral hF β hβ iβ hk)
-  have hsquare := (pow_le_pow_left' hb 2).trans (cutBandSchurIntegral hF hS β hβ iβ)
-  have hle : A ≤ hF.haarRatio ^ 2 * card I * (.ofReal deg⁻¹ * card I) := by
+  have hsquare : A ^ 2 ≤ C * A := (pow_le_pow_left' htest 2).trans (hpair β hβ iβ)
+  have hle : A ≤ C := by
     by_cases h0 : A = 0
-    · rw [h0]; exact zero_le _
+    · rw [h0]
+      exact zero_le _
     · apply (ENNReal.mul_le_mul_iff_left h0 (hA.trans_ne ofReal_ne_top)).1
       simpa only [sq] using hsquare
-  have hset : (∫⁻ x in t, ‖δ x‖ₑ ^ 2) ≤ ∫⁻ x in t, ‖β x‖ₑ ^ 2 :=
-    setLIntegral_mono' ht fun x hx ↦ by simp [β, hx, enorm_eq_nnnorm]
-  exact hset.trans ((lintegral_mono' restrict_le_self fun _ ↦ le_rfl).trans hle)
+  calc
+    _ ≤ ∫⁻ x in t, ‖β x‖ₑ ^ 2 :=
+      setLIntegral_mono' ht fun x hx ↦ by simp [β, hx, enorm_eq_nnnorm]
+    _ ≤ A := lintegral_mono' restrict_le_self fun _ ↦ le_rfl
+    _ ≤ C := hle
+
+set_option maxHeartbeats 16000000 in
+private lemma cutBandPairingIntegral [Nonempty I] {deg : ℝ}
+    (hS : SchurLe W (.ofReal deg⁻¹ * card I)) :
+    ∫⁻ x, ‖hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1 x‖ₑ ^ 2 ≤
+      hF.haarRatio ^ 2 * card I * (.ofReal deg⁻¹ * card I) := by
+  let δ : 𝔰.G₁ → ℂ := hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1
+  have hk := cutBandKernel hF
+  obtain ⟨D, hD, hbound⟩ := hk.exists_lintegral_le 0
+  apply cutBandScalarBound δ (cutBandMeasurablePairing hF) hD
+  · intro x
+    exact (enorm_integral_le_lintegral_enorm _).trans (hbound 1 x)
+  · intro β hβ iβ
+    exact (pow_le_pow_left' (cutBandTestIntegral hF β hβ iβ hk) 2).trans
+      (cutBandSchurIntegral hF hS β hβ iβ)
 
 set_option maxHeartbeats 16000000 in
 private lemma cutBandEnergy [Nonempty I] {deg : ℝ} (hd : 0 < deg)
@@ -189,7 +222,7 @@ private lemma cutBandEnergy [Nonempty I] {deg : ℝ} (hd : 0 < deg)
     (hD : deg * 𝔰.bandConst ≤ b ^ (4 * 𝔰.r ^ 2)) (p q : ℕ → ℂˣ) :
     ‖(hF.formConst : ℂ) * hF.complexLevel.floorForm 0 p q F 1‖ ≤ (1 + b⁻¹ ^ 10) / deg := by
   let δ := hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1
-  obtain ⟨c, Γ, ⟨_, _, a⟩, ⟨_, _, d⟩, hW, b2, _, B, _, v, H, l⟩ := hF.isCut_complexLevel, hF.gauge,
+  obtain ⟨c, Γ, ⟨_, _, a⟩, ⟨_, _, d⟩, hW, b2, _, B, ⟨hrZero, hrTop⟩, v, H, l⟩ := hF.isCut_complexLevel, hF.gauge,
     hF.isCut_complexLevel.1.1, (hF.isBesselFunction .full).1, hF.isBesselFunction .full,
     hF.two_le_b, hF.k_eq, hF.isBesselFunction .cut, hF.haarRatio_spec
   have K {B} h := by simpa using Γ.isPairingKernel_translatePairing (W' := B) c h 0 1 1
@@ -227,12 +260,31 @@ private lemma cutBandEnergy [Nonempty I] {deg : ℝ} (hd : 0 < deg)
     clear * - hF
     obtain ⟨_, rfl⟩ := hF.mul_cube_lt_s.dest
     lia
-  grw [add_div, one_div, ← ofReal_le_ofReal_iff, ofReal_add, ← hnum, ofReal_mul, ← hsmall,
-    ofReal_norm, enorm_mul, enorm_floorForm_le, lintegral_mono hpoint, lintegral_add_left,
-    lintegral_const_mul', headDensity, prod_range_zero, one_mul, mul_add, mul_left_comm _ 2,
-    v, lintegral_smul_measure, hδ, show _ * _ ≤ .ofReal deg⁻¹ by
-      simpa [← toReal_le_toReal, field, formConst, mul_eq_top, le_of_lt, *] using l]
-  all_goals first | finiteness | fun_prop | positivity | simp [Size.IsHead, Size.zero_one_mem_ofSize]
+  have hδm : Measurable δ := cutBandMeasurablePairing hF
+  have hδsq : Measurable (fun x ↦ ‖δ x‖ₑ ^ (2 : ℕ)) := hδm.enorm.pow_const 2
+  have hdensity : hF.complexLevel.headDensity 0 p q = 1 := by simp [headDensity]
+  have hmain : ‖(hF.formConst : ℂ)‖ₑ * (∫⁻ x, ‖δ x‖ₑ ^ 2 ∂hF.complexLevel.groupMeasure)
+      ≤ .ofReal deg⁻¹ := by
+    rw [v, lintegral_smul_measure]
+    refine (mul_le_mul' le_rfl (mul_le_mul' (le_refl hF.haarRatio) hδ)).trans ?_
+    simpa [← toReal_le_toReal, field, formConst, mul_eq_top, le_of_lt, *] using l
+  have htail := ENNReal.ofReal_le_ofReal hnum
+  have htwo : ENNReal.ofReal (2 : ℝ) = 2 := by norm_num
+  rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), htwo] at htail
+  have herr := (mul_le_mul' (le_refl (2 : ℝ≥0∞)) hsmall).trans htail
+  rw [hdensity, one_mul] at herr
+  have hfloor := Level.enorm_floorForm_le (F := hF.complexLevel) 0 p q F 1
+  rw [hdensity, one_mul] at hfloor
+  have hmass := hfloor.trans (lintegral_mono hpoint)
+  rw [lintegral_add_left hδsq, lintegral_const_mul' 2 _ (by simp)] at hmass
+  rw [add_div, one_div]
+  have hinv : 0 ≤ deg⁻¹ := inv_nonneg.mpr hd.le
+  have hrest : 0 ≤ b⁻¹ ^ 10 / deg := div_nonneg (pow_nonneg (inv_nonneg.mpr hb) _) hd.le
+  apply (ENNReal.ofReal_le_ofReal_iff (add_nonneg hinv hrest)).mp
+  rw [ENNReal.ofReal_add hinv hrest, ofReal_norm, enorm_mul]
+  refine (mul_le_mul' le_rfl hmass).trans ?_
+  rw [mul_add, mul_left_comm _ (2 : ℝ≥0∞)]
+  exact add_le_add hmain herr
 
 set_option maxHeartbeats 16000000 in
 /-- Let W, F be a cut pair of Bessel functions with the numerical conditions of `IsCutBessel`. If W
@@ -255,7 +307,10 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
   · refine fun a _ _ ↦ ?_
     simpa only [cutBandForm, if_neg htop, Matrix.gram] using
       Matrix.posSemidef_gram ℂ (fun j ↦ sieveVector F (a j))
-  · simpa only [cutBandForm, if_neg htop, Function.uncurry] using hcontinuous
+  · apply hcontinuous.congr
+    rintro ⟨p, q⟩
+    change ⟪sieveVector F p, sieveVector F q⟫_ℂ = cutBandForm hF (𝔰.ϱ + 1) p q
+    rw [cutBandForm, if_neg htop]
   · intro p q
     simpa only [cutBandForm, if_pos (Nat.zero_le 𝔰.ϱ)] using cutBandEnergy hF hd hS hD p q
   · refine fun i p q h y ↦ ?_

@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The target is the [794-module compact GRH project](grh-compact/) on Lean 4.33.0. The v16 Windows run compiled `New.Curve.JetDivisibility` in 455 seconds and reported errors in `New.RealPlace.BandLimits` and `New.Seesaw.LiftCharacters`. In the supplied v17 log, `LiftCharacters` failed after 20 seconds. Lean rejected a local hypothesis passed explicitly to `grind` and reported metavariables in the same declaration. This revision normalizes the matrix block conditions, applies the valuation bounds to each block, and specializes the conjugate-place valuation identity. The excerpt gives no v17 result for `BandLimits`. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup work relay for the compact project and pinned cache.
+The 794-module [compact GRH project](grh-compact/) targets Lean 4.33.0. The completed v18 Windows build reported failures in `New.Seesaw.LiftCharacters` and `New.RealPlace.BandLimits`. In this revision the conjugation proof uses a blockwise valuation lemma. The band-limit proof names both measures in the integral swap, specializes the kernel measurability lemma and proves the energy and continuity bounds in separate steps. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup relay for this project and its pinned cache.
 
 The evidence below records earlier work on the enclosing finite-factorization project.
 

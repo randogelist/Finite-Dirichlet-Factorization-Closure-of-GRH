@@ -81,6 +81,40 @@ lemma Data.adeleExtension_map_diagN j S τ : .map (adeleExtension (weightEmbeddi
   ⟨_, by simp [nonInducedPlaces, inducedPlace, placeOfEmb_comp_star]⟩).map _).trans
   (by simp [diagN, inducedPlace, placeOfEmb_comp_star, Units.ext_iff]; aesop)
 
+private lemma lastColScaleLeft (z : WithZero (Multiplicative ℤ)) :
+    exp (1 : ℤ) * z ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
+  rw [← le_div_iff₀' (show 0 < exp (1 : ℤ) from WithZero.exp_pos), one_div]
+
+private lemma lastColScaleRight (z : WithZero (Multiplicative ℤ)) :
+    z * exp (1 : ℤ) ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
+  rw [← le_div_iff₀ (show 0 < exp (1 : ℤ) from WithZero.exp_pos), one_div]
+
+private lemma lastColScaleInv (z : WithZero (Multiplicative ℤ)) :
+    z * (exp (1 : ℤ))⁻¹ ≤ 1 ↔ z ≤ exp (1 : ℤ) := by
+  rw [mul_inv_le_iff₀ (show 0 < exp (1 : ℤ) from WithZero.exp_pos), one_mul]
+
+private lemma lastColForallUnit (Q : PUnit.{1} → Prop) : (∀ u, Q u) ↔ Q PUnit.unit :=
+  ⟨fun h ↦ h _, fun h u ↦ by cases u; exact h⟩
+
+-- Conjugation weakens the upper-right bound and tightens the lower-left bound.
+-- The separate congruence conditions already supply the stronger bound in each case.
+private lemma lastColBlockBounds {ι : Type*} {ul lr diag : Prop}
+    {ur ll : ι → WithZero (Multiplicative ℤ)} :
+    (ul ∧ (∀ a, ur a ≤ exp (1 : ℤ)) ∧ (∀ a, ll a ≤ (exp (1 : ℤ))⁻¹) ∧
+      lr ∧ (∀ a, ur a ≤ 1) ∧ diag) ↔
+    (ul ∧ (∀ a, ur a ≤ 1) ∧ (∀ a, ll a ≤ 1) ∧ lr ∧
+      (∀ a, ll a ≤ (exp (1 : ℤ))⁻¹) ∧ diag) := by
+  have he : 1 ≤ exp (1 : ℤ) := by
+    change exp (0 : ℤ) ≤ exp (1 : ℤ)
+    exact WithZero.exp_le_exp.mpr (by decide)
+  have hi : (exp (1 : ℤ))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ he
+  constructor
+  · rintro ⟨upperLeft, _, lowerLeft, lowerRight, upperRight, diagonal⟩
+    exact ⟨upperLeft, upperRight, fun a ↦ (lowerLeft a).trans hi, lowerRight, lowerLeft, diagonal⟩
+  · rintro ⟨upperLeft, upperRight, _, lowerRight, lowerLeft, diagonal⟩
+    exact ⟨upperLeft, fun a ↦ (upperRight a).trans he, lowerLeft, lowerRight, upperRight, diagonal⟩
+
+set_option maxHeartbeats 16000000 in
 lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum lastBasisVector
   (atPlaces _ ((D.diagPointN j)⁻¹ * k * D.diagPointN j)).1 ≠ 0 ↔ ∀ w ∈ D.nonInducedPlaces, (∀ b c,
   v (k.atPlace w b c) ≤ 1) ∧ (star w ∈ D.piPlaces → ∀ b, v (((k⁻¹.atPlace (star w)).1 - 1) (.inr ())
@@ -91,36 +125,13 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
     atPlaces D.nonInducedPlaces k b c w = k.atPlace w b c by tauto]
   congr! 1; split <;> simp [inv_mul_cancel_of_invertible, *, l.3, inv_mul_le_one₀, mul_right_comm,
     D.isSplitLevel_piPlaces.1, ((D.isSplitLevel_piPlaces.4 _).1 (l.natCast_mem ..)).resolve_left]
-  have hp : 0 < exp (1 : ℤ) := WithZero.exp_pos
-  have he : 1 ≤ exp (1 : ℤ) := by
-    change exp (0 : ℤ) ≤ exp (1 : ℤ)
-    exact WithZero.exp_le_exp.mpr (by decide)
-  have hi : (exp (1 : ℤ))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ he
-  have scaleLeft (z : WithZero (Multiplicative ℤ)) :
-      exp (1 : ℤ) * z ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
-    rw [← le_div_iff₀' hp, one_div]
-  have scaleRight (z : WithZero (Multiplicative ℤ)) :
-      z * exp (1 : ℤ) ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
-    rw [← le_div_iff₀ hp, one_div]
-  have scaleInv (z : WithZero (Multiplicative ℤ)) :
-      z * (exp (1 : ℤ))⁻¹ ≤ 1 ↔ z ≤ exp (1 : ℤ) := by
-    rw [mul_inv_le_iff₀ hp, one_mul]
-  have unitForall (Q : PUnit.{1} → Prop) : (∀ u, Q u) ↔ Q PUnit.unit :=
-    ⟨fun h ↦ h _, fun h u ↦ by cases u; exact h⟩
-  have relaxSmall {z : WithZero (Multiplicative ℤ)} (hz : z ≤ (exp (1 : ℤ))⁻¹) :
-      z ≤ 1 := hz.trans hi
-  have relaxOne {z : WithZero (Multiplicative ℤ)} (hz : z ≤ 1) :
-      z ≤ exp (1 : ℤ) := hz.trans he
-  simp only [unitForall, WithZero.exp_neg, scaleLeft, scaleRight, scaleInv, forall_and, and_assoc] <;>
-    first
-    | (try apply propext)
-      constructor <;> intro h <;> casesm* _ ∧ _
-      all_goals
-        repeat' apply And.intro
-        all_goals first
-          | assumption
-          | (intros; solve_by_elim (maxDepth := 5) [relaxSmall, relaxOne])
-    | grind
+  simp only [lastColForallUnit, WithZero.exp_neg, lastColScaleLeft, lastColScaleRight,
+    lastColScaleInv, forall_and, and_assoc]
+  first
+  | exact propext lastColBlockBounds
+  | exact lastColBlockBounds
+  | exact propext lastColBlockBounds.symm
+  | exact lastColBlockBounds.symm
   have valuation_conj_sub_one (w : FinPlace D.E) (z : LocField w) :
       v (conjLoc (u := w) (w := star w) rfl z - 1) = v (z - 1) := by
     simpa only [map_sub, map_one] using (v_conjLoc (u := w) (w := star w) rfl (z - 1))
