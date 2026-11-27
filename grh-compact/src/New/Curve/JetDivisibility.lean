@@ -73,6 +73,12 @@ lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype 
   refine (exists_val_coeff_le_val_eval valuation ![AddMonoidAlgebra.map L _]).elim fun (y : _ →
     valRingCp p) h ↦ .trans (coord_mem_of_coeff_mem ((valuation.leAddSubgroup _).comap L) _
     (sum_schur_smul_nablaBasis hκ ..) (h 0) _) ?_
+  -- Use the subtype coordinates before expanding polynomial evaluation into sums.
+  have hy : (⇑(algebraMap (NormedField.valuation (K := ℂ_[p])).valuationSubring ℂ_[p]) ∘ y) =
+      (fun j ↦ (y j).1) := by
+    funext j
+    with_unfolding_all rfl
+  simp only [hy] at h ⊢
   have : 1 < p := Fact.out
   choose M hM hA using exists_null_coupling_frames pr S N κ ev (y ⟨⟨·, ·⟩, ·⟩) θ
   let z := fun (τ, b, a) (o : (Σ h : Fin N, Fin h) × _) ↦
@@ -110,3 +116,4 @@ lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype 
   simp [z, linSubst, sum_prod_type, smul_eq_C_mul, mul_sum, rowSubst, sum_mul, entrywise,
     @sum_comm n, apply_ite, mul_assoc, mul_comm (X _), mul_left_comm (C (M ..).1),
     Function.comp_apply, ValuationSubring.algebraMap_apply]
+  all_goals with_unfolding_all rfl

@@ -10,7 +10,7 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "534c7aa37e50f4a547a18fa3ece66f47d82c9b64",
+  "source_tree": "a2032e0216760f999930d2b56d6bdb21a528584f",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
@@ -18,6 +18,20 @@
     "No authenticated Netcup work relay registered for this compact GRH source tree and pinned Lean 4.33.0 cache."
   ],
   "previous_local_build": {
+    "runner": "Compact-GRH-4330-Local-v15/Run.cmd",
+    "source_commit": "04b5a55b3e5eaa9c991bb40995ee24a240e9b805",
+    "source_attribution": "Based on the immediately preceding v15 invocation in the conversation",
+    "platform": "native Windows",
+    "lean": "4.33.0",
+    "result": "PARTIAL_LOG_WITH_BUILD_ERROR",
+    "failed_modules_reported": [
+      "New.Curve.JetDivisibility"
+    ],
+    "module_elapsed_seconds": 144,
+    "band_limits": "NO_RESULT_IN_EXCERPT",
+    "axiom_audit": "NOT_REACHED"
+  },
+  "previous_complete_local_build": {
     "runner": "Compact-GRH-4330-Local-v14/Run.cmd",
     "source_commit": "7a58fd971ce14c8cb1f167b0af698c5ac8841cd1",
     "platform": "native Windows",
