@@ -1,0 +1,321 @@
+{
+  "repository": "https://github.com/homeowmorphism/riemann-hypothesis-original",
+  "commit": "cfabf56cd40776cf3f46d6d462f1c5e09dcfe607",
+  "entries": [
+    "Formalism.ZeroFreeRegion.LogDerivRegion",
+    "Formalism.ZetaNonvanishing.ZetaLandau"
+  ],
+  "source_notice": "Original submission by Levent Alp\u00f6ge. The source mirror's README says that the author published without a license and that the mirror preserves unmodified copies for verification.",
+  "notice_url": "https://github.com/homeowmorphism/riemann-hypothesis-original/blob/cfabf56cd40776cf3f46d6d462f1c5e09dcfe607/README.md#license",
+  "upstream_lean": "leanprover/lean4:v4.33.1",
+  "upstream_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "target_lean": "leanprover/lean4:v4.33.0",
+  "target_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "entry_declarations": [
+    "Formalism.ZF.gzPNT",
+    "Formalism.zetaLandau"
+  ],
+  "files": [
+    {
+      "path": "src/Formalism/DefsOC.lean",
+      "git_blob": "1c4a4d4f5409ba5e3f3a2c37d7c8bc182571d0f5",
+      "sha256": "3bbd95f2af8579c0e341eb2980ec0dd5bf68584f0adf7a1ab4065b655cba7d5d"
+    },
+    {
+      "path": "src/Formalism/LFunctionBounds/ExpSumLowerBound.lean",
+      "git_blob": "77f309ac14480e02a9f2b72cffc87775992b32ca",
+      "sha256": "89128ef046bbf8a2fab809aadc41b4c603a9cdefea21d5edac537fa75db28ee4"
+    },
+    {
+      "path": "src/Formalism/LFunctionBounds/LFunctionBoundsProofs/RectResidue.lean",
+      "git_blob": "c4413c7216bdc1ba5008db8a7b7b6f7f9f784c3e",
+      "sha256": "6c59f83bbbc599c71803603e4bcf3b909e756f180a2c2e978bc8f97f23c6fb8e"
+    },
+    {
+      "path": "src/Formalism/LFunctionBounds/PositivityBound.lean",
+      "git_blob": "7d48f8e03bf36aeadd0d61776fda4e093e0e9146",
+      "sha256": "3dbe3585652c017f2d02800ad8d40bd3564847b6845f659a0eb7dd78266a0085"
+    },
+    {
+      "path": "src/Formalism/LFunctionBounds/Statement.lean",
+      "git_blob": "d4824cd125418e41b0c6b57d457350787d84dea9",
+      "sha256": "dfa61cf615914092fcbac4e69a1d67a9ca47464c464e1f652fab65c277198f3f"
+    },
+    {
+      "path": "src/Formalism/Statement.lean",
+      "git_blob": "30143706942aa349c77e4037537f381f9c8dbb25",
+      "sha256": "ae9733a3faa3c29aaff14c34b886081a05ca9849a50ebabcbd3a2c9df5101482"
+    },
+    {
+      "path": "src/Formalism/StatementFL.lean",
+      "git_blob": "dc044005eb5db4e1c2a600cc70c8d8974c1aa8c9",
+      "sha256": "a8d866d97246f234ea6f2fc8aa53eb2ed3aef91eb430ca1a43227bb16fb212ea"
+    },
+    {
+      "path": "src/Formalism/StatementOC.lean",
+      "git_blob": "12ab19c0176bd4135c2b23a7ee3ac22888df0122",
+      "sha256": "0249562a8b70df61856f6fdce16afdf17fbe88c9945af4231700503d11027f8a"
+    },
+    {
+      "path": "src/Formalism/StatementU.lean",
+      "git_blob": "2484a3b42fb98ab41015e7cd6a50246f01720470",
+      "sha256": "8f3f0e446fc494188419e861738af0061a00019b0efbfa8dea63a4c54cd1fd9e"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/FinalZFR.lean",
+      "git_blob": "ca365bc21ca63f5eef180bf2d904ee2f7a4c72ad",
+      "sha256": "ab03b36b98e69b38ed505423667b5378960cac012ae46a252b91b6b0d4556723"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/LogDerivRegion.lean",
+      "git_blob": "a59444e0dcd797ebe3a3a61b29e632d4b6029206",
+      "sha256": "f5f078c0f77ec83086445802be74cbe78ebcddc623c6455a14a0417ea71f4487"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/SmallHeightLogDeriv.lean",
+      "git_blob": "5f9565a73f4767fde12bd8f512b84dba516bb35d",
+      "sha256": "e7365d4e4f5d41c2112998a82038afb454e31454ffb65b75721a424488999cc1"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/Statement.lean",
+      "git_blob": "c1b0ee093822d69667b82b006eb1e1251c0501b4",
+      "sha256": "493eb881ee2f3ca5d041c2326fcdac11634d91e28c64dabc492e731c4745d785"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/AbsZetaPrimeSumErrorLeOfLarge.lean",
+      "git_blob": "cf9b6d80a3a341631d8214ee306fd0b870e505e9",
+      "sha256": "2a82d8ebf1f5b7fb496f7e5d684079c90e70f8af6d0d9ae055058c65d770453b"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/AbsZetaPrimeSumErrorLeOfOneLe.lean",
+      "git_blob": "103d079c3bcde626a2865ee7fa0bc4e9489b772a",
+      "sha256": "0332560f840d26a198986392515b2bdfeaf80669456d186e6b51a58dd04f4f9d"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/DzDifferentiableOn.lean",
+      "git_blob": "3123f36de19d54f6f6fd76f465b99e1ce630e03b",
+      "sha256": "4a0699732db0ddcdd91537ee58fae61bdc228052258f50cd35460c435a756827"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/GzPNTOf.lean",
+      "git_blob": "b812bd05a3f6070081a05683e4a0e67d67c8035c",
+      "sha256": "034e4ab091d3dee68a2e996a73804c684d70afef333682d295d64338566a8f1e"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/IntegralEqIntervalIntegralAddCompl.lean",
+      "git_blob": "e30665eb3113432b1e2dae272e2a7c3d1f843786",
+      "sha256": "a9c1298ddc283888b96f68c364a3642d775c2dd27922cc37b2cd0379af11fdd4"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LandauLocalOf.lean",
+      "git_blob": "ecfeeffeac83b3cba86dfffc4203d47900635836",
+      "sha256": "69e193fea77869a85e01187503d43df9e3b1fef42512e2a5c33d3d82be26e36a"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LaurentAtOne.lean",
+      "git_blob": "8eaa7706d3d0e82143e122fb0c770a664fdc52c9",
+      "sha256": "4b03384a60cac24dcecadf8bdad15c673ef435a9666f6423defbdc617d1fcba5"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LdrInvSubOneLe.lean",
+      "git_blob": "f6e25f8c358d92fcb60fef2cc946103931835342",
+      "sha256": "7d7b3369f169aaeee8ef0292fe1e80a9c6215d893da16f33ccc566b71d72cd0a"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LdrMid.lean",
+      "git_blob": "b9b355b98cdb65c90d69aa1ee11b318d96b84ec2",
+      "sha256": "798528982575c459367f3713637886a27534de2163022baa35c01566d0e067b8"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean",
+      "git_blob": "e98ad58ef3892d5ac70615d087b334d884c20388",
+      "sha256": "31607eeeb241b21f7b7c906f696ad2d8ab8e2b6ed1601ebf5758596e209d3924"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivRegionOf.lean",
+      "git_blob": "8b42959c7975f0e19d29b1b66fbe8b18dc294e3e",
+      "sha256": "6f2fa00572e7e3b947aa3ce5f5b86734a0421b01b53c53be4a84bb1aa6b9f932"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivRight.lean",
+      "git_blob": "f7db2b8f4170ef250110e304e04daab97fea61f0",
+      "sha256": "eef7a9d5e7e1ed4bb1f99d100e9161054c9b7fe6c8265b35b61ac0c596077190"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/NormCpowSubLePoint.lean",
+      "git_blob": "1aeedcff2f9bc6aa196465c72936661ec2403883",
+      "sha256": "6db6866c4f9995a0670e02331299149db2b66484a3f92c422638c8d75608c4ec"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/NormIntegralComplLe.lean",
+      "git_blob": "82a9980e4ab5655e55fa34a895ce8c3932f723cb",
+      "sha256": "8808f6606f5bd0c25f6398040263692b0ec7775cbe93382d87ed608a99a21226"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/NormLogDerivLeLamF.lean",
+      "git_blob": "419a13f4456dc3404dca3dffd24d8d92d3059baf",
+      "sha256": "f923e81d87bc69edf0906d87f671a971bfd8e9bc9051f1fee16212b575a741cf"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/Perron.lean",
+      "git_blob": "fc08bc567fa06d120755005a71b6ca60cad61f8b",
+      "sha256": "3bebab1960873ccd20570dd1153e6ca0b0a18b70f762da0ff6ae91724ec59efa"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/RectDoublePole.lean",
+      "git_blob": "beff5e1fd86767cd6399eb2e37322deb2df992ce",
+      "sha256": "7aee32b7a4c8ec91845ca1e03d5837f1c062bba1101df7ed6a8563533dc56e26"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/RectShiftOf.lean",
+      "git_blob": "fc52f63001eaf0fc8f96411531f8354625f45061",
+      "sha256": "4d9969c6d6c1fc5b3e727b605a341deb5ec42c2f09102a937dc6c07e9ec29c82"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/RiemannZetaNeZeroOfMemRectangle.lean",
+      "git_blob": "c989d727556e8f331ba09fa6c8fcb3417a08d9a9",
+      "sha256": "b8b983b8f821ff12e8f3dcfa97a7f2f16e4b08f3616ad4ca79aa21a6586237bf"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/RiemannZetaOneEqOneSubOfRePos.lean",
+      "git_blob": "482dcb937bc1460df0b85615adcaee8005c1e077",
+      "sha256": "8b209c2a6ba51a44e68050de04b9ab23ad667350deaa0a0d8221f4c3ec7abfa4"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/SmallHeight.lean",
+      "git_blob": "c651a2d601f001ebddbceab10db1021ac8e5b265",
+      "sha256": "bfe3b2ba37422b6a3c31d08b2ffc7f70301265b250176062e48defe6958f74d3"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/SmallHeightLogDeriv.lean",
+      "git_blob": "58808f0fb6ab94733d3643be4e4de5393f4d65a9",
+      "sha256": "829ff3f6ea5be6d69641c78eaa171016ddc36df8fe76b5aef4c383c618084f25"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ThreeFourOne.lean",
+      "git_blob": "a1241ec502bda21cd23deb10fd5e076613faa497",
+      "sha256": "0a3b0947d360c2ffdf3b231ea837181641a467bd8fce6d6506294849cde566ff"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZeroFactor.lean",
+      "git_blob": "766a8ede13d399a0a7730010119d9eeb4cac246a",
+      "sha256": "9fca8780e5bfeef3bf3a851c95396a9608bc0a823b46d305b816988581ddf2e0"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZeroFreeOf.lean",
+      "git_blob": "b7c569534d154cc1f116aafbdfdfc097347d7c1e",
+      "sha256": "bdd1c61b68caf268622748a1713e536ab91699ef10d3c7acda4aebba399f7d47"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZetaGrowth.lean",
+      "git_blob": "76e0bbd075fd8ea6acf5edff73196e01416e726c",
+      "sha256": "8c778748601e610275726fffe9ee67c768e82e4f970961a2ecfd67c906ba00dc"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZetaInvBound.lean",
+      "git_blob": "75e21667bb344f430692a9fa172b48e3dcb1490c",
+      "sha256": "952d891c2fdf5ab9212cc8cec5b259ec4042d6a665fc3bca0ec06697e39ff9ee"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZfoGrowthBall.lean",
+      "git_blob": "bbc0433ff6f3ef0a48cb0cdae925238f1fb11b20",
+      "sha256": "889d49df8ed2d4e5ee902e2980ef068939c1496af3e99f3839b77de010ae3eeb"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZfoNegReLeNorm.lean",
+      "git_blob": "30aa0faa6c7a83a6099d73133cf0e0469afa2137",
+      "sha256": "ddffde5e312856ba6e0812853bdc865f29fcf9095d7e7d811f0d53a323720ba6"
+    },
+    {
+      "path": "src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZfoTermReNonneg.lean",
+      "git_blob": "ce3836950eccee6126ef1a5ac5afffef1b1bdaa6",
+      "sha256": "575be16b1e36e18112cbd331822f1e51fe9c0bda16b387c1646a452f1d61a62c"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/Assembly.lean",
+      "git_blob": "5294f7ecd72146ad8d375971dd00ee997cb0ef20",
+      "sha256": "5969bf27615494c7ae37302bfddef82200f0067fb148117a0da916877d10355e"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/LandauEq.lean",
+      "git_blob": "c811c1155a950fdacf2c59ad98084f7338ffa3ba",
+      "sha256": "3fd290e5baf398b7abc1d481ebee50f1b3364c553b944b2bd9dabddfd59b5609"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/LandauLemma.lean",
+      "git_blob": "2304ea178216003dceac965b8f97c65e1b55a791",
+      "sha256": "8a61c3a20982d2b26a65bed5d18f719d5b609ea31851aa28178de181131854d4"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/LogDerivZeroFree.lean",
+      "git_blob": "55e301812b1f7e52ab1286d6ef10e4dde9a70b4b",
+      "sha256": "b1571193f3d6fa9bc059d4e72d20c587f795dffdf0d0666ab1d351a3fc581346"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/MeasurableGchi.lean",
+      "git_blob": "b3885fdd743eb687ab57944a9536e224581e6fcc",
+      "sha256": "4bd397d0ae819cc502a3a0a3a0a3595ed4346069707af8737e99bc7354bd1a3b"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/MellinDeriv.lean",
+      "git_blob": "1003d4e9ec2693879f5bc0e62b286b6b75c7ecbe",
+      "sha256": "8f444d1c21885ff82600baacb7735ddad5fbb530f5617d5b40ce626cccff7860"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/MellinElem.lean",
+      "git_blob": "6236199dad8a31af55d8800e4c4d8b4b17c9b46b",
+      "sha256": "383cc1b9132461e7d6e521ca74e45a0d899c78cf1532278f2350d1d841708996"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/MellinSAux.lean",
+      "git_blob": "69ff37c54fe5d04845300b8a60098f2a23f20190",
+      "sha256": "0cacb10e18ef0fd1cab68be9ae10d24d39d10794885c04ed8b090eaac16529df"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/MellinSgen.lean",
+      "git_blob": "30ae312080d82dc75c0ea4a2adcd2faa1b6126e2",
+      "sha256": "556deef175e46fec4f7e9966d23040822a3664f02b441d0de4643267ac1c5e53"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/OfRealNeOfRealOfLt.lean",
+      "git_blob": "f5c17d8e52f71ea32145264d1554dcf0bdbff4e5",
+      "sha256": "f1c9efb0464f7dc2090a0fe3d0445d33d10233e0e886343c5ed55904d6f620a9"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/RiemannZetaOneNeZeroOfRealMemIoo.lean",
+      "git_blob": "28dc627908d1632bffccf2167317f787249e5460",
+      "sha256": "0bc2438f8ebada6066df212d486251d1d898114ab35624f9b9ed3e41d9ce1abe"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/ZetaLandau.lean",
+      "git_blob": "74b3166d91b1995620ca01416b6afe2f390de1c1",
+      "sha256": "79337648b9cece41ed54ddd5c774c91dbbffe9a77d9933060c41f09415de6fe6"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishing/ZetaRealNonvanish.lean",
+      "git_blob": "5aa2c5ac8389c64b9285323f0d46fc9d8a38f268",
+      "sha256": "9c504135eafdc629c2fd1887002bdf7773958f38c972968b80be894e710f88dc"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishingChebyshevWeights.lean",
+      "git_blob": "b6ce4fd45c8e5256fdd47abd9933fbca8e07de44",
+      "sha256": "33f02f0a9087db6afe706c46a634b6b62ace5e38fc9e6d545065395cc93cff96"
+    },
+    {
+      "path": "src/Formalism/ZetaNonvanishingGeneralWeights.lean",
+      "git_blob": "ad16c3a9e418a743407d5ce3202da74426be078f",
+      "sha256": "575de9dabb38e714e34ad0b374cbcde69c0f85e887f832c8830b26caa4fc2791"
+    },
+    {
+      "path": "src/Formalism/ZetaRealNonvanish.lean",
+      "git_blob": "d26cacc5f1dca84e73d1a1d9f34be97a8c286b52",
+      "sha256": "f4290566b947c7aa455387840922ede116ab0a85d6882e96796f494c4037c515"
+    }
+  ],
+  "external_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.Complex.BorelCaratheodory",
+    "Mathlib.Analysis.Complex.HasPrimitives",
+    "Mathlib.Analysis.Complex.Liouville"
+  ]
+}
