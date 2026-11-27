@@ -10,7 +10,7 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "daf33641d638ae04685251da3540ee64a75ff629",
+  "source_tree": "37cbb37b805213990fd5fa9b513d1f97a59bd513",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
@@ -18,6 +18,19 @@
     "No authenticated Netcup work relay registered for this compact GRH source tree and pinned Lean 4.33.0 cache."
   ],
   "previous_local_build": {
+    "runner": "Compact-GRH-4330-Local-v17/Run.cmd",
+    "source_commit": "a7932daee04b102fa28cbb3dfd633c73fa265aa6",
+    "platform": "native Windows",
+    "lean": "4.33.0",
+    "result": "PARTIAL_LOG_WITH_BUILD_ERROR",
+    "failed_modules_reported": [
+      "New.Seesaw.LiftCharacters"
+    ],
+    "module_elapsed_seconds": 20,
+    "band_limits": "NO_RESULT_IN_EXCERPT",
+    "axiom_audit": "NOT_REACHED"
+  },
+  "previous_complete_local_build": {
     "runner": "Compact-GRH-4330-Local-v16/Run.cmd",
     "source_commit": "e27267916a64cb7cb23c69f39e7d3da3270c6b62",
     "source_attribution": "Based on the preceding v16 package and the newly compiled JetDivisibility repair in the supplied Windows log",

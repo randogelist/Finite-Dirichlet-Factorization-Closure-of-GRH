@@ -95,7 +95,7 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
   have he : 1 ≤ exp (1 : ℤ) := by
     change exp (0 : ℤ) ≤ exp (1 : ℤ)
     exact WithZero.exp_le_exp.mpr (by decide)
-  have hi := inv_le_one_of_one_le₀ he
+  have hi : (exp (1 : ℤ))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ he
   have scaleLeft (z : WithZero (Multiplicative ℤ)) :
       exp (1 : ℤ) * z ≤ 1 ↔ z ≤ (exp (1 : ℤ))⁻¹ := by
     rw [← le_div_iff₀' hp, one_div]
@@ -111,16 +111,20 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
       z ≤ 1 := hz.trans hi
   have relaxOne {z : WithZero (Multiplicative ℤ)} (hz : z ≤ 1) :
       z ≤ exp (1 : ℤ) := hz.trans he
-  simp only [unitForall, WithZero.exp_neg, scaleLeft, scaleRight, scaleInv] <;>
+  simp only [unitForall, WithZero.exp_neg, scaleLeft, scaleRight, scaleInv, forall_and, and_assoc] <;>
     first
     | (try apply propext)
-      constructor
-      · rintro ⟨ul, _, ll, lr, ur, diag⟩
-        exact ⟨ul, ur, fun i ↦ relaxSmall (ll i), lr, ll, diag⟩
-      · rintro ⟨ul, ur, _, lr, ll, diag⟩
-        exact ⟨ul, fun i ↦ relaxOne (ur i), ll, lr, ur, diag⟩
-    | grind [→ relaxSmall, → relaxOne]
-  simp [← v_conjLoc rfl (k.atPlace _ _ _ - 1)]
+      constructor <;> intro h <;> casesm* _ ∧ _
+      all_goals
+        repeat' apply And.intro
+        all_goals first
+          | assumption
+          | (intros; solve_by_elim (maxDepth := 5) [relaxSmall, relaxOne])
+    | grind
+  have valuation_conj_sub_one (w : FinPlace D.E) (z : LocField w) :
+      v (conjLoc (u := w) (w := star w) rfl z - 1) = v (z - 1) := by
+    simpa only [map_sub, map_one] using (v_conjLoc (u := w) (w := star w) rfl (z - 1))
+  simp [valuation_conj_sub_one]
 
 lemma Data.atPlaces_conj_mem_mirabolic {j} (k : D.columnLevel j) :
   atPlaces _ ((D.diagPointN j)⁻¹ * k.1 * D.diagPointN j) ∈ l.mirabolic :=
