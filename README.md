@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The 794-module [compact GRH project](grh-compact/) targets Lean 4.33.0. The reported v21 Windows run compiled `New.Selmer.FitTwistsExist`, `New.Endgame.LongForms`, `New.Main`, and `Main`, reaching `[9499/9499] Built Main`. The supplied console excerpt establishes the local build. Confirmation of the five endpoint axiom reports awaits the run’s `receipt.json` or audit log. Verification through the authorized Netcup worker awaits an authenticated relay for this project and its pinned cache.
+The 794-module [compact GRH project](grh-compact/) built through `+Main` on native Windows with Lean 4.33.0 at source commit `b9bcec89702b8161e95fdf6cfb61fb0c5f8808d9`. The v21 runner verified that all five endpoint axiom reports contain exactly `propext`, `Classical.choice`, and `Quot.sound`. The user-supplied [Windows receipt](evidence/local/COMPACT_GRH_4330_WINDOWS_V21.json) records the build and audit log hashes. Verification on the authorized Netcup worker remains pending.
 
 The evidence below records earlier work on the enclosing finite-factorization project.
 

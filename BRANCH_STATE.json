@@ -20,10 +20,10 @@
   "previous_local_build": {
     "runner": "Compact-GRH-4330-Local-v21/Run.cmd",
     "source_commit": "b9bcec89702b8161e95fdf6cfb61fb0c5f8808d9",
-    "source_attribution": "v21 package supplied for this Windows retry; the pasted console excerpt does not include source hashes.",
+    "source_attribution": "Source commit, Lean commit and mathlib commit identified by the user-supplied native Windows v21 receipt.",
     "platform": "native Windows",
-    "lean": "4.33.0 (package pin)",
-    "result": "MAIN_BUILT_IN_USER_CONSOLE",
+    "lean": "4.33.0",
+    "result": "LOCAL_COMPACT_GRH_4330_BUILD_AND_AXIOMS_PASS",
     "target": "+Main",
     "final_job": "[9499/9499] Built Main (9.8s)",
     "module_elapsed_seconds": {
@@ -32,6 +32,7 @@
       "New.Main": 13,
       "Main": 9.8
     },
-    "axiom_audit": "RECEIPT_AND_REPORTS_NOT_IN_EXCERPT"
+    "axiom_audit": "FIVE_ENDPOINTS_PASSED_IN_WINDOWS_RECEIPT",
+    "receipt": "evidence/local/COMPACT_GRH_4330_WINDOWS_V21.json"
   }
 }
