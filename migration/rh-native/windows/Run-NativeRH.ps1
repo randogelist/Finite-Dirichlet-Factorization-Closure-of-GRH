@@ -1,12 +1,13 @@
 #requires -version 5.1
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName = 'Session')]
 param(
     [string]$Root = 'C:\G4330',
     [ValidateRange(1,64)][int]$Processors = 24,
     [ValidateRange(5,300)][int]$PollSeconds = 30,
     [string]$Repository,
     [string]$FormalismCheckout,
-    [switch]$Once
+    [Parameter(ParameterSetName = 'SingleAttempt')][switch]$Once,
+    [Parameter(ParameterSetName = 'Session')][switch]$Watch
 )
 
 Set-StrictMode -Version 2
@@ -373,7 +374,7 @@ try {
     $first = $true
     $lastNotice = ''
     Write-Verbose "Windows cached native RH target $target. Logs: $runBase"
-    if (-not $Once) { Write-Verbose 'The session will remain open for source repairs. Ctrl+C closes it.' }
+    if ($Watch) { Write-Verbose 'Watching for committed repairs after each attempt. Ctrl+C closes the session.' }
     while ($true) {
         if (-not $first) { Start-Sleep -Seconds $PollSeconds }
         $first = $false
@@ -462,7 +463,7 @@ try {
             })
             $lastSuccessfulInventory = $inventory
             Write-Verbose "Five native theorem audits passed. Prime-window assumption open. Receipt: $receipt"
-            if ($Once) { break }
+            if (-not $Watch) { break }
         } catch {
             $msg = "Stage $phase failed: $($_.Exception.Message)"
             if ($run) { [IO.File]::WriteAllText((Join-Path $run '07-failure.log'), $msg, $utf8) }

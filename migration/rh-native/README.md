@@ -62,17 +62,20 @@ receipt belongs to the separate `+Main` target.
 
 Open **Command Prompt (cmd.exe)**. From a checkout of this branch, run
 `migration\rh-native\windows\Run.cmd`. A standalone copy named `Run-RHNative.cmd` also works. On first use it obtains the launcher in
-`%LOCALAPPDATA%\RHNative4330`.
+`%LOCALAPPDATA%\RHNativeLauncher-v6`.
 
 The default cache is `C:\G4330\compact-4330\project`. The launcher uses a
 separate package configuration for `+RHNative` and shares the existing
 compiled Mathlib dependencies. Its first run obtains the 59 locked Formalism
 sources and builds missing native dependencies. The console waits for the
-shared cache lock when another build is using it. Leave the window open to
-pick up committed Lean repairs, or pass `-Once` to exit after one attempt.
-After a successful audit the open session compares the synchronized build inputs
-when a new commit arrives. If their contents match the last successful run,
-it skips the compiler and keeps the receipt from the revision it checked.
+shared cache lock when another build is using it. After the build and all five audits pass, the launcher saves the receipt,
+releases its locks, and returns exit code 0 to the same Command Prompt.
+You can paste the next command there or chain it with `&&`.
+
+If the build fails, the default session waits for a committed repair and tries
+again. Use `-Once` to return after one attempt, including on failure. Use
+`-Watch` to keep the session open after success as well. In watch mode a new
+commit with identical build inputs keeps the existing receipt and skips the build.
 
 A successful local run checks the five declarations in
 `scripts/AuditRHNative.lean`, including the conditional RH implication. The

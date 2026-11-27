@@ -3,8 +3,8 @@ setlocal EnableExtensions DisableDelayedExpansion
 if /i "%~nx0"=="Run.cmd" if exist "%~dp0Run-NativeRH.ps1" if exist "%~dp0Sync-NativeRH.ps1" goto launch
 
 rem A single downloaded copy of this file can also start the session.
-set "checkout=%LOCALAPPDATA%\RHNative4330"
-set "branch=adapter/grh-compact-lean4330"
+set "checkout=%LOCALAPPDATA%\RHNativeLauncher-v6"
+set "branch=release/rh-native-windows-v6"
 set "remote=https://github.com/randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH.git"
 if exist "%checkout%\.git" goto update
 git -c core.longpaths=true clone --depth 1 --single-branch --branch "%branch%" "%remote%" "%checkout%"
