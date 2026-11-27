@@ -192,7 +192,7 @@ private lemma cutBandScalarBound {X : Type*} [MeasureSpace X] [SigmaFinite (volu
   have hle : A ≤ C := by
     by_cases h0 : A = 0
     · rw [h0]
-      exact zero_le _
+      exact bot_le
     · apply (ENNReal.mul_le_mul_iff_left h0 (hA.trans_ne ofReal_ne_top)).1
       simpa only [sq] using hsquare
   calc
@@ -273,7 +273,8 @@ private lemma cutBandEnergy [Nonempty I] {deg : ℝ} (hd : 0 < deg)
   rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), htwo] at htail
   have herr := (mul_le_mul' (le_refl (2 : ℝ≥0∞)) hsmall).trans htail
   rw [hdensity, one_mul] at herr
-  have hfloor := Level.enorm_floorForm_le (F := hF.complexLevel) 0 p q F 1
+  have hfloor := Level.enorm_floorForm_le (F := hF.complexLevel) (j := 0) (p := p) (q := q)
+    (W := (⇑F)) 1
   rw [hdensity, one_mul] at hfloor
   have hmass := hfloor.trans (lintegral_mono hpoint)
   rw [lintegral_add_left hδsq, lintegral_const_mul' 2 _ (by simp)] at hmass

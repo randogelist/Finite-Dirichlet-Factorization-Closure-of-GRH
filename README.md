@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The 794-module [compact GRH project](grh-compact/) targets Lean 4.33.0. The completed v18 Windows build reported failures in `New.Seesaw.LiftCharacters` and `New.RealPlace.BandLimits`. In this revision the conjugation proof uses a blockwise valuation lemma. The band-limit proof names both measures in the integral swap, specializes the kernel measurability lemma and proves the energy and continuity bounds in separate steps. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup relay for this project and its pinned cache.
+The 794-module [compact GRH project](grh-compact/) targets Lean 4.33.0. The completed v19 Windows run reported a remaining valuation equivalence in `New.Seesaw.LiftCharacters` after 22 seconds and two function application errors in `New.RealPlace.BandLimits` after 23 seconds. This revision applies the existing valuation equivalence under both quantifiers, uses the bottom-element bound for the zero case, and supplies the floor-form indices by name. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup relay for this project and its pinned cache.
 
 The evidence below records earlier work on the enclosing finite-factorization project.
 

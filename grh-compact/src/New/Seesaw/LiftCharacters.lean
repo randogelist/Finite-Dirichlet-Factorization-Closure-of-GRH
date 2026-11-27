@@ -136,6 +136,8 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
       v (conjLoc (u := w) (w := star w) rfl z - 1) = v (z - 1) := by
     simpa only [map_sub, map_one] using (v_conjLoc (u := w) (w := star w) rfl (z - 1))
   simp [valuation_conj_sub_one]
+  intro _ _
+  simp only [lastColScaleRight]
 
 lemma Data.atPlaces_conj_mem_mirabolic {j} (k : D.columnLevel j) :
   atPlaces _ ((D.diagPointN j)⁻¹ * k.1 * D.diagPointN j) ∈ l.mirabolic :=
