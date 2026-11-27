@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The working target on this branch is [the standalone compact GRH project](grh-compact/). Its Lake root is `grh-compact/`. The full 794-module source closure, nine dependency pins and build/audit entry point are staged. The v11 Windows run built `ThinClasses`, `OneVector`, and `LinePointClass`. The v13 Windows run elaborated the exponential identity in `Lib.CM.KroneckerLimit.LogTheta` and reported recursive simplification and a first-coefficient mismatch later in that proof. This revision derives the second derivative from the Taylor identity, proves the first coefficient vanishes, and removes the derivative rewrite before the remaining simplifications. The native `+Main` build and its five endpoint axiom reports are pending. The evidence below records earlier work on the enclosing finite-factorization project.
+The target is the [794-module compact GRH project](grh-compact/) at Lean 4.33.0. The v14 Windows log records 94 built modules and 673 replays. `Lib.CM.KroneckerLimit.LogTheta` compiled in 167 seconds. `New.Curve.JetDivisibility` left a coefficient equality open and `New.RealPlace.BandLimits` reached 16 million heartbeats in 855 seconds. The other 25 modules depend on at least one of those two. This candidate simplifies the valuation-subring coercion and splits the band-limit proof into separate declarations. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup work request for this revision. The evidence below records earlier work on the enclosing finite-factorization project.
 
 
 This repository is the governed formalization project for the paper-facing theorem:

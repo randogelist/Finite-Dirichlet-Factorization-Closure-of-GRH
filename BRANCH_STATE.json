@@ -3,28 +3,37 @@
   "branch": "adapter/grh-compact-lean4330",
   "role": "ADAPTER",
   "active_scope": "Port the full compact Dirichlet GRH proof to Lean 4.33.0.",
-  "local_target": "Build compact Main and audit its five upstream endpoints with the native Windows Lean 4.33.0 compiler.",
-  "evidence_status": "SOURCE_FIX_PREPARED_FOR_LOCAL_RETRY",
+  "local_target": "Build the compact +Main target and audit its five upstream endpoints on the authorized Netcup worker with Lean 4.33.0.",
+  "evidence_status": "SOURCE_CANDIDATE_AWAITING_NETCUP_VERIFICATION",
   "provider_pin_file": "WORKFLOW_PROVIDER.json",
   "project_directory": "grh-compact",
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "e2547e7ab9776efea5b0015f9caafee6654e5f71",
+  "source_tree": "534c7aa37e50f4a547a18fa3ece66f47d82c9b64",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
-  "obstructions": [],
+  "obstructions": [
+    "No authenticated Netcup work relay registered for this compact GRH source tree and pinned Lean 4.33.0 cache."
+  ],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-Local-v13/Run.cmd",
-    "source_commit": "425e8e88adbc12376247f46a53c936e1573ec637",
+    "runner": "Compact-GRH-4330-Local-v14/Run.cmd",
+    "source_commit": "7a58fd971ce14c8cb1f167b0af698c5ac8841cd1",
     "platform": "native Windows",
     "lean": "4.33.0",
-    "result": "BUILD_ERRORS_REPORTED",
+    "processor_budget": 24,
+    "result": "BUILD_FAILED",
     "failed_modules_reported": [
+      "New.Curve.JetDivisibility",
+      "New.RealPlace.BandLimits"
+    ],
+    "previously_failed_modules_reported_built": [
       "Lib.CM.KroneckerLimit.LogTheta"
     ],
-    "previously_failed_modules_reported_built": [],
+    "project_modules_built": 94,
+    "project_modules_replayed": 673,
+    "project_modules_blocked_downstream": 25,
     "axiom_audit": "NOT_REACHED"
   }
 }
