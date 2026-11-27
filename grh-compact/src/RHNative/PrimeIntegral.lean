@@ -34,8 +34,10 @@ private theorem chebyshevStep_integral (n : ℕ) (hn : 0 < n) :
     intro t ht
     have ht0 := (hpos ht).ne'
     have hd := (Real.hasDerivAt_log ht0).add
-      ((hasDerivAt_const t (Chebyshev.psi n)).div (hasDerivAt_id t) ht0)
-    convert hd using 1 <;> dsimp [g] <;> field_simp [ht0] <;> ring
+      ((hasDerivAt_const t (Chebyshev.psi n)).fun_div (hasDerivAt_id' t) ht0)
+    refine hd.congr_deriv ?_
+    change t⁻¹ + (0 * t - Chebyshev.psi n * 1) / t^2 = (t - Chebyshev.psi n) / t^2
+    field_simp [ht0] <;> ring
   refine ⟨hg.congr_uIoo heq, ?_⟩
   calc
     _ = ∫ t in (n : ℝ)..((n : ℝ) + 1), g t := (intervalIntegral.integral_congr_uIoo heq).symm
@@ -48,14 +50,13 @@ private theorem chebyshevStep_integral (n : ℕ) (hn : 0 < n) :
 theorem integral_eq_primeBlock {m : ℕ} (hm : 0 < m) :
     (∫ t in (m : ℝ)^4..(2 * (m : ℝ))^4, (t - Chebyshev.psi t) / t^2) = primeBlock m := by
   have hle : m^4 ≤ (2*m)^4 := Nat.pow_le_pow_left (by omega) 4
-  have hn {k : ℕ} (hk : k ∈ Ico (m^4) ((2*m)^4)) : 0 < k :=
-    (pow_pos hm 4).trans_le (mem_Ico.mp hk).1
+  have hn {k : ℕ} (hk : m^4 ≤ k) : 0 < k := (pow_pos hm 4).trans_le hk
   have hsum := intervalIntegral.sum_integral_adjacent_intervals_Ico
     (f := fun t : ℝ => (t - Chebyshev.psi t) / t^2) (a := fun n : ℕ => (n : ℝ))
     hle (fun k hk => by simpa only [Nat.cast_add, Nat.cast_one] using
-      (chebyshevStep_integral k (hn hk)).1)
+      (chebyshevStep_integral k (hn hk.1)).1)
   simp only [Nat.cast_pow, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one] at hsum
   rw [← hsum, primeBlock_eq_sum_steps hm]
-  exact sum_congr rfl fun k hk => (chebyshevStep_integral k (hn hk)).2
+  exact sum_congr rfl fun k hk => (chebyshevStep_integral k (hn (Finset.mem_Ico.mp hk).1)).2
 
 end RHNative
