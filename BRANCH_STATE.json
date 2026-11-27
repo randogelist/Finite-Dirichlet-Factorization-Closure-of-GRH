@@ -10,7 +10,7 @@
   "upstream_repository": "lsernau/grh-lean",
   "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "upstream_subdirectory": "grh-compact",
-  "source_tree": "ae3abbd2f2841e9b1f8f8705ecce5c40cb982aaa",
+  "source_tree": "ded1af7c164e44f0ebaee56d85b5cc2a1d80dc45",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "work_receipt": null,
@@ -18,19 +18,17 @@
     "No authenticated Netcup work relay registered for this compact GRH source tree and pinned Lean 4.33.0 cache."
   ],
   "previous_local_build": {
-    "runner": "Compact-GRH-4330-Local-v19/Run.cmd",
-    "source_commit": "12310df80f8693e8cd5866d37b4f3951f84294f9",
+    "runner": "Compact-GRH-4330-Local-v20/Run.cmd",
+    "source_commit": "6f81810ed52d03a0f46c9c76fc85a98be5609daf",
     "platform": "native Windows",
     "lean": "4.33.0",
     "result": "BUILD_FAILED",
-    "run_directory": "20261127T031542Z-01b8000b",
+    "run_directory": "20261127T031958Z-a9498042",
     "failed_modules_reported": [
-      "New.Seesaw.LiftCharacters",
-      "New.RealPlace.BandLimits"
+      "New.Selmer.FitTwistsExist"
     ],
     "module_elapsed_seconds": {
-      "New.Seesaw.LiftCharacters": 22,
-      "New.RealPlace.BandLimits": 23
+      "New.Selmer.FitTwistsExist": 22
     },
     "axiom_audit": "NOT_REACHED"
   }

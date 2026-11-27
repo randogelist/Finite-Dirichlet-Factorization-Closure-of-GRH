@@ -49,7 +49,7 @@ lemma exists_isFitFamily {P} (D : Data P) : ∃ θ, D.IsFitFamily θ := by
       Nat.card_Ioc, tsub_tsub_le_tsub_add, add_tsub_cancel_left]
     push_cast [↓log_of_nat_eq_posLog, sub_half, Nat.cast_natAbs, abs_discr_eq_rootDiscr_pow,
       finrank_eq_two_mul_card_infinitePlace]
-    any_goals exact neg_one_lt_zero.le.trans (Nat.cast_nonneg _)
+    all_goals try exact neg_one_lt_zero.le.trans (Nat.cast_nonneg _)
     exacts [⟨add_halves D.B₀ ▸ add_le_add D.le_of_hasLogBound D.le_of_hasLogBound,
       D.le_of_hasLogBound⟩, D.nat_le_of_hasLogBound, D.algebraMap_mem_cycloField]
   use τ, fun κ ↦ (@coprime_q_of_isAuxiliary _ _ _ ⟨⟩ _ (H κ ⟨1, .refl,
