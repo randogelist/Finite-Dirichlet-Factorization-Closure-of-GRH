@@ -1,0 +1,8 @@
+import RHNative.FromCompactArithmetic
+
+example : RHNative.ZetaZeroFreeRightStrip := RHNative.zeroFreeRightStrip_fromCompactArithmetic
+example : _root_.RiemannHypothesis := RHNative.riemannHypothesis_fromCompactArithmetic
+
+#print axioms RHNative.CompactPrimeError.eventually_primeError_le_rpow
+#print axioms RHNative.zeroFreeRightStrip_fromCompactArithmetic
+#print axioms RHNative.riemannHypothesis_fromCompactArithmetic
