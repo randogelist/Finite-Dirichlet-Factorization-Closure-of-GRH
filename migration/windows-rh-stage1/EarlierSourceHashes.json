@@ -1,0 +1,21 @@
+{
+  "src/New/Curve/JetDivisibility.lean": [
+    "6c3f5340f15e5c38e3f400ec9b9aea28b480f8c50a4d588bd7b8301076ded782",
+    "77a18b7bc95fada879e0d87de34cb410abf934c6b76dd7e85653e8e0af20a07e"
+  ],
+  "src/New/RealPlace/BandLimits.lean": [
+    "408d8bd6400ff75e2eb0427322bd11198f25d094cb86795e2da20743c1aca9eb",
+    "694cfeb279feec29180a39a48d1cb1e5a94683015caa27e1ff371e0c8d3cdf30",
+    "bb8a5fb29fdee035b60b23a4062e0a0ad041f854a9a428af0b845f918690b863",
+    "def8ff8756cf242a2bdc431705840a814cd619c965372a8005ca12dc522c57ca"
+  ],
+  "src/New/Seesaw/LiftCharacters.lean": [
+    "18e102e0af4d26dfd91ccea354bc788ffa841ce190978d06323f8c133b58e756",
+    "27a2fc806f94d71714ed3310db48578255da02f2a1040ce933fc6b9eeaf114c7",
+    "6871d559fddf4a3c26381fc6c3c0b29f71a10e8b883baf4f9d84939dae5ad0cc",
+    "a812a8647df5fce11fd9a25f60cf8bfe35ea3ccb9e0a5930014e8faf93f12aa3"
+  ],
+  "src/New/Selmer/FitTwistsExist.lean": [
+    "8eb6bdec7a061ab94554f1a7522349353611744b4dd1d438eb9b8cc6ea73c79f"
+  ]
+}
