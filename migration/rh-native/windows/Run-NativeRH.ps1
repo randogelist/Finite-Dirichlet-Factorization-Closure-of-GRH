@@ -50,8 +50,8 @@ function Open-Lock([string]$Path) {
     }
 }
 
-function Invoke-Logged([string]$Program, [string[]]$Arguments, [string]$Log) {
-    $writer = [IO.StreamWriter]::new($Log, $false, $utf8)
+function Invoke-Logged([string]$Program, [string[]]$Arguments, [string]$Log, [switch]$Append) {
+    $writer = [IO.StreamWriter]::new($Log, [bool]$Append, $utf8)
     $writer.AutoFlush = $true
     try {
         # Native stderr shares the log with stdout in Windows PowerShell 5.1.
@@ -65,10 +65,127 @@ function Invoke-Logged([string]$Program, [string[]]$Arguments, [string]$Log) {
     } finally { $writer.Dispose() }
 }
 
-function Get-SourceRevision([string]$Mode, [string]$Revision) {
+# The warm v21 project may reach this pinned package through its shared .lake/packages junction.
+$readModule = 'Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic'
+$readPathRegex = '(?i)(?:^|[/\\])Mathlib[/\\]CategoryTheory[/\\]Limits[/\\]FormalCoproducts[/\\]Basic\.olean(?![.\w])'
+
+function Test-OnlyMathlibReadFailure([string]$Log) {
+    $found = $false
+    foreach ($line in [IO.File]::ReadLines($Log)) {
+        if ($line -notmatch '^\s*(?:.+?:\d+:\d+:\s*)?error:\s*(.*)') { continue }
+        $reason = $Matches[1].Trim()
+        if ($reason -match '^(?:Lean exited with code \d+|build failed)$') { continue }
+        if ($reason -match $readPathRegex -and $reason -match '(?i)failed to (?:read|open) file|does not exist|invalid|incompatible|corrupt|bad header') {
+            $found = $true
+        } else { return $false }
+    }
+    return $found
+}
+
+function Confirm-MathlibRead([string]$Directory, [string]$Prefix) {
+    $smoke = Join-Path $Directory "$Prefix-mathlib-import.lean"
+    [IO.File]::WriteAllText($smoke, "import $readModule`n", $utf8)
+    $probe = $lakeOptions + @('env','lean',$smoke)
+    $log = Join-Path $Directory "$Prefix-mathlib-read.log"
+    if ((Invoke-Logged $lake $probe $log) -eq 0) { return $false }
+    if (-not (Test-OnlyMathlibReadFailure $log)) { throw "Mathlib import probe failed. See $log" }
+    # An independent, sequential second read separates transient failures from a persistently bad file.
+    $log = Join-Path $Directory "$Prefix-mathlib-reread.log"
+    if ((Invoke-Logged $lake $probe $log) -eq 0) { return $false }
+    if (-not (Test-OnlyMathlibReadFailure $log)) { throw "Mathlib import probe failed. See $log" }
+
+    $mathlibBuild = Join-Path $project '.lake/packages/mathlib/.lake/build'
+    $parents = @((Join-Path $mathlibBuild 'lib/lean/Mathlib/CategoryTheory/Limits/FormalCoproducts'),
+                 (Join-Path $mathlibBuild 'ir/Mathlib/CategoryTheory/Limits/FormalCoproducts'))
+    $backup = Join-Path $Directory "$Prefix-mathlib-original"
+    for ($i = 0; $i -lt $parents.Count; $i++) {
+        $save = Join-Path $backup ([string]$i)
+        [void][IO.Directory]::CreateDirectory($save)
+        if ([IO.Directory]::Exists($parents[$i])) {
+            foreach ($file in Get-ChildItem -LiteralPath $parents[$i] -Filter 'Basic.*' -File) {
+                [IO.File]::Copy($file.FullName, (Join-Path $save $file.Name))
+            }
+        }
+    }
+    # Lake 4.33 in ordinary (non --old) mode rebuilds the specified module when its trace is absent.
+    $trace = Join-Path $parents[0] 'Basic.trace'
+    try {
+        if ([IO.File]::Exists($trace)) { [IO.File]::Delete($trace) }
+        $repairLog = Join-Path $Directory "$Prefix-mathlib-repair.log"
+        $repairArgs = $lakeOptions + @('--no-cache','--no-ansi','build',("@mathlib/+" + $readModule))
+        if ((Invoke-Logged $lake $repairArgs $repairLog) -ne 0) { throw "Focused Mathlib repair failed. See $repairLog" }
+        $log = Join-Path $Directory "$Prefix-mathlib-repaired-read.log"
+        if ((Invoke-Logged $lake $probe $log) -ne 0) { throw "Rebuilt Mathlib module still fails its import. See $log" }
+    } catch {
+        for ($i = 0; $i -lt $parents.Count; $i++) {
+            $save = Join-Path $backup ([string]$i)
+            if ([IO.Directory]::Exists($parents[$i])) {
+                foreach ($file in Get-ChildItem -LiteralPath $parents[$i] -Filter 'Basic.*' -File) {
+                    if (-not [IO.File]::Exists((Join-Path $save $file.Name))) { [IO.File]::Delete($file.FullName) }
+                }
+            }
+            foreach ($file in Get-ChildItem -LiteralPath $save -File) {
+                [IO.File]::Copy($file.FullName, (Join-Path $parents[$i] $file.Name), $true)
+            }
+        }
+        throw
+    }
+    return $true
+}
+
+function Get-NativeBuildOrder {
+    $src = Join-Path $project 'src'
+    $lock = Get-Content -LiteralPath (Join-Path $project 'scripts/native-sources/formalism-sources.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    $files = @((Join-Path $src 'RHNative.lean'))
+    $files += @(Get-ChildItem -LiteralPath (Join-Path $src 'RHNative') -Filter '*.lean' -File -Recurse | ForEach-Object { $_.FullName })
+    $files += @($lock.files | ForEach-Object { Join-Path $project $_.path })
+    $imports = @{}
+    foreach ($file in $files) {
+        $name = $file.Substring($src.Length + 1) -replace '\.lean$','' -replace '[/\\]','.'
+        $imports[$name] = @(foreach ($line in [IO.File]::ReadLines($file)) {
+            if ($line -match '^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([^/-]+)') {
+                foreach ($item in $Matches[1].Trim().Split(' ')) { if ($item) { $item } }
+            }
+        })
+    }
+    $finished = @{}
+    function Visit-Module([string]$Name) {
+        if ($finished.ContainsKey($Name)) {
+            if (-not $finished[$Name]) { throw "Import cycle while planning the serial retry: $Name" }
+            return
+        }
+        $finished[$Name] = $false
+        foreach ($dep in $imports[$Name]) { if ($imports.ContainsKey($dep)) { Visit-Module $dep } }
+        $finished[$Name] = $true
+        $Name
+    }
+    Visit-Module 'RHNative'
+}
+
+function Invoke-SerialNativeBuild([string]$OriginalLog, [string]$RetryLog, [bool]$Repaired) {
+    $done = @{}
+    if (-not $Repaired) {
+        foreach ($line in [IO.File]::ReadLines($OriginalLog)) {
+            if ($line -match '\[\d+/\d+\]\s+(?:Built|Replayed|Reused)\s+([\w.]+)(?:\s|$)') { $done[$Matches[1]] = $true }
+        }
+    }
+    $threads = $env:LEAN_NUM_THREADS
+    try {
+        $env:LEAN_NUM_THREADS = '1'
+        Write-Host 'Retrying with one native module at a time in import order.'
+        foreach ($name in Get-NativeBuildOrder) {
+            if ($name -ne 'RHNative' -and $done.ContainsKey($name)) { continue }
+            $command = $lakeOptions + @('--no-cache','--no-ansi','build',('+' + $name))
+            [IO.File]::AppendAllText($RetryLog, "Target +$name`n", $utf8)
+            if ((Invoke-Logged $lake $command $RetryLog -Append) -ne 0) { throw "Serial retry failed at +$name. See $RetryLog" }
+        }
+    } finally { $env:LEAN_NUM_THREADS = $threads }
+}
+
+function Get-SourceRevision([string]$Mode, [string]$Revision, [string]$From = $Repository) {
     $params = @{ Project = $project; Work = $work; Mode = $Mode }
     if ($Revision) { $params.Revision = $Revision }
-    if ($Repository) { $params.Repository = $Repository }
+    if ($From) { $params.Repository = $From }
     if ($FormalismCheckout) { $params.FormalismCheckout = $FormalismCheckout }
     $output = @(& $sync @params)
     if ($output.Count -ne 1 -or [string]$output[0] -cnotmatch '^[0-9a-f]{40}$') {
@@ -227,6 +344,10 @@ try {
     $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
     $attempted = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $lakeOptions = @('--keep-toolchain','--file',$lakeConfig)
+    $sourceForAttempt = $Repository
+    if (-not $Repository -and [IO.File]::Exists((Join-Path $PSScriptRoot 'source/native-snapshot.json'))) {
+        $sourceForAttempt = Join-Path $PSScriptRoot 'source'
+    }
     $first = $true
     $lastNotice = ''
     Write-Host "Windows cached native RH target $target. Logs: $runBase"
@@ -239,7 +360,7 @@ try {
         $entered = $false
         $phase = 'check-revision'
         try {
-            $sha = Get-SourceRevision 'Check' ''
+            $sha = Get-SourceRevision 'Check' '' $sourceForAttempt
             if ($attempted.Contains($sha)) { continue }
             $buildLock = Open-Lock (Join-Path $work 'run.lock')
             if ($null -eq $buildLock) {
@@ -248,7 +369,7 @@ try {
                 continue
             }
             $phase = 'install-source'
-            if ((Get-SourceRevision 'Apply' $sha) -cne $sha) { throw 'Installed revision differs from requested commit.' }
+            if ((Get-SourceRevision 'Apply' $sha $sourceForAttempt) -cne $sha) { throw 'Installed revision differs from requested commit.' }
             $phase = 'check-environment'
             if (-not [IO.File]::Exists($lean) -or -not [IO.File]::Exists($lake)) { throw "Missing pinned compiler at $bin" }
             Test-WarmProject $project
@@ -261,6 +382,8 @@ try {
             $expected = "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit $leanCommit, Release)"
             if ((Invoke-Logged $lean @('--version') $versionLog) -ne 0 -or
                 ([IO.File]::ReadAllText($versionLog)).Trim() -cne $expected) { throw 'Unexpected compiler identity.' }
+            $phase = 'read-mathlib'
+            $null = Confirm-MathlibRead $run '01'
             $probeLog = Join-Path $run '01-cache.log'
             $probe = $lakeOptions + @('--no-cache','--no-build','build','@mathlib/+Mathlib')
             if ((Invoke-Logged $lake $probe $probeLog) -ne 0) { throw "Pinned mathlib cache check failed. See $probeLog" }
@@ -270,12 +393,20 @@ try {
             $sourceHash = Get-Sha $sourceList
             $phase = 'build'
             [void]$attempted.Add($sha)
+            $sourceForAttempt = $Repository
             $lastNotice = ''
             $buildLog = Join-Path $run '04-build.log'
             Write-Host "Building $target at $sha in $project"
             $build = $lakeOptions + @('--no-cache','--no-ansi','--log-level=info','build',$target)
             $code = Invoke-Logged $lake $build $buildLog
-            if ($code -ne 0) { throw "Build exited $code. See $buildLog" }
+            $retryLog = $null
+            if ($code -ne 0) {
+                if (-not (Test-OnlyMathlibReadFailure $buildLog)) { throw "Build exited $code. See $buildLog" }
+                $phase = 'recover-mathlib-read'
+                $repaired = Confirm-MathlibRead $run '04'
+                $retryLog = Join-Path $run '04-retry.log'
+                Invoke-SerialNativeBuild $buildLog $retryLog $repaired
+            }
             $phase = 'audit'
             $auditLog = Join-Path $run '05-axioms.log'
             $audit = $lakeOptions + @('env','lean','-DwarningAsError=true',$auditFile)
@@ -297,6 +428,7 @@ try {
                 primeWindowInstantiated=$false; unconditionalRH=$false; netcupVerified=$false
                 sourceInventorySha256=$sourceHash; productsSha256=Get-Sha $productList
                 buildLogSha256=Get-Sha $buildLog; auditLogSha256=Get-Sha $auditLog
+                retryLogSha256=$(if ($retryLog) { Get-Sha $retryLog } else { $null })
                 completedUtc=[DateTime]::UtcNow.ToString('o')
             })
             Write-Host "Five native theorem audits passed. Prime-window assumption open. Receipt: $receipt"

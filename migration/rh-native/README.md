@@ -75,3 +75,10 @@ A successful local run checks the five declarations in
 `scripts/AuditRHNative.lean`, including the conditional RH implication. The
 signed-window estimate remains an argument to the theorem. The console
 prints the attempt directory, build log and local receipt path.
+
+On Windows the launcher also imports the Mathlib module
+`Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic` before the full build.
+Two isolated reads that fail on that file trigger a backed-up, module-specific
+rebuild. When a parallel build fails solely on the same read, the launcher
+retries the outstanding native modules in dependency order. The first build
+log is `04-build.log` and the incremental retry log is `04-retry.log`.
