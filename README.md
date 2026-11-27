@@ -2,7 +2,7 @@
 
 ## Compact GRH on Lean 4.33.0
 
-The 794-module [compact GRH project](grh-compact/) targets Lean 4.33.0. The completed v20 Windows run built `New.Filling.FillingTheorem` and `New.Seesaw.SeesawTheorem`. It reported a hard error in `New.Selmer.FitTwistsExist` at line 52. This revision makes the auxiliary inequality tactic optional and retains the explicit proofs for the remaining goals. Verification of `+Main` and its five endpoint axiom reports awaits an authenticated Netcup relay for this project and its pinned cache.
+The 794-module [compact GRH project](grh-compact/) targets Lean 4.33.0. The reported v21 Windows run compiled `New.Selmer.FitTwistsExist`, `New.Endgame.LongForms`, `New.Main`, and `Main`, reaching `[9499/9499] Built Main`. The supplied console excerpt establishes the local build. Confirmation of the five endpoint axiom reports awaits the run’s `receipt.json` or audit log. Verification through the authorized Netcup worker awaits an authenticated relay for this project and its pinned cache.
 
 The evidence below records earlier work on the enclosing finite-factorization project.
 
