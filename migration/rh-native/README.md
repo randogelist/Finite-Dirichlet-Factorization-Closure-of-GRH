@@ -57,3 +57,21 @@ The audit checks the types of the arithmetic and RH implications and reports
 their kernel axioms. A successful result applies to those conditional
 declarations at the recorded source revision. The earlier compact build
 receipt belongs to the separate `+Main` target.
+
+## Windows workstation with an existing compact cache
+
+Open **Command Prompt (cmd.exe)**. From a checkout of this branch, run
+`migration\rh-native\windows\Run.cmd`. A standalone copy named `Run-RHNative.cmd` also works. On first use it obtains the launcher in
+`%LOCALAPPDATA%\RHNative4330`.
+
+The default cache is `C:\G4330\compact-4330\project`. The launcher uses a
+separate package configuration for `+RHNative` and shares the existing
+compiled Mathlib dependencies. Its first run obtains the 59 locked Formalism
+sources and builds missing native dependencies. The console waits for the
+shared cache lock when another build is using it. Leave the window open to
+pick up committed Lean repairs, or pass `-Once` to exit after one attempt.
+
+A successful local run checks the five declarations in
+`scripts/AuditRHNative.lean`, including the conditional RH implication. The
+signed-window estimate remains an argument to the theorem. The console
+prints the attempt directory, build log and local receipt path.
