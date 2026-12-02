@@ -1,7 +1,7 @@
 {
   "schema": "governed-project-state-v1",
   "project_id": "finite-dirichlet-factorization-closure-of-published-grh",
-  "project_goal": "Produce a externally verified, theorem-level axiom-audited, source-matched Lean theorem PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE : FiniteDirichletFactorizationGRH from the exact published anchor LFunction_eq_zero_re : DirichletLZerosOnLine, together with the reverse singleton specialization and the integrated asymmetric equivalence.",
+  "project_goal": "Produce an externally verified, theorem-level axiom-audited, CI-published Lean theorem PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE : FiniteDirichletFactorizationGRH from the exact published anchor LFunction_eq_zero_re : DirichletLZerosOnLine, together with the reverse singleton specialization and the integrated asymmetric equivalence.",
   "structural_phase": "SPINE_CONSTRUCTION",
   "active_spine": "Spine_0001",
   "status": "OPEN",
