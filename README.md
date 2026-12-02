@@ -1,5 +1,7 @@
 # Finite Dirichlet Factorization Closure of Published GRH
 
+Use [CI_ROUTING.json](CI_ROUTING.json) for new provider work on WSL-Leaner. The native cache on E: holds generated binaries. GitHub artifact uploads and Netcup dispatch are disabled.
+
 This repository is the governed formalization project for the paper-facing theorem:
 
 > **Finite Dirichlet Factorization Closure of Published GRH**
@@ -60,9 +62,9 @@ The exact conditional module sources were compiled and audited on Netcup as the 
 
 - Local Lean and Lake execution are forbidden.
 - Assistant-side Lean and Lake execution are forbidden.
-- Authorized Lean execution is Netcup only.
-- GitHub Actions may relay explicit authenticated Netcup requests, retrieve diagnostics, verify receipts and hashes, and publish unchanged Netcup artifacts. It must not compile Lean or Lake, directly or through child processes, or launch the compiler service.
-- Netcup uses an independently managed persistent compiler service. Work requests must not silently update pinned dependencies or rebuild the base.
+- The WSL-Leaner pool on E: is the target for new work. Lean or kernel execution requires separate authorization.
+- Project CI may inspect source and read historical receipts. Netcup dispatch and fallback are retired.
+- If WSL-Leaner is unavailable, retain the work as pending.
 - Prepared source is not verified proof.
 - Unknown evidence is never treated as a pass.
 

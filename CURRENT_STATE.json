@@ -58,8 +58,9 @@
   "first_obstruction": {
     "blocked_edge": "Published source candidate -> admitted FRONTIER_PUBLISHED endpoint",
     "cause": "No matching Netcup final receipt and composable binary are registered.",
-    "unresolved_requirement": "Prepare exact endpoint source against the pinned published environment and obtain Netcup verification evidence."
+    "unresolved_requirement": "Prepare exact source against the pinned published environment and obtain separately authorized, source-matched verification."
   },
   "next_branch": "spine/Spine_0001/top",
-  "exact_source_finalization": "EXACT_SOURCE_STAGED_FINAL_PASS_PENDING"
+  "exact_source_finalization": "EXACT_SOURCE_STAGED_FINAL_PASS_PENDING",
+  "current_ci_routing": "CI_ROUTING.json"
 }

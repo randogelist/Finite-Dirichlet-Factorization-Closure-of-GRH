@@ -11,14 +11,14 @@
       "kind": "DEPENDENCY_ADMISSION",
       "blocked_edge": "Published endpoint source -> admitted canonical FRONTIER_PUBLISHED endpoint",
       "cause": "No source-matched Netcup final pass or published composable binary has yet been attached to this repository.",
-      "unresolved_requirement": "Pin the exact published source and dependency environment, then obtain Netcup compilation and theorem-level axiom evidence."
+      "unresolved_requirement": "Pin the exact published source and dependency environment, then obtain authorized compilation and theorem-level axiom evidence."
     },
     {
       "id": "OBS000002",
       "kind": "EXACT_SOURCE_FINALIZATION",
       "blocked_edge": "NETCUP_WORK_PASS -> NETCUP_FINAL_PASS -> CI_PUBLISHED_BINARY",
       "cause": "Clean exact source is staged; finalizer, dependency attestation and trusted signer are pending.",
-      "unresolved_requirement": "Authorize and obtain exact-source Netcup final build, audit and authenticated envelope; then explicit CI publication."
+      "unresolved_requirement": "Authorize and obtain an exact-source final build, audit and authenticated local receipt."
     }
   ],
   "provider_pin_file": "WORKFLOW_PROVIDER.json",
@@ -44,5 +44,6 @@
     "published": false,
     "frozen": false,
     "sealed": false
-  }
+  },
+  "current_ci_routing": "CI_ROUTING.json"
 }

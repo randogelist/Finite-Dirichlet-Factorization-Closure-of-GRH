@@ -1,15 +1,16 @@
 {
   "schema": "governed-project-state-v1",
   "project_id": "finite-dirichlet-factorization-closure-of-published-grh",
-  "project_goal": "Produce a Netcup-verified, theorem-level axiom-audited, CI-published Lean theorem PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE : FiniteDirichletFactorizationGRH from the exact published anchor LFunction_eq_zero_re : DirichletLZerosOnLine, together with the reverse singleton specialization and the integrated asymmetric equivalence.",
+  "project_goal": "Produce a externally verified, theorem-level axiom-audited, source-matched Lean theorem PUBLISHED_DIRICHLET_GRH_FINITE_FACTORIZATION_CLOSURE : FiniteDirichletFactorizationGRH from the exact published anchor LFunction_eq_zero_re : DirichletLZerosOnLine, together with the reverse singleton specialization and the integrated asymmetric equivalence.",
   "structural_phase": "SPINE_CONSTRUCTION",
   "active_spine": "Spine_0001",
   "status": "OPEN",
   "provider_pin": "WORKFLOW_PROVIDER.json",
   "notes": [
     "Conditional finite-product closure compiled and audited on Netcup WORK-0002; exact source candidate registered.",
-    "The published dependency is a source candidate until exact Netcup import, compilation, and audit evidence are attached.",
+    "The published dependency is a source candidate until exact authorized import, compilation, and audit evidence are attached.",
     "No local or GitHub Actions Lean compilation is authorized.",
     "Exact conditional source staged on Netcup at 33cae6737d1bdb47692d1eeb94bb6cc98701d95b; final certification and witness admission pending. Main contains integrated metadata only."
-  ]
+  ],
+  "current_ci_routing": "CI_ROUTING.json"
 }
